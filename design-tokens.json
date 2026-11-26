@@ -1,0 +1,202 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "name": "Arena",
+  "description": "Arena design tokens. Dark theme, red accent, Inter typeface. Source: Figma file tL0F2LdMUVyRvFyS8iSJqt (variable collection 'Arena Tokens').",
+  "figma": {
+    "fileKey": "tL0F2LdMUVyRvFyS8iSJqt",
+    "url": "https://www.figma.com/design/tL0F2LdMUVyRvFyS8iSJqt",
+    "collection": "Arena Tokens",
+    "mode": "Dark"
+  },
+  "color": {
+    "bg": {
+      "app":      { "$type": "color", "$value": "#0A0A0B", "figma": "bg/app" },
+      "surface":  { "$type": "color", "$value": "#141517", "figma": "bg/surface" },
+      "surface2": { "$type": "color", "$value": "#1C1E21", "figma": "bg/surface-2" },
+      "hover":    { "$type": "color", "$value": "#24272B", "figma": "bg/hover" }
+    },
+    "border": {
+      "default":  { "$type": "color", "$value": "#2A2D31", "figma": "border/default" }
+    },
+    "text": {
+      "primary":   { "$type": "color", "$value": "#F1F3F4", "figma": "text/primary" },
+      "secondary": { "$type": "color", "$value": "#8B9196", "figma": "text/secondary" },
+      "onAccent":  { "$type": "color", "$value": "#FFFFFF", "figma": "text/on-accent" }
+    },
+    "brand": {
+      "red":     { "$type": "color", "$value": "#EF4444", "figma": "brand/red" },
+      "redSoft": { "$type": "color", "$value": "#3A1618", "figma": "brand/red-soft" }
+    },
+    "status": {
+      "green":    { "$type": "color", "$value": "#22C55E", "figma": "status/green" },
+      "greenSoft":{ "$type": "color", "$value": "#12301F", "figma": "status/green-soft" },
+      "blue":     { "$type": "color", "$value": "#3B82F6", "figma": "status/blue" },
+      "blueSoft": { "$type": "color", "$value": "#14233F", "figma": "status/blue-soft" },
+      "gold":     { "$type": "color", "$value": "#F5B301", "figma": "status/gold" },
+      "goldSoft": { "$type": "color", "$value": "#33270A", "figma": "status/gold-soft" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": { "$type": "fontFamily", "$value": ["Inter", "Outfit", "sans-serif"] }
+    },
+    "fontWeight": {
+      "regular":   { "$type": "fontWeight", "$value": 400 },
+      "medium":    { "$type": "fontWeight", "$value": 500 },
+      "semibold":  { "$type": "fontWeight", "$value": 600 },
+      "bold":      { "$type": "fontWeight", "$value": 700 },
+      "extrabold": { "$type": "fontWeight", "$value": 800 }
+    },
+    "scale": {
+      "display":   { "size": 28, "weight": 800, "lineHeight": 1.2 },
+      "displayLg": { "size": 34, "weight": 800, "lineHeight": 1.2 },
+      "pageTitle": { "size": 20, "weight": 800, "lineHeight": 1.3 },
+      "cardTitle": { "size": 19, "weight": 800, "lineHeight": 1.3 },
+      "nav":       { "size": 18, "weight": 500, "activeWeight": 700, "lineHeight": 1.3 },
+      "body":      { "size": 15, "weight": 400, "lineHeight": 22 },
+      "bodyStrong":{ "size": 15, "weight": 700, "lineHeight": 22 },
+      "label":     { "size": 13, "weight": 600, "lineHeight": 1.3 },
+      "caption":   { "size": 12, "weight": 400, "lineHeight": 1.3 },
+      "micro":     { "size": 11, "weight": 700, "lineHeight": 1.2 }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "scale": [4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32],
+    "cardPadding": 16,
+    "modalPadding": 28,
+    "feedGap": 12,
+    "feedPadding": 12
+  },
+  "radius": {
+    "$type": "dimension",
+    "pill": 999,
+    "modal": 24,
+    "card": 16,
+    "block": 14,
+    "input": 12,
+    "iconTile": 12,
+    "communityAvatarRatio": 0.28
+  },
+  "border": {
+    "width": 1,
+    "color": "{color.border.default}",
+    "align": "inside"
+  },
+  "shadow": {
+    "none": "No drop shadows. Depth is created with surface colour only."
+  },
+  "layout": {
+    "frameWidth": { "desktop": 1440, "mobile": 390 },
+    "mobileHeight": 844,
+    "shell": {
+      "leftSidebar": 270,
+      "centerFeed": 620,
+      "rightRail": 350
+    },
+    "splitShell": {
+      "list": 380,
+      "chatWindow": 680
+    },
+    "admin": { "sidebar": 260, "contentSide": 380 },
+    "auth": { "brandPanel": 720, "formSide": 720, "card": 440 },
+    "modalWidths": [480, 500, 520, 560, 600, 640, 680],
+    "header": { "height": "3.5rem", "tabUnderline": { "width": 52, "height": 4, "color": "{color.brand.red}" } },
+    "bottomNav": { "height": "4rem" },
+    "drawer": { "width": 300 },
+    "touchTarget": 44
+  },
+  "breakpoints": {
+    "mobile": "0-767",
+    "tablet": "768-1279 (right rail hidden, icon-only sidebar 72px)",
+    "desktop": "1280+ (three-column shell)"
+  },
+  "components": {
+    "button": {
+      "shape": "pill",
+      "sizes": {
+        "sm": { "paddingY": 6,  "paddingX": 14, "fontSize": 13 },
+        "md": { "paddingY": 10, "paddingX": 18, "fontSize": 14 },
+        "lg": { "paddingY": 14, "paddingX": 24, "fontSize": 16 }
+      },
+      "variants": {
+        "red":   { "fill": "{color.brand.red}",      "text": "{color.text.onAccent}" },
+        "dark":  { "fill": "{color.bg.surface2}",     "text": "{color.text.primary}", "border": "{color.border.default}" },
+        "ghost": { "fill": "transparent",             "text": "{color.text.primary}", "border": "{color.border.default}" },
+        "white": { "fill": "{color.text.primary}",    "text": "{color.bg.app}" },
+        "soft":  { "fill": "{color.brand.redSoft}",   "text": "{color.brand.red}" },
+        "gold":  { "fill": "{color.status.gold}",     "text": "{color.bg.app}" },
+        "green": { "fill": "{color.status.green}",    "text": "{color.bg.app}" }
+      },
+      "iconButton": { "size": 40, "shape": "circle", "border": "{color.border.default}" }
+    },
+    "pill": {
+      "paddingY": 3, "paddingX": 8, "fontSize": 11, "fontWeight": 700,
+      "variants": {
+        "free":   { "fill": "{color.status.greenSoft}", "text": "{color.status.green}" },
+        "vip":    { "fill": "{color.status.goldSoft}",  "text": "{color.status.gold}" },
+        "live":   { "fill": "{color.brand.red}",        "text": "{color.text.onAccent}" },
+        "info":   { "fill": "{color.status.blueSoft}",  "text": "{color.status.blue}" },
+        "danger": { "fill": "{color.brand.redSoft}",    "text": "{color.brand.red}" },
+        "neutral":{ "fill": "{color.bg.surface2}",      "text": "{color.text.secondary}" }
+      }
+    },
+    "avatar": {
+      "sizes": [24, 32, 36, 40, 44, 48, 52, 56, 72, 88, 96],
+      "textRatio": 0.36,
+      "textColor": "{color.text.onAccent}",
+      "verifiedBadge": { "size": 18, "fill": "{color.status.blue}" }
+    },
+    "card": {
+      "fill": "{color.bg.surface}", "border": "{color.border.default}", "radius": "{radius.card}",
+      "padding": 16
+    },
+    "input": {
+      "fill": "{color.bg.surface2}", "border": "{color.border.default}", "radius": "{radius.input}",
+      "paddingY": 13, "paddingX": 14, "fontSize": 15, "labelSize": 13,
+      "focusBorder": "{color.brand.red}"
+    },
+    "toggle": { "width": 44, "height": 24, "knob": 18, "onFill": "{color.brand.red}", "offFill": "{color.bg.hover}" },
+    "chip": {
+      "radius": "{radius.pill}", "paddingY": 8, "paddingX": 14, "fontSize": 14,
+      "active":   { "fill": "{color.brand.redSoft}", "border": "{color.brand.red}", "text": "{color.brand.red}" },
+      "inactive": { "fill": "{color.bg.surface2}",  "border": "{color.border.default}", "text": "{color.text.primary}" }
+    },
+    "modal": { "radius": "{radius.modal}", "padding": 28, "fill": "{color.bg.surface}", "border": "{color.border.default}" },
+    "popover": { "width": 260, "radius": "{radius.card}", "fill": "{color.bg.surface2}", "rowPaddingY": 12, "rowPaddingX": 16 },
+    "toast": { "radius": 14, "fill": "{color.bg.surface2}", "iconTile": 32 },
+    "progressBar": { "height": 6, "radius": 4, "track": "{color.bg.hover}", "fill": "{color.status.green}" },
+    "statBar": { "height": 6, "homeColor": "{color.brand.red}", "awayColor": "{color.status.blue}" },
+    "skeleton": { "fill": "{color.bg.hover}", "radius": 6 },
+    "navItem": {
+      "radius": "{radius.pill}", "paddingY": 12, "paddingX": 14, "gap": 16,
+      "iconSize": 24, "fontSize": 18,
+      "active": { "fill": "{color.bg.surface2}", "iconColor": "{color.brand.red}", "weight": 700 },
+      "badge": { "fill": "{color.brand.red}", "text": "{color.text.onAccent}", "fontSize": 11 }
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "strokeWidth": 2,
+    "sizes": { "inline": 14, "default": 18, "nav": 24, "feature": 30 }
+  },
+  "tailwind": {
+    "extend": {
+      "colors": {
+        "arena": {
+          "bg": "#0A0A0B", "surface": "#141517", "surface2": "#1C1E21", "hover": "#24272B",
+          "border": "#2A2D31", "text": "#F1F3F4", "muted": "#8B9196"
+        },
+        "brand": { "red": "#EF4444", "soft": "#3A1618" },
+        "status": {
+          "green": "#22C55E", "green-soft": "#12301F",
+          "blue": "#3B82F6", "blue-soft": "#14233F",
+          "gold": "#F5B301", "gold-soft": "#33270A"
+        }
+      },
+      "fontFamily": { "sans": ["Inter", "Outfit", "sans-serif"] },
+      "borderRadius": { "card": "16px", "block": "14px", "input": "12px", "modal": "24px" },
+      "width": { "sidebar": "270px", "feed": "620px", "rail": "350px", "drawer": "300px" }
+    }
+  }
+}
