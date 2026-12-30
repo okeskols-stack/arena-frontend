@@ -47,18 +47,18 @@ export function SecuritySettings() {
       />
 
       <SectionHeader title="Password" />
-      <div className="p-4 space-y-3 border-b border-[#1f1f1f]">
-        <div className="flex items-center gap-2 bg-[#111] border border-[#1f1f1f] focus-within:border-[#ef4444]/50 rounded-xl px-4 py-2.5 transition-all">
-          <Lock className="w-4 h-4 text-[#71767b] shrink-0" />
+      <div className="p-4 space-y-3 border-b border-[#2a2d31]">
+        <div className="flex items-center gap-2 bg-[#141517] border border-[#2a2d31] focus-within:border-[#ef4444]/50 rounded-xl px-4 py-2.5 transition-all">
+          <Lock className="w-4 h-4 text-[#8b9196] shrink-0" />
           <input
             type={showPassword ? 'text' : 'password'}
             placeholder="Current password"
-            className="flex-1 bg-transparent text-sm text-white placeholder:text-[#71767b] outline-none"
+            className="flex-1 bg-transparent text-sm text-white placeholder:text-[#8b9196] outline-none"
           />
           <button
             type="button"
             onClick={() => setShowPassword((s) => !s)}
-            className="text-[#71767b] hover:text-white"
+            className="text-[#8b9196] hover:text-white"
           >
             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -68,14 +68,14 @@ export function SecuritySettings() {
           placeholder="New password"
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
-          className="w-full bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-[#71767b] outline-none transition-all"
+          className="w-full bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-[#8b9196] outline-none transition-all"
         />
         <input
           type="password"
           placeholder="Confirm new password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
-          className="w-full bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-[#71767b] outline-none transition-all"
+          className="w-full bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-[#8b9196] outline-none transition-all"
         />
         <button
           type="button"
@@ -123,12 +123,12 @@ export function SecuritySettings() {
       />
 
       <SectionHeader title="Danger" />
-      <div className="px-4 py-3 border-b border-[#1f1f1f]">
+      <div className="px-4 py-3 border-b border-[#2a2d31]">
         <div className="flex items-start gap-3 p-3 bg-[#ef4444]/5 border border-[#ef4444]/20 rounded-xl">
           <AlertTriangle className="w-4 h-4 text-[#ef4444] shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-bold text-white">Delete Account</p>
-            <p className="text-xs text-[#71767b] mt-0.5 mb-2 leading-relaxed">
+            <p className="text-xs text-[#8b9196] mt-0.5 mb-2 leading-relaxed">
               This action is permanent and cannot be undone.
             </p>
             <button
