@@ -36,7 +36,7 @@ export function FeedPage() {
             className="mb-6"
           >
             <h1 className="text-3xl font-bold text-white mb-2">Sports Feed</h1>
-            <p className="text-[#71767b]">
+            <p className="text-[#8b9196]">
               Discover predictions, analysis, and live updates from the community
             </p>
           </motion.div>
@@ -52,7 +52,7 @@ export function FeedPage() {
                 className={`px-4 py-2 rounded-full font-semibold whitespace-nowrap transition-colors ${
                   filters === filter
                     ? 'bg-[#ef4444] text-white'
-                    : 'bg-[#1f1f1f] text-[#71767b] hover:text-white'
+                    : 'bg-[#1f1f1f] text-[#8b9196] hover:text-white'
                 }`}
               >
                 {filter.charAt(0).toUpperCase() + filter.slice(1)}
