@@ -5,6 +5,7 @@ import {
   Bookmark, Share, MoreHorizontal, Zap, Send, Image, Smile
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
+import { ShareSheet, MoreMenu } from '../../components/SharedComponents';
 
 // ── Types ─────────────────────────────────────────────────────
 interface Comment {
@@ -89,7 +90,7 @@ function Avatar({ name, size = 'md', onClick }: {
 }
 
 // ── Comment Card ──────────────────────────────────────────────
-function CommentCard({ comment, onUserClick }: { comment: Comment; onUserClick: (name: string) => void }) {
+function CommentCard({ comment, onUserClick, onReply }: { comment: Comment; onUserClick: (name: string) => void; onReply: (comment: Comment) => void }) {
   const [liked, setLiked] = useState(false);
 
   return (
@@ -116,13 +117,13 @@ function CommentCard({ comment, onUserClick }: { comment: Comment; onUserClick: 
             <span className="text-[9px] bg-[#ef4444]/20 text-[#ef4444] px-1.5 py-0.5 rounded-full font-bold">TIPSTER</span>
           )}
           <span className="text-[#8b9196] text-xs">{comment.user.handle} · {comment.time}</span>
-          <button className="ml-auto p-1 rounded-full hover:bg-white/5 text-[#8b9196]">
+          <button type="button" disabled title="Comment options are not available in this preview" className="ml-auto p-1 rounded-full text-[#8b9196] opacity-50 cursor-not-allowed">
             <MoreHorizontal className="w-3.5 h-3.5" />
           </button>
         </div>
         <p className="text-sm text-[#e7e9ea] leading-relaxed mb-2">{comment.content}</p>
         <div className="flex items-center gap-4 text-[#8b9196]">
-          <button className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
+          <button onClick={() => onReply(comment)} className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
             <MessageCircle className="w-3.5 h-3.5" />
             {comment.replies}
           </button>
@@ -133,7 +134,7 @@ function CommentCard({ comment, onUserClick }: { comment: Comment; onUserClick: 
             <Heart className={cn('w-3.5 h-3.5', liked && 'fill-[#ef4444]')} />
             {comment.likes + (liked ? 1 : 0)}
           </button>
-          <button className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
+          <button onClick={() => { void navigator.share?.({ title: "Arena reply", text: comment.content }); }} className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
             <Share className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -155,6 +156,8 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
   const [reposted, setReposted] = useState(false);
   const [replyText, setReplyText] = useState('');
   const [comments, setComments] = useState(mockComments);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
+  const [showShareSheet, setShowShareSheet] = useState(false);
   const replyRef = useRef<HTMLTextAreaElement>(null);
 
   const fmt = (n: number) => n >= 1000 ? `${(n / 1000).toFixed(1)}K` : String(n);
@@ -210,7 +213,7 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
             </div>
             <p className="text-sm text-[#8b9196]">{post.user.handle}</p>
           </div>
-          <button className="p-1 rounded-full hover:bg-white/5 text-[#8b9196] shrink-0">
+          <button type="button" onClick={() => setShowMoreMenu(true)} aria-label="Post options" className="p-1 rounded-full hover:bg-white/5 text-[#8b9196] shrink-0">
             <MoreHorizontal className="w-4 h-4" />
           </button>
         </div>
@@ -278,7 +281,7 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
               <Bookmark className={cn('w-5 h-5', bookmarked && 'fill-[#ef4444]')} />
             </div>
           </button>
-          <button className="flex items-center gap-1.5 hover:text-[#ef4444] transition-colors group">
+          <button onClick={() => setShowShareSheet(true)} aria-label="Share post" className="flex items-center gap-1.5 hover:text-[#ef4444] transition-colors group">
             <div className="p-2 rounded-full group-hover:bg-[#ef4444]/10 transition-colors">
               <Share className="w-5 h-5" />
             </div>
@@ -288,7 +291,7 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
 
       {/* Reply composer */}
       <div className="flex gap-3 px-4 py-3 border-b border-[#2a2d31]">
-        <Avatar name="Me" size="sm" />
+        <button type="button" onClick={() => window.location.assign("/profile")} aria-label="Open your profile" className="h-fit rounded-full"><Avatar name="Me" size="sm" /></button>
         <div className="flex-1">
           <textarea
             ref={replyRef}
@@ -300,10 +303,10 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
           />
           <div className="flex items-center justify-between mt-2">
             <div className="flex items-center gap-1 text-[#ef4444]">
-              <button className="p-1.5 rounded-full hover:bg-[#ef4444]/10 transition-colors">
+              <button type="button" disabled title="Image replies are unavailable in this preview" className="p-1.5 rounded-full opacity-40 cursor-not-allowed">
                 <Image className="w-4 h-4" />
               </button>
-              <button className="p-1.5 rounded-full hover:bg-[#ef4444]/10 transition-colors">
+              <button type="button" disabled title="Emoji picker is unavailable in this preview" className="p-1.5 rounded-full opacity-40 cursor-not-allowed">
                 <Smile className="w-4 h-4" />
               </button>
             </div>
@@ -330,10 +333,29 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
               key={comment.id}
               comment={comment}
               onUserClick={onUserClick}
+              onReply={(comment) => { setReplyText(`@${comment.user.handle.replace(/^@/, "")} `); replyRef.current?.focus(); }}
             />
           ))}
         </AnimatePresence>
       </div>
+      <AnimatePresence>
+        {showMoreMenu && (
+          <MoreMenu
+            onClose={() => setShowMoreMenu(false)}
+            userName={post.user.handle.replace(/^@/, '')}
+            onRepost={() => setReposted(true)}
+            onQuote={() => { setReplyText(`Quoting ${post.user.name}: ${post.content}`); replyRef.current?.focus(); }}
+            onShare={() => setShowShareSheet(true)}
+          />
+        )}
+        {showShareSheet && (
+          <ShareSheet
+            onClose={() => setShowShareSheet(false)}
+            postContent={post.content}
+            shareUrl={`${window.location.origin}/post/${post.id}`}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
