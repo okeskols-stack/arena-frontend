@@ -108,9 +108,9 @@ const AdminDashboard: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
         <DashboardCard title="User Management">
           <div className="grid grid-cols-1 gap-2.5">
-            <QuickActionButton label={`Manage Users (${stats.totalUsers.toLocaleString()})`} variant="primary" />
-            <QuickActionButton label={`Verify Tipsters (${stats.pendingVerifications} pending)`} variant="success" />
-            <QuickActionButton label={`View Reports (${stats.reportedContent})`} variant="accent" />
+            <QuickActionButton label={`Manage Users (${stats.totalUsers.toLocaleString()})`} variant="primary" onClick={() => navigate('/admin/users')} />
+            <QuickActionButton label={`Verify Tipsters (${stats.pendingVerifications} pending)`} variant="success" onClick={() => navigate('/admin/verification')} />
+            <QuickActionButton label={`View Reports (${stats.reportedContent})`} variant="accent" onClick={() => navigate('/admin/reports')} />
           </div>
         </DashboardCard>
 
