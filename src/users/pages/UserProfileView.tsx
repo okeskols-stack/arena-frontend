@@ -7,6 +7,7 @@ import {
   Share, MoreHorizontal, Zap
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
+import { ShareSheet } from '../../components/SharedComponents';
 const mockUsers: Record<string, {
   name: string; handle: string; bio: string;
   location: string; joined: string; following: number;
@@ -65,6 +66,10 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
   const [following, setFollowing] = useState(false);
   const [liked, setLiked] = useState<Record<string, boolean>>({});
   const [showMoreMenu, setShowMoreMenu] = useState(false);
+  const [reposted, setReposted] = useState<Record<string, boolean>>({});
+  const [bookmarked, setBookmarked] = useState<Record<string, boolean>>({});
+  const [sharePost, setSharePost] = useState<{ id: string; content: string } | null>(null);
+  const navigate = useNavigate();
   const user = mockUsers[userName] ?? {
     name: userName, handle: `@${userName.toLowerCase().replace(' ', '')}`,
     bio: 'Arena sports fan', location: '', joined: '2024',
@@ -79,26 +84,28 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
           <ArrowLeft className="w-5 h-5" />
         </button>
         <h1 className="text-base font-black text-white text-center flex-1">{user.name}</h1>
-        <button
-          onClick={() => setShowMoreMenu(m => !m)}
-          className="p-1.5 rounded-full hover:bg-white/10 transition-colors text-[#8b9196] hover:text-white shrink-0 relative"
-        >
-          <MoreHorizontal className="w-5 h-5" />
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setShowMoreMenu(m => !m)}
+            aria-label="Profile options"
+            aria-expanded={showMoreMenu}
+            className="p-1.5 rounded-full hover:bg-white/10 transition-colors text-[#8b9196] hover:text-white shrink-0"
+          >
+            <MoreHorizontal className="w-5 h-5" />
+          </button>
           {showMoreMenu && (
-            <div className="absolute right-0 top-10 w-48 bg-[#141517] border border-[#2a2a30] rounded-2xl overflow-hidden shadow-2xl z-50">
-              {[
-                { label: 'Share Profile', action: () => { navigator.share?.({ title: user.name, url: window.location.href }); setShowMoreMenu(false); } },
-                { label: 'Copy Profile Link', action: () => { navigator.clipboard?.writeText(window.location.href); setShowMoreMenu(false); } },
-                { label: 'Report Account', action: () => setShowMoreMenu(false) },
-                { label: 'Block', action: () => setShowMoreMenu(false) },
-              ].map(item => (
-                <button
-                  key={item.label}
-                  onClick={item.action}
-                  className="w-full text-left px-4 py-3 text-sm text-white hover:bg-white/5 transition-colors border-b border-[#2a2d31] last:border-0"
-                >
-                  {item.label}
-                </button>
+            <>
+              <button type="button" aria-label="Close profile options" className="fixed inset-0 z-30 cursor-default" onClick={() => setShowMoreMenu(false)} />
+              <div className="absolute right-0 top-10 w-48 bg-[#141517] border border-[#2a2a30] rounded-2xl overflow-hidden shadow-2xl z-40">
+                <button type="button" onClick={() => { void navigator.share?.({ title: user.name, url: window.location.href }); setShowMoreMenu(false); }} className="w-full text-left px-4 py-3 text-sm text-white hover:bg-white/5 border-b border-[#2a2d31]">Share Profile</button>
+                <button type="button" onClick={() => { void navigator.clipboard?.writeText(window.location.href); setShowMoreMenu(false); }} className="w-full text-left px-4 py-3 text-sm text-white hover:bg-white/5 border-b border-[#2a2d31]">Copy Profile Link</button>
+                <button type="button" onClick={() => setShowMoreMenu(false)} className="w-full text-left px-4 py-3 text-sm text-white hover:bg-white/5 border-b border-[#2a2d31]">Report Account (preview)</button>
+                <button type="button" onClick={() => setShowMoreMenu(false)} className="w-full text-left px-4 py-3 text-sm text-white hover:bg-white/5">Block (preview)</button>
+              </div>
+            </>
+          )}
+        </div>
               ))}
             </div>
           )}
@@ -183,6 +190,10 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
         <motion.div key={activeTab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           {mockPosts.map((post, i) => (
             <motion.div key={post.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
+              onClick={() => navigate(`/post/${post.id}`)}
+              role="link"
+              tabIndex={0}
+              onKeyDown={event => { if (event.key === "Enter") navigate(`/post/${post.id}`); }}
               className="px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors cursor-pointer"
             >
               {post.tag && (
@@ -191,27 +202,36 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
               <p className="text-sm text-[#e7e9ea] leading-relaxed mb-2">{post.content}</p>
               <p className="text-xs text-[#8b9196] mb-2">{post.time}</p>
               <div className="flex items-center gap-5 text-[#8b9196]">
-                <button className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
+                <button onClick={event => { event.stopPropagation(); navigate(`/post/${post.id}`); }} className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
                   <MessageCircle className="w-4 h-4" />{post.comments}
                 </button>
-                <button className="flex items-center gap-1 text-xs hover:text-green-500 transition-colors">
-                  <Repeat2 className="w-4 h-4" />{post.reposts}
+                <button onClick={event => { event.stopPropagation(); setReposted(current => ({ ...current, [post.id]: !current[post.id] })); }} className="flex items-center gap-1 text-xs hover:text-green-500 transition-colors">
+                  <Repeat2 className="w-4 h-4" />{post.reposts + (reposted[post.id] ? 1 : 0)}
                 </button>
-                <button onClick={() => setLiked(l => ({ ...l, [post.id]: !l[post.id] }))}
+                <button onClick={event => { event.stopPropagation(); setLiked(l => ({ ...l, [post.id]: !l[post.id] })); }}
                   className={cn('flex items-center gap-1 text-xs transition-colors', liked[post.id] ? 'text-[#ef4444]' : 'hover:text-[#ef4444]')}
                 >
                   <Heart className={cn('w-4 h-4', liked[post.id] && 'fill-[#ef4444]')} />{post.likes + (liked[post.id] ? 1 : 0)}
                 </button>
-                <button className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
+                <button onClick={event => { event.stopPropagation(); setBookmarked(current => ({ ...current, [post.id]: !current[post.id] })); }} className={cn("flex items-center gap-1 text-xs transition-colors", bookmarked[post.id] ? "text-[#ef4444]" : "hover:text-[#ef4444]")}>
                   <Bookmark className="w-4 h-4" />
                 </button>
-                <button className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
+                <button onClick={event => { event.stopPropagation(); setSharePost(post); }} className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
                   <Share className="w-4 h-4" />
                 </button>
               </div>
             </motion.div>
           ))}
         </motion.div>
+      </AnimatePresence>
+      <AnimatePresence>
+        {sharePost && (
+          <ShareSheet
+            onClose={() => setSharePost(null)}
+            postContent={sharePost.content}
+            shareUrl={`${window.location.origin}/post/${sharePost.id}`}
+          />
+        )}
       </AnimatePresence>
     </div>
   );
