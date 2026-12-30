@@ -1292,6 +1292,7 @@ export function PredictionsPage() {
         )}
       </div>
 
+      <p className="px-4 pt-2 text-[10px] text-[#8b9196]">Sample channels and performance figures · subscriptions and settlement are not connected.</p>
       <AnimatePresence mode="wait">
         {tab === 'channels' && (
           <motion.div key="channels" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
