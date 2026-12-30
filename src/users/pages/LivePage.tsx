@@ -65,13 +65,13 @@ function MatchCard({ match, onClick }: { match: Match; onClick: () => void }) {
         }
       }}
       aria-label={`${match.home} versus ${match.away}, ${match.status === 'live' ? `live ${match.minute}` : match.status === 'result' ? 'full time result' : `${match.date ?? 'today'} at ${match.time}`}. Open match details`}
-      className="w-full text-left px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] focus-visible:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ef4444] transition-colors cursor-pointer"
+      className="w-full text-left px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] focus-visible:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ef4444] transition-colors cursor-pointer"
     >
       {/* League */}
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5">
           <span className="text-sm">{match.leagueEmoji}</span>
-          <span className="text-xs text-[#71767b] font-semibold">{match.league}</span>
+          <span className="text-xs text-[#8b9196] font-semibold">{match.league}</span>
         </div>
         {isLive && (
           <div className="flex items-center gap-1 bg-[#ef4444]/15 px-2 py-0.5 rounded-full">
@@ -80,10 +80,10 @@ function MatchCard({ match, onClick }: { match: Match; onClick: () => void }) {
           </div>
         )}
         {match.status === 'result' && (
-          <span className="text-[10px] text-[#71767b] font-semibold">{match.date}</span>
+          <span className="text-[10px] text-[#8b9196] font-semibold">{match.date}</span>
         )}
         {match.status === 'upcoming' && (
-          <span className="text-[10px] text-[#71767b] font-semibold">{match.date}</span>
+          <span className="text-[10px] text-[#8b9196] font-semibold">{match.date}</span>
         )}
       </div>
 
@@ -101,7 +101,7 @@ function MatchCard({ match, onClick }: { match: Match; onClick: () => void }) {
               <span className={cn('text-xl font-black', isLive ? 'text-[#ef4444]' : 'text-white')}>
                 {match.homeScore}
               </span>
-              <span className="text-[#71767b] text-sm">-</span>
+              <span className="text-[#8b9196] text-sm">-</span>
               <span className={cn('text-xl font-black', isLive ? 'text-[#ef4444]' : 'text-white')}>
                 {match.awayScore}
               </span>
@@ -110,10 +110,10 @@ function MatchCard({ match, onClick }: { match: Match; onClick: () => void }) {
             <span className="text-sm font-bold text-[#ef4444]">{match.time}</span>
           )}
           {match.status === 'result' && (
-            <span className="text-[10px] text-[#71767b] mt-0.5">Full Time</span>
+            <span className="text-[10px] text-[#8b9196] mt-0.5">Full Time</span>
           )}
           {match.status === 'today' && (
-            <span className="text-[10px] text-[#71767b] mt-0.5">{match.stadium}</span>
+            <span className="text-[10px] text-[#8b9196] mt-0.5">{match.stadium}</span>
           )}
         </div>
 
@@ -123,7 +123,7 @@ function MatchCard({ match, onClick }: { match: Match; onClick: () => void }) {
           </p>
         </div>
 
-        <ChevronRight className="w-4 h-4 text-[#71767b] shrink-0" />
+        <ChevronRight className="w-4 h-4 text-[#8b9196] shrink-0" />
       </div>
     </motion.div>
   );
@@ -163,9 +163,9 @@ export function LivePage() {
   return (
     <div>
       {/* Sticky Header */}
-      <div className="sticky top-0 z-20 bg-black/90 backdrop-blur-md border-b border-[#1f1f1f]">
+      <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
         <div className="px-4 py-3">
-          <h1 className="text-lg font-black text-white mb-3">Matches</h1>
+          <div className="mb-3 flex items-center justify-between gap-3"><h1 className="text-lg font-black text-white">Matches</h1><span className="rounded-full border border-[#2a2d31] bg-[#141517] px-2.5 py-1 text-[10px] font-semibold text-[#8b9196]">Preview data</span></div>
           <div role="tablist" aria-label="Match schedule" className="flex items-center gap-1.5 overflow-x-auto scrollbar-none -mx-1 px-1 pb-1">
             {tabs.map(tab => {
               const Icon = tab.icon;
@@ -183,7 +183,7 @@ export function LivePage() {
                     'flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap min-h-touch shrink-0',
                     isActive
                       ? 'bg-[#ef4444] text-white'
-                      : 'text-[#71767b] hover:text-white hover:bg-white/5'
+                      : 'text-[#8b9196] hover:text-white hover:bg-white/5'
                   )}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -228,7 +228,7 @@ export function LivePage() {
             <div className="flex flex-col items-center justify-center py-20 text-center px-8">
               <p className="text-4xl mb-3">⚽</p>
               <p className="font-bold text-white mb-1">No matches right now</p>
-              <p className="text-sm text-[#71767b]">Check back soon for upcoming fixtures</p>
+              <p className="text-sm text-[#8b9196]">Check back soon for upcoming fixtures</p>
             </div>
           ) : (
             filtered.map(match => (
