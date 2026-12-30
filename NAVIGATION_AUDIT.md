@@ -143,7 +143,7 @@ The video detail route reuses the existing video card/player component and filte
 | Notifications | Follows | `/user/:name` | Connected |
 | Notifications | Match alerts | `/live` | Connected |
 | Notifications | Prediction/tipster alerts | `/predictions` | Connected |
-| Wallet | Overview/deposit/withdraw/history/earnings tabs | Switches local wallet view | Connected in-page |
+| Wallet | Overview/deposit/withdraw/history/earnings tabs | `/wallet` and `/wallet/:walletTab` | Connected; content is local preview |
 | Wallet | Deposit/withdraw submit | Disabled with preview explanation | Intentionally unavailable |
 
 Messages and community chat are local UI previews; they do not send or persist remote messages.
@@ -168,6 +168,7 @@ These aliases are retained so existing or older links resolve to the intended pa
 - `/communities/:communityId` → Community detail
 - `/post/:postId` and `/posts/:postId` → Post thread
 - `/tipster/:name` → Public profile preview
+- `/wallet/:walletTab` → Wallet tab view
 
 ## Audit limitations
 
