@@ -239,6 +239,7 @@ const MainLayout: React.FC = () => {
                     <Route path="/notifications" element={<NotificationsPage />} />
                     <Route path="/bookmarks" element={<BookmarksPage />} />
                     <Route path="/wallet" element={<WalletPage userRole={user.role} />} />
+                    <Route path="/wallet/:walletTab" element={<WalletPage userRole={user.role} />} />
                     <Route path="/settings/*" element={<SettingsPage userRole={user.role} />} />
                     <Route path="/profile" element={<ProfilePage appUser={user} />} />
                     <Route path="/user/:name" element={<UserProfileView />} />
