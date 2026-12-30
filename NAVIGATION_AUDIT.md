@@ -123,7 +123,7 @@ Team/player detail screens use sample preview records. Their navigation is conne
 | Video More (ellipsis) | Video options menu with repost, quote, share, report, mute and feed preferences | Connected |
 | Video list author/match/tag callbacks | Profile, match, and Explore routes | Connected |
 
-The video detail route reuses the existing video card/player component and filters the feed to the requested video ID. Video hosting/uploads are not connected; placeholder media may not play.
+The video detail route reuses the existing video card/player component and filters the feed to the requested video ID. If a mock record contains a placeholder URL, the card falls back to one of the existing sample sports clips. Video hosting and user uploads are not connected.
 
 ## Communities, messages, notifications, and wallet
 
