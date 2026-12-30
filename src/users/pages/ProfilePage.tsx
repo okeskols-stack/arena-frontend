@@ -80,7 +80,7 @@ function TipstersGrid() {
         {followedTipsters.map(t => (
           <div
             key={t.id}
-            className="bg-[#0f0f11] border border-[#1f1f1f] rounded-2xl p-3 flex flex-col items-center gap-2 shrink-0 w-[110px]"
+            className="bg-[#141517] border border-[#2a2d31] rounded-2xl p-3 flex flex-col items-center gap-2 shrink-0 w-[110px]"
           >
             <div className="relative">
               <div className="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center font-black text-black text-base shadow-md">
@@ -97,7 +97,7 @@ function TipstersGrid() {
               className={cn(
                 'w-full h-7 text-[10px] font-bold rounded-full transition-all',
                 following[t.id]
-                  ? 'border border-white/20 text-[#71767b]'
+                  ? 'border border-white/20 text-[#8b9196]'
                   : 'bg-[#ef4444] text-white'
               )}
             >
@@ -113,11 +113,11 @@ function TipstersGrid() {
 // ── Activity List ──────────────────────────────────────────────────────────────
 function ActivityList() {
   return (
-    <div className="mx-4 bg-[#0f0f11] rounded-2xl border border-[#1f1f1f] overflow-hidden">
-      <div className="px-4 pt-4 pb-3 border-b border-[#1f1f1f]">
+    <div className="mx-4 bg-[#141517] rounded-2xl border border-[#2a2d31] overflow-hidden">
+      <div className="px-4 pt-4 pb-3 border-b border-[#2a2d31]">
         <h3 className="text-sm font-bold text-white">Recent Activity</h3>
       </div>
-      <div className="divide-y divide-[#1f1f1f]">
+      <div className="divide-y divide-[#2a2d31]">
         {recentActivity.map(item => (
           <div key={item.id} className="flex items-start gap-3 px-4 py-3">
             {/* Timeline: icon + vertical line */}
@@ -129,7 +129,7 @@ function ActivityList() {
             {/* Text + time */}
             <div className="flex-1 min-w-0">
               <p className="text-xs text-[#e7e9ea] font-medium leading-relaxed">{item.text}</p>
-              <p className="text-[10px] text-[#71767b] mt-1">{item.time}</p>
+              <p className="text-[10px] text-[#8b9196] mt-1">{item.time}</p>
             </div>
           </div>
         ))}
@@ -152,10 +152,10 @@ function PredictionRecord() {
     { value: '+12%', label: 'ROI', green: true },
   ];
   return (
-    <div className="mx-4 bg-[#0f0f11] rounded-2xl border border-[#1f1f1f] overflow-hidden">
-      <div className="px-4 pt-4 pb-3 border-b border-[#1f1f1f] flex items-center justify-between">
+    <div className="mx-4 bg-[#141517] rounded-2xl border border-[#2a2d31] overflow-hidden">
+      <div className="px-4 pt-4 pb-3 border-b border-[#2a2d31] flex items-center justify-between">
         <h3 className="text-sm font-bold text-white">Prediction Record</h3>
-        <div className="text-[10px] font-bold text-[#71767b]">
+        <div className="text-[10px] font-bold text-[#8b9196]">
           <span className="text-green-400">4W</span>-<span className="text-[#ef4444]">3L</span>
           {' · Streak: '}<span className="text-green-400">W2</span>
         </div>
@@ -175,14 +175,14 @@ function PredictionRecord() {
         ))}
       </div>
       {/* Stats */}
-      <div className="grid grid-cols-4 border-t border-[#1f1f1f]">
+      <div className="grid grid-cols-4 border-t border-[#2a2d31]">
         {stats.map((s, i) => (
           <div
             key={s.label}
-            className={cn('py-3 text-center', i < 3 && 'border-r border-[#1f1f1f]')}
+            className={cn('py-3 text-center', i < 3 && 'border-r border-[#2a2d31]')}
           >
             <p className={cn('text-base font-black', s.green ? 'text-green-400' : 'text-white')}>{s.value}</p>
-            <p className="text-[9px] text-[#71767b] font-bold uppercase tracking-wider mt-0.5">{s.label}</p>
+            <p className="text-[9px] text-[#8b9196] font-bold uppercase tracking-wider mt-0.5">{s.label}</p>
           </div>
         ))}
       </div>
@@ -203,7 +203,7 @@ function OverviewTab({ isTipster, onBecomeTipster }: { isTipster: boolean; onBec
             <Zap className="w-4 h-4 text-[#ef4444]" />
             <p className="text-sm font-bold text-white">Become a Tipster</p>
           </div>
-          <p className="text-xs text-[#71767b] mb-3 leading-relaxed">
+          <p className="text-xs text-[#8b9196] mb-3 leading-relaxed">
             Share your expertise, build a channel and earn from your predictions.
           </p>
           <button
@@ -232,7 +232,7 @@ function PostsTab({ appUser }: { appUser: AppUser }) {
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.05 }}
-          className="px-4 py-3.5 border-b border-[#1f1f1f] hover:bg-white/[0.02] transition-colors"
+          className="px-4 py-3.5 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
         >
           <div className="flex gap-3">
             <Avatar name={appUser.name} size="md" />
@@ -242,10 +242,10 @@ function PostsTab({ appUser }: { appUser: AppUser }) {
                 {appUser.role === 'tipster' && (
                   <span className="text-[9px] bg-[#ef4444]/20 text-[#ef4444] px-1.5 py-0.5 rounded-full font-bold">TIPSTER</span>
                 )}
-                <span className="text-[#71767b] text-xs">{post.time}</span>
+                <span className="text-[#8b9196] text-xs">{post.time}</span>
               </div>
               <p className="text-sm text-[#e7e9ea] leading-relaxed mb-3">{post.content}</p>
-              <div className="flex items-center justify-between text-[#71767b]">
+              <div className="flex items-center justify-between text-[#8b9196]">
                 <button className="flex items-center gap-1 hover:text-[#ef4444] transition-colors p-1">
                   <MessageCircle className="w-4 h-4" />
                   <span className="text-xs">{fmt(post.comments)}</span>
@@ -290,7 +290,7 @@ function PeopleTab({ list }: { list: typeof followersList }) {
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.05 }}
-          className="flex items-center justify-between px-4 py-3.5 border-b border-[#1f1f1f] hover:bg-white/[0.02] transition-colors"
+          className="flex items-center justify-between px-4 py-3.5 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
         >
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <Avatar name={f.name} size="md" />
@@ -303,7 +303,7 @@ function PeopleTab({ list }: { list: typeof followersList }) {
                   </div>
                 )}
               </div>
-              <p className="text-xs text-[#71767b]">{f.handle}</p>
+              <p className="text-xs text-[#8b9196]">{f.handle}</p>
             </div>
           </div>
           <button
@@ -331,14 +331,14 @@ function SubscriptionsTab() {
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.05 }}
-          className="bg-[#0f0f11] border border-[#1f1f1f] rounded-2xl p-4"
+          className="bg-[#141517] border border-[#2a2d31] rounded-2xl p-4"
         >
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-3 min-w-0">
               <Avatar name={sub.name} size="md" />
               <div className="min-w-0">
                 <p className="font-bold text-sm text-white truncate">{sub.name}</p>
-                <p className="text-xs text-[#71767b]">{sub.handle}</p>
+                <p className="text-xs text-[#8b9196]">{sub.handle}</p>
               </div>
             </div>
             <div className="text-right shrink-0 ml-3">
@@ -413,8 +413,8 @@ function EditProfileSheet({
             </div>
 
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-3 border-b border-[#1f1f1f] shrink-0">
-              <button onClick={onClose} className="text-sm text-[#71767b] hover:text-white transition-colors font-semibold">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-[#2a2d31] shrink-0">
+              <button onClick={onClose} className="text-sm text-[#8b9196] hover:text-white transition-colors font-semibold">
                 Cancel
               </button>
               <h3 className="text-base font-black text-white">Edit Profile</h3>
@@ -446,7 +446,7 @@ function EditProfileSheet({
                 <div className="flex gap-2">
                   <button
                     onClick={() => fileRef.current?.click()}
-                    className="px-4 py-1.5 rounded-full border border-[#1f1f1f] text-xs font-bold text-white hover:bg-white/5 transition-colors"
+                    className="px-4 py-1.5 rounded-full border border-[#2a2d31] text-xs font-bold text-white hover:bg-white/5 transition-colors"
                   >
                     Change Photo
                   </button>
@@ -463,22 +463,22 @@ function EditProfileSheet({
 
               {/* Name */}
               <div>
-                <label className="text-[10px] font-bold text-[#71767b] uppercase tracking-widest mb-2 block">
+                <label className="text-[10px] font-bold text-[#8b9196] uppercase tracking-widest mb-2 block">
                   Display Name
                 </label>
                 <input
                   value={editForm.name}
                   onChange={e => setEditForm(p => ({ ...p, name: e.target.value }))}
-                  className="w-full bg-[#16161a] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-2xl px-4 py-3 text-sm text-white outline-none transition-all"
+                  className="w-full bg-[#16161a] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-2xl px-4 py-3 text-sm text-white outline-none transition-all"
                   placeholder="Your display name"
                   maxLength={50}
                 />
-                <p className="text-[10px] text-[#71767b] text-right mt-1">{editForm.name.length}/50</p>
+                <p className="text-[10px] text-[#8b9196] text-right mt-1">{editForm.name.length}/50</p>
               </div>
 
               {/* Bio */}
               <div>
-                <label className="text-[10px] font-bold text-[#71767b] uppercase tracking-widest mb-2 block">
+                <label className="text-[10px] font-bold text-[#8b9196] uppercase tracking-widest mb-2 block">
                   Bio
                 </label>
                 <textarea
@@ -486,19 +486,19 @@ function EditProfileSheet({
                   onChange={e => setEditForm(p => ({ ...p, bio: e.target.value }))}
                   rows={3}
                   maxLength={160}
-                  className="w-full bg-[#16161a] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-2xl px-4 py-3 text-sm text-white outline-none resize-none transition-all"
+                  className="w-full bg-[#16161a] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-2xl px-4 py-3 text-sm text-white outline-none resize-none transition-all"
                   placeholder="Tell people about yourself..."
                 />
-                <p className="text-[10px] text-[#71767b] text-right mt-1">{editForm.bio.length}/160</p>
+                <p className="text-[10px] text-[#8b9196] text-right mt-1">{editForm.bio.length}/160</p>
               </div>
 
               {/* Location */}
               <div>
-                <label className="text-[10px] font-bold text-[#71767b] uppercase tracking-widest mb-2 block">
+                <label className="text-[10px] font-bold text-[#8b9196] uppercase tracking-widest mb-2 block">
                   Location
                 </label>
-                <div className="flex items-center gap-2 bg-[#16161a] border border-[#1f1f1f] focus-within:border-[#ef4444]/50 rounded-2xl px-4 py-3 transition-all">
-                  <MapPin className="w-4 h-4 text-[#71767b] shrink-0" />
+                <div className="flex items-center gap-2 bg-[#16161a] border border-[#2a2d31] focus-within:border-[#ef4444]/50 rounded-2xl px-4 py-3 transition-all">
+                  <MapPin className="w-4 h-4 text-[#8b9196] shrink-0" />
                   <input
                     value={editForm.location}
                     onChange={e => setEditForm(p => ({ ...p, location: e.target.value }))}
@@ -553,7 +553,7 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
     <div className="w-full min-h-full bg-black selection:bg-[#ef4444]/30">
 
       {/* Page header — desktop only; mobile uses global header */}
-      <div className="hidden md:block sticky top-0 z-30 w-full bg-black/95 backdrop-blur-md border-b border-[#1f1f1f]">
+      <div className="hidden md:block sticky top-0 z-30 w-full bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
         <div className="flex items-center h-14 px-4">
           <div className="w-10 shrink-0" />
           <h1 className="flex-1 text-center text-base font-black text-white">Profile</h1>
@@ -568,7 +568,7 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
       </div>
 
       {/* Mobile quick actions */}
-      <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-[#1f1f1f]">
+      <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-[#2a2d31]">
         <h1 className="text-base font-black text-white">Profile</h1>
         <button
           onClick={() => navigate('/settings')}
@@ -580,7 +580,7 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
       </div>
 
       {/* ── Profile Hero ── */}
-      <div className="w-full border-b border-[#1f1f1f]">
+      <div className="w-full border-b border-[#2a2d31]">
         {/* Avatar + name block — fully centered */}
         <div className="flex flex-col items-center pt-7 pb-5 px-5 w-full">
 
@@ -593,7 +593,7 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
           <h2 className="text-xl font-black text-white text-center leading-tight w-full">
             {appUser.name || 'Arena Fan'}
           </h2>
-          <p className="text-sm text-[#71767b] text-center mt-0.5 w-full">
+          <p className="text-sm text-[#8b9196] text-center mt-0.5 w-full">
             {appUser.handle || '@user'}
           </p>
 
@@ -611,7 +611,7 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
           </p>
 
           {/* Location + join date */}
-          <div className="flex items-center gap-4 mt-2.5 text-[#71767b]">
+          <div className="flex items-center gap-4 mt-2.5 text-[#8b9196]">
             {editForm.location && (
               <div className="flex items-center gap-1">
                 <MapPin className="w-3 h-3" />
@@ -625,7 +625,7 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
           </div>
 
           {/* Stats row — full width, evenly spaced */}
-          <div className="flex w-full max-w-xs mt-5 border border-[#1f1f1f] rounded-2xl overflow-hidden bg-[#0f0f11]">
+          <div className="flex w-full max-w-xs mt-5 border border-[#2a2d31] rounded-2xl overflow-hidden bg-[#141517]">
             {[
               { value: '56', label: 'Followers' },
               { value: '28', label: 'Following' },
@@ -636,11 +636,11 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
                 onClick={() => setActiveTab(i === 0 ? 'Followers' : i === 1 ? 'Following' : 'Subscriptions')}
                 className={cn(
                   'flex-1 py-3 flex flex-col items-center hover:bg-white/5 active:bg-white/8 transition-colors',
-                  i < 2 && 'border-r border-[#1f1f1f]'
+                  i < 2 && 'border-r border-[#2a2d31]'
                 )}
               >
                 <span className="text-sm font-black text-white">{s.value}</span>
-                <span className="text-[10px] text-[#71767b] mt-0.5">{s.label}</span>
+                <span className="text-[10px] text-[#8b9196] mt-0.5">{s.label}</span>
               </button>
             ))}
           </div>
@@ -678,7 +678,7 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
 
       {/* ── Tab Bar ── */}
       <div
-        className="w-full flex border-b border-[#1f1f1f] overflow-x-auto scrollbar-none sticky top-0 z-20 bg-black"
+        className="w-full flex border-b border-[#2a2d31] overflow-x-auto scrollbar-none sticky top-0 z-20 bg-black"
       >
         {TABS.map(tab => (
           <button
@@ -688,7 +688,7 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
               'flex-1 py-3.5 text-xs font-bold whitespace-nowrap border-b-2 transition-all min-w-0 text-center',
               activeTab === tab.key
                 ? 'border-[#ef4444] text-[#ef4444]'
-                : 'border-transparent text-[#71767b] hover:text-white/80'
+                : 'border-transparent text-[#8b9196] hover:text-white/80'
             )}
           >
             {tab.label}
