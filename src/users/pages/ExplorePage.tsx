@@ -103,7 +103,7 @@ export function ExplorePage() {
   return (
     <div>
       {/* Sticky Header */}
-      <div className="sticky top-0 z-20 bg-black/90 backdrop-blur-md border-b border-[#1f1f1f]">
+      <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
         <div className="px-4 pt-3 pb-2">
           <SearchBar
             value={query}
@@ -125,7 +125,7 @@ export function ExplorePage() {
                   'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0',
                   isActive
                     ? 'bg-[#ef4444] text-white'
-                    : 'text-[#71767b] hover:text-white hover:bg-white/5'
+                    : 'text-[#8b9196] hover:text-white hover:bg-white/5'
                 )}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -160,7 +160,7 @@ export function ExplorePage() {
           {/* Trending */}
           {activeTab === 'trending' && (
             <div>
-              <div className="px-4 py-3 border-b border-[#1f1f1f]">
+              <div className="px-4 py-3 border-b border-[#2a2d31]">
                 <h2 className="text-base font-black text-white">Trending in Sports</h2>
               </div>
               {trending.map((item, i) => (
@@ -169,17 +169,17 @@ export function ExplorePage() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.04 }}
-                  className="flex items-center justify-between px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] cursor-pointer transition-colors"
+                  className="flex items-center justify-between px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-0.5">
-                      <span className="text-xs text-[#71767b]">#{i + 1} · {item.category}</span>
+                      <span className="text-xs text-[#8b9196]">#{i + 1} · {item.category}</span>
                       {item.hot && (
                         <span className="text-[9px] bg-[#ef4444]/20 text-[#ef4444] px-1.5 py-0.5 rounded-full font-bold">🔥 HOT</span>
                       )}
                     </div>
                     <p className="font-bold text-sm text-white">{item.tag}</p>
-                    <p className="text-xs text-[#71767b] mt-0.5">{item.posts} posts</p>
+                    <p className="text-xs text-[#8b9196] mt-0.5">{item.posts} posts</p>
                   </div>
                   <TrendingUp className="w-4 h-4 text-[#ef4444]" />
                 </motion.div>
@@ -212,9 +212,9 @@ export function ExplorePage() {
           {/* Search */}
           {activeTab === 'search' && (
             <div>
-              <div className="px-4 py-3 border-b border-[#1f1f1f]">
+              <div className="px-4 py-3 border-b border-[#2a2d31]">
                 <h2 className="text-base font-black text-white">Search {searchFilter === 'teams' ? 'Teams' : 'Players'}</h2>
-                <p className="mt-1 text-xs text-[#71767b]">
+                <p className="mt-1 text-xs text-[#8b9196]">
                   {query ? `Showing results for “${query}”` : `Browse the most followed ${searchFilter}.`}
                 </p>
               </div>
@@ -235,7 +235,7 @@ export function ExplorePage() {
           {/* Hashtags */}
           {activeTab === 'hashtags' && (
             <div>
-              <div className="px-4 py-3 border-b border-[#1f1f1f]">
+              <div className="px-4 py-3 border-b border-[#2a2d31]">
                 <h2 className="text-base font-black text-white">Trending Hashtags</h2>
               </div>
               {trending.map((item, i) => (
@@ -244,14 +244,14 @@ export function ExplorePage() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.04 }}
-                  className="flex items-center gap-3 px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] cursor-pointer transition-colors"
+                  className="flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
                 >
                   <div className="w-10 h-10 rounded-full bg-[#ef4444]/10 flex items-center justify-center shrink-0">
                     <Hash className="w-5 h-5 text-[#ef4444]" />
                   </div>
                   <div className="flex-1">
                     <p className="font-bold text-sm text-white">{item.tag}</p>
-                    <p className="text-xs text-[#71767b]">{item.posts} posts · {item.category}</p>
+                    <p className="text-xs text-[#8b9196]">{item.posts} posts · {item.category}</p>
                   </div>
                   {item.hot && (
                     <span className="text-[9px] bg-[#ef4444]/20 text-[#ef4444] px-1.5 py-0.5 rounded-full font-bold">🔥 HOT</span>
