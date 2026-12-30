@@ -133,7 +133,7 @@ function CommentCard({ comment, onUserClick, onReply }: { comment: Comment; onUs
             <Heart className={cn('w-3.5 h-3.5', liked && 'fill-[#ef4444]')} />
             {comment.likes + (liked ? 1 : 0)}
           </button>
-          <button onClick={() => { void navigator.share?.({ title: "Arena reply", text: comment.content }); }} className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
+          <button onClick={() => { if (navigator.share) void navigator.share({ title: "Arena reply", text: comment.content }); else void navigator.clipboard?.writeText(comment.content); }} className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
             <Share className="w-3.5 h-3.5" />
           </button>
         </div>
