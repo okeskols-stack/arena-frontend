@@ -78,12 +78,13 @@ export function NotificationsPage() {
 
   return (
     <div>
-      <div className="sticky top-0 z-20 bg-black/90 backdrop-blur-md border-b border-[#1f1f1f]">
+      <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
         <div className="px-4 py-3">
+          <div className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#8b9196]">Sample activity preview</div>
           <div className="flex items-center justify-between mb-3">
             <h1 className="text-lg font-black text-white">Notifications</h1>
             {unreadCount > 0 && (
-              <span className="text-xs text-[#71767b]">{unreadCount} unread</span>
+              <span className="text-xs text-[#8b9196]">{unreadCount} unread</span>
             )}
           </div>
 
@@ -96,7 +97,7 @@ export function NotificationsPage() {
                   'px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0',
                   activeTab === tab.key
                     ? 'bg-[#ef4444] text-white'
-                    : 'text-[#71767b] hover:text-white hover:bg-white/5'
+                    : 'text-[#8b9196] hover:text-white hover:bg-white/5'
                 )}
               >
                 {tab.label}
@@ -116,23 +117,24 @@ export function NotificationsPage() {
         >
           {filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center px-8">
-              <Bell className="w-12 h-12 text-[#71767b] mb-3" />
+              <Bell className="w-12 h-12 text-[#8b9196] mb-3" />
               <p className="font-bold text-white mb-1">No notifications</p>
-              <p className="text-sm text-[#71767b]">You're all caught up!</p>
+              <p className="text-sm text-[#8b9196]">You're all caught up!</p>
             </div>
           ) : (
             filtered.map((notif, i) => {
               const isRead = readIds.has(notif.id);
 
               return (
-                <motion.div
+                <motion.button
+                  type="button"
                   key={notif.id}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.03 }}
                   onClick={() => handleClick(notif)}
                   className={cn(
-                    'flex items-start gap-3 px-4 py-3 border-b border-[#1f1f1f] cursor-pointer transition-colors hover:bg-white/[0.02]',
+                    'w-full text-left flex items-start gap-3 px-4 py-3 border-b border-[#2a2d31] cursor-pointer transition-colors hover:bg-white/[0.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ef4444] focus-visible:outline-inset',
                     !isRead && 'bg-[#ef4444]/[0.03] border-l-2 border-l-[#ef4444]'
                   )}
                 >
@@ -142,10 +144,10 @@ export function NotificationsPage() {
                       {notif.user && <span className="font-bold text-white">{notif.user} </span>}
                       {notif.text}
                     </p>
-                    <p className="text-xs text-[#71767b] mt-0.5">{notif.time}</p>
+                    <p className="text-xs text-[#8b9196] mt-0.5">{notif.time}</p>
                   </div>
                   {!isRead && <div className="w-2 h-2 rounded-full bg-[#ef4444] shrink-0 mt-1.5" />}
-                </motion.div>
+                </motion.button>
               );
             })
           )}
