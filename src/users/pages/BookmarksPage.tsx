@@ -60,10 +60,10 @@ export function BookmarksPage() {
             onKeyDown={event => { if (event.key === "Enter") navigate(`/post/${post.id}`); }}
             className="flex gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors cursor-pointer"
           >
-            <Avatar name={post.user.name} />
+            <button type="button" onClick={event => { event.stopPropagation(); navigate(`/user/${encodeURIComponent(post.user.name)}`); }} aria-label={`Open ${post.user.name} profile`} className="h-fit rounded-full"><Avatar name={post.user.name} /></button>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                <span className="font-bold text-sm text-white truncate">{post.user.name}</span>
+                <button type="button" onClick={event => { event.stopPropagation(); navigate(`/user/${encodeURIComponent(post.user.name)}`); }} className="font-bold text-sm text-white truncate hover:underline">{post.user.name}</button>
                 {post.user.verified && (
                   <div className="w-4 h-4 rounded-full bg-[#ef4444] flex items-center justify-center shrink-0">
                     <Zap className="w-2.5 h-2.5 text-white" />
