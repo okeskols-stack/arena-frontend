@@ -96,7 +96,7 @@ function CommentCard({ comment, onUserClick }: { comment: Comment; onUserClick: 
     <motion.div
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex gap-3 px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] transition-colors"
+      className="flex gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
     >
       <Avatar name={comment.user.name} size="sm" onClick={() => onUserClick(comment.user.name)} />
       <div className="flex-1 min-w-0">
@@ -115,13 +115,13 @@ function CommentCard({ comment, onUserClick }: { comment: Comment; onUserClick: 
           {comment.user.tipster && (
             <span className="text-[9px] bg-[#ef4444]/20 text-[#ef4444] px-1.5 py-0.5 rounded-full font-bold">TIPSTER</span>
           )}
-          <span className="text-[#71767b] text-xs">{comment.user.handle} · {comment.time}</span>
-          <button className="ml-auto p-1 rounded-full hover:bg-white/5 text-[#71767b]">
+          <span className="text-[#8b9196] text-xs">{comment.user.handle} · {comment.time}</span>
+          <button className="ml-auto p-1 rounded-full hover:bg-white/5 text-[#8b9196]">
             <MoreHorizontal className="w-3.5 h-3.5" />
           </button>
         </div>
         <p className="text-sm text-[#e7e9ea] leading-relaxed mb-2">{comment.content}</p>
-        <div className="flex items-center gap-4 text-[#71767b]">
+        <div className="flex items-center gap-4 text-[#8b9196]">
           <button className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
             <MessageCircle className="w-3.5 h-3.5" />
             {comment.replies}
@@ -176,7 +176,7 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
   return (
     <div className="flex flex-col min-h-screen">
       {/* Header */}
-      <div className="sticky top-0 z-20 bg-black/90 backdrop-blur-md border-b border-[#1f1f1f] px-4 py-3 flex items-center gap-3">
+      <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31] px-4 py-3 flex items-center gap-3">
         <button onClick={onBack} className="p-1.5 rounded-full hover:bg-white/10 transition-colors">
           <ArrowLeft className="w-5 h-5 text-white" />
         </button>
@@ -184,7 +184,7 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
       </div>
 
       {/* Original Post */}
-      <div className="px-4 py-4 border-b border-[#1f1f1f]">
+      <div className="px-4 py-4 border-b border-[#2a2d31]">
         <div className="flex gap-3 mb-3">
           <Avatar
             name={post.user.name}
@@ -208,9 +208,9 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
                 <span className="text-[9px] bg-[#ef4444]/20 text-[#ef4444] px-1.5 py-0.5 rounded-full font-bold">TIPSTER</span>
               )}
             </div>
-            <p className="text-sm text-[#71767b]">{post.user.handle}</p>
+            <p className="text-sm text-[#8b9196]">{post.user.handle}</p>
           </div>
-          <button className="p-1 rounded-full hover:bg-white/5 text-[#71767b] shrink-0">
+          <button className="p-1 rounded-full hover:bg-white/5 text-[#8b9196] shrink-0">
             <MoreHorizontal className="w-4 h-4" />
           </button>
         </div>
@@ -224,28 +224,28 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
         <p className="text-base text-[#e7e9ea] leading-relaxed mb-3">{post.content}</p>
 
         {post.image && (
-          <div className="mb-3 rounded-2xl overflow-hidden border border-[#1f1f1f]">
+          <div className="mb-3 rounded-2xl overflow-hidden border border-[#2a2d31]">
             <img src={post.image} alt="Post" className="w-full max-h-80 object-cover" />
           </div>
         )}
 
         {post.video && (
-          <div className="mb-3 rounded-2xl overflow-hidden border border-[#1f1f1f]">
+          <div className="mb-3 rounded-2xl overflow-hidden border border-[#2a2d31]">
             <video src={post.video} controls className="w-full h-auto rounded-2xl" />
           </div>
         )}
 
-        <p className="text-xs text-[#71767b] mb-3">{post.time}</p>
+        <p className="text-xs text-[#8b9196] mb-3">{post.time}</p>
 
         {/* Stats row */}
-        <div className="flex items-center gap-4 py-3 border-y border-[#1f1f1f] text-sm text-[#71767b] mb-3">
+        <div className="flex items-center gap-4 py-3 border-y border-[#2a2d31] text-sm text-[#8b9196] mb-3">
           <span><span className="font-bold text-white">{fmt(post.reposts)}</span> Reposts</span>
           <span><span className="font-bold text-white">{fmt(post.likes)}</span> Likes</span>
           <span><span className="font-bold text-white">{fmt(post.comments)}</span> Replies</span>
         </div>
 
         {/* Action buttons */}
-        <div className="flex items-center justify-between text-[#71767b]">
+        <div className="flex items-center justify-between text-[#8b9196]">
           <button
             onClick={() => replyRef.current?.focus()}
             className="flex items-center gap-1.5 hover:text-[#ef4444] transition-colors group"
@@ -287,7 +287,7 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
       </div>
 
       {/* Reply composer */}
-      <div className="flex gap-3 px-4 py-3 border-b border-[#1f1f1f]">
+      <div className="flex gap-3 px-4 py-3 border-b border-[#2a2d31]">
         <Avatar name="Me" size="sm" />
         <div className="flex-1">
           <textarea
@@ -296,7 +296,7 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
             onChange={e => setReplyText(e.target.value)}
             placeholder="Post your reply..."
             rows={2}
-            className="w-full bg-transparent text-sm text-white placeholder:text-[#71767b] outline-none resize-none leading-relaxed"
+            className="w-full bg-transparent text-sm text-white placeholder:text-[#8b9196] outline-none resize-none leading-relaxed"
           />
           <div className="flex items-center justify-between mt-2">
             <div className="flex items-center gap-1 text-[#ef4444]">
@@ -321,8 +321,8 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
 
       {/* Comments */}
       <div>
-        <div className="px-4 py-2 border-b border-[#1f1f1f]">
-          <p className="text-xs text-[#71767b] font-bold">{comments.length} REPLIES</p>
+        <div className="px-4 py-2 border-b border-[#2a2d31]">
+          <p className="text-xs text-[#8b9196] font-bold">{comments.length} REPLIES</p>
         </div>
         <AnimatePresence>
           {comments.map(comment => (
