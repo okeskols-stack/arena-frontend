@@ -160,12 +160,14 @@ export function ExplorePage() {
                 <h2 className="text-base font-black text-white">Trending in Sports</h2>
               </div>
               {trending.filter(item => !query || item.tag.toLowerCase().includes(query.toLowerCase())).map((item, i) => (
-                <motion.div
+                <motion.button
+                  type="button"
                   key={item.id}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.04 }}
-                  className="flex items-center justify-between px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
+                  onClick={() => navigate(`/search?q=%23${encodeURIComponent(item.tag.replace(/^#/, ''))}`)}
+                  className="w-full text-left flex items-center justify-between px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-0.5">
@@ -178,7 +180,7 @@ export function ExplorePage() {
                     <p className="text-xs text-[#8b9196] mt-0.5">{item.posts} posts</p>
                   </div>
                   <TrendingUp className="w-4 h-4 text-[#ef4444]" />
-                </motion.div>
+                </motion.button>
               ))}
             </div>
           )}
