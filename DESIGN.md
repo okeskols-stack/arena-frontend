@@ -75,7 +75,7 @@ colors: {
 
 ## 3. Typography
 
-Font: Inter. Line height is 1.4 for body copy unless stated.
+Font: native system UI first (San Francisco on Apple platforms), then Segoe UI, Inter, Outfit and sans-serif fallbacks. Line height is 1.4 for body copy unless stated.
 
 | Role | Size / weight | Where |
 |---|---|---|
@@ -315,8 +315,53 @@ Build these once and reuse them. Each is drawn in the Figma frames named in brac
 
 ## 9. Suggested build order
 
-1. Add the tokens to Tailwind and load Inter.
-2. Build the shell: `Sidebar`, `Header`, `RightSidebar`, mobile bottom nav and drawer.
-3. Build the shared components in section 6.
-4. Build screens in this order: Home, Live and Match, Predictions and Prediction detail, Profile and tipster profile, Wallet flows, Create flows, Communities, Messages, Explore, Settings, Tipster dashboard, Admin, Auth.
-5. Add the new routes from section 7 marked "New".
+1. Establish responsive tokens and the cross-platform app shell.
+2. Refine the shared shell: `Sidebar`, `Header`, `RightSidebar`, mobile bottom navigation and drawer.
+3. Build and standardize the shared components in section 6.
+4. Refine screens in this order: Home, Live and Match, Predictions and Prediction detail, Profile and tipster profile, Wallet flows, Create flows, Communities, Messages, Explore, Settings, Tipster dashboard, Admin, Auth.
+5. Implement new routes from section 7 only after their required product behaviour and data contracts are defined.
+
+
+---
+
+## 10. Cross-platform app design foundation
+
+The visual language is iOS-inspired, not iOS-exclusive. Arena remains a responsive web application and must work in current desktop and mobile browsers on Apple, Android, Windows and other supported platforms.
+
+### Platform adaptation
+
+- **Phones:** compact top bar, bottom navigation, safe-area spacing, 44px minimum touch targets, full-width sheets and one-column content.
+- **Tablets (768–1279px):** compact icon navigation rail, fluid central content and no permanently reserved right rail.
+- **Desktop (1280px and wider):** expanded navigation, central content column and optional contextual right rail. Use available width without stretching reading-heavy content.
+- **Large desktop:** keep the content hierarchy centred and capped; do not enlarge every card and text element simply because the viewport is wider.
+
+### Foundation tokens
+
+The current implementation defines the core tokens in `src/index.css` and exposes the semantic palette through `tailwind.config.js`.
+
+| Token | Value | Purpose |
+|---|---|---|
+| App background | `#0A0A0B` | Main canvas |
+| Surface | `#141517` | Cards and panels |
+| Raised surface | `#1C1E21` | Inputs and nested surfaces |
+| Hover surface | `#24272B` | Hover and pressed context |
+| Border | `#2A2D31` | Dividers and outlines |
+| Primary text | `#F1F3F4` | Main content |
+| Secondary text | `#8B9196` | Supporting content |
+| Accent | `#EF4444` | Primary action and active state |
+| Soft accent | `#3A1618` | Subtle active backgrounds |
+
+### Interaction and accessibility
+
+- Prefer restrained transitions and clear pressed, hover, focus and disabled states.
+- Respect `prefers-reduced-motion`.
+- Keep keyboard focus visible.
+- Use semantic buttons and links with accessible names.
+- Keep touch targets at least 44px.
+- Respect device safe areas without making desktop layouts unnecessarily inset.
+- Do not rely on colour alone to communicate status.
+- Use native system typography where available, with web-safe fallbacks.
+
+### Implementation boundary
+
+This design foundation changes presentation and responsive layout only. It does not authorize changes to authentication rules, role permissions, API contracts, database models, payment logic or server-side business rules. Any UI work that exposes a missing backend capability must remain clearly identified as a frontend state until that capability is separately implemented.
