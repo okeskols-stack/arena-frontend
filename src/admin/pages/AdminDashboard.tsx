@@ -22,7 +22,7 @@ const AdminDashboard: React.FC = () => {
   useEffect(() => {
     const fetchAdminData = async () => {
       try {
-        // Mock data - replace with actual API calls
+        // Static interface preview data. This screen is presentation-only.
         setStats({
           totalUsers: 15420,
           totalTipsters: 342,
@@ -45,7 +45,7 @@ const AdminDashboard: React.FC = () => {
     return (
       <div className="flex flex-col items-center justify-center min-h-[16rem] gap-3">
         <div className="w-10 h-10 rounded-full border-4 border-[#ef4444] border-t-transparent animate-spin" />
-        <p className="text-sm text-[#71767b] font-semibold">Loading admin dashboard...</p>
+        <p className="text-sm text-[#8b9196] font-semibold">Loading admin dashboard...</p>
       </div>
     );
   }
@@ -53,7 +53,7 @@ const AdminDashboard: React.FC = () => {
   if (!stats) {
     return (
       <div className="text-center py-16 px-6">
-        <p className="text-[#71767b]">Failed to load admin data</p>
+        <p className="text-[#8b9196]">Failed to load admin data</p>
       </div>
     );
   }
@@ -70,8 +70,8 @@ const AdminDashboard: React.FC = () => {
             stats.systemHealth === 'good' ? 'bg-green-500' :
             stats.systemHealth === 'warning' ? 'bg-yellow-500' : 'bg-red-500'
           }`} />
-          <span className="text-xs text-[#71767b] capitalize">
-            System: {stats.systemHealth}
+          <span className="text-xs text-[#8b9196] capitalize">
+            Preview status: {stats.systemHealth}
           </span>
         </div>
       </div>
@@ -135,12 +135,12 @@ const AdminDashboard: React.FC = () => {
             { title: 'User reported content', desc: 'Inappropriate prediction in Premier League section', time: '4 hours ago' },
             { title: 'System backup completed', desc: 'Daily backup finished successfully', time: '6 hours ago' },
           ].map((item) => (
-            <div key={item.title} className="flex items-start justify-between gap-3 py-2 border-b border-[#1f1f1f] last:border-0">
+            <div key={item.title} className="flex items-start justify-between gap-3 py-2 border-b border-[#2a2d31] last:border-0">
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-white">{item.title}</p>
-                <p className="text-xs text-[#71767b] mt-0.5">{item.desc}</p>
+                <p className="text-xs text-[#8b9196] mt-0.5">{item.desc}</p>
               </div>
-              <span className="text-xs text-[#71767b] shrink-0">{item.time}</span>
+              <span className="text-xs text-[#8b9196] shrink-0">{item.time}</span>
             </div>
           ))}
         </div>
