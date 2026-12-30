@@ -36,6 +36,7 @@ export function PredictionCard({ card, onUserClick, onMatchClick }: PredictionCa
   };
 
   return (
+    <>
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -214,5 +215,6 @@ export function PredictionCard({ card, onUserClick, onMatchClick }: PredictionCa
           shareUrl={`${window.location.origin}/post/${card.id}`}
         />
       )}
+    </>
   );
 }
