@@ -140,15 +140,19 @@ const MainLayout: React.FC = () => {
     '/become-tipster',
     '/live/match',
     '/teams/',
+    '/team/',
     '/players/',
+    '/player/',
     '/posts/',
+    '/post/',
+    '/videos/',
   ];
 
   const hideOnMobile = hideMobileNavAndHeaderPaths.some(path => location.pathname.startsWith(path)) || showDetailView;
   const shouldShowGlobalHeader = !mobileView || !hideOnMobile;
   const shouldShowBottomNav = !sidebarOpen && (!mobileView || !hideOnMobile);
 
-  const isFullBleedLayout = ['/messages', '/predictions', '/profile', '/user', '/videos', '/teams/', '/players/', '/posts/', '/admin'].some(path => location.pathname.startsWith(path));
+  const isFullBleedLayout = ['/messages', '/predictions', '/profile', '/user', '/videos', '/teams/', '/team/', '/players/', '/player/', '/posts/', '/post/', '/admin'].some(path => location.pathname.startsWith(path));
   const needsMobileNavPadding = mobileView && !hideOnMobile && !sidebarOpen;
 
   return (
@@ -216,6 +220,10 @@ const MainLayout: React.FC = () => {
                     {/* Public Routes (accessible by all authenticated users) */}
                     <Route path="/" element={<HomePage />} />
                     <Route path="/live/match/:id" element={<LivePage />} />
+                    <Route path="/match/:id" element={<LivePage />} />
+                    <Route path="/search" element={<ExplorePage />} />
+                    <Route path="/hashtag/:tag" element={<ExplorePage />} />
+                    <Route path="/videos/:videoId" element={<VideoPage />} />
                     <Route path="/live" element={<LivePage />} />
                     <Route path="/explore" element={<ExplorePage />} />
                     <Route path="/feed" element={<FeedProvider><FeedPage /></FeedProvider>} />
