@@ -94,7 +94,7 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
     >
       <div className="flex items-center gap-3 px-4 pt-4 pb-3">
         <button type="button" onClick={() => onUserClick?.(card.user.name)} className="flex min-w-0 items-center gap-3 text-left" aria-label={`Open ${card.user.name}'s profile`}>
-          <img src={card.user.avatar} alt="" className="h-10 w-10 shrink-0 rounded-full bg-[#1c1e21] object-cover" />
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1c1e21] text-lg">{card.user.avatar?.startsWith("http") ? <img src={card.user.avatar} alt="" className="h-full w-full object-cover" /> : card.user.avatar || card.user.name.slice(0, 1).toUpperCase()}</span>
           <span className="min-w-0">
             <span className="block truncate text-sm font-bold text-white">{card.user.name}{card.user.verified ? ' ✓' : ''}</span>
             <span className="block truncate text-xs text-[#8b9196]">{card.user.handle} · {card.timestamp}</span>
@@ -112,6 +112,7 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
         <video
           ref={videoRef}
           src={card.videoUrl}
+          poster={card.thumbnailUrl}
           className="w-full h-full object-cover"
           preload="metadata"
           crossOrigin="anonymous"
@@ -303,6 +304,7 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
         <div>
           <button type="button" onClick={() => navigate(`/post/${card.id}`)} className="block text-left font-bold text-white text-sm leading-tight mb-1 hover:text-[#ef4444]">{card.title}</button>
           <p className="text-xs text-[#8b9196] line-clamp-2">{card.description}</p>
+          {card.match && <button type="button" onClick={() => navigate(`/live/match/${card.match!.id}`)} className="mt-2 inline-flex min-h-touch items-center rounded-full border border-[#2a2d31] bg-[#141517] px-3 text-[11px] font-semibold text-[#8b9196] hover:text-white">Match: {card.match.home} vs {card.match.away}</button>}
           {shareFeedback && <p role="status" className="mt-2 text-xs text-[#8b9196]">{shareFeedback}</p>}
         </div>
       </div>
