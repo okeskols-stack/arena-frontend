@@ -1,11 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, Clock, Calendar, Trophy, ChevronRight } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { MatchDetailPage } from './Matchdetailpage';
 import { useDetailView } from '../../contexts/DetailViewContext';
-import { useEffect } from 'react';
 
 // ── Types ─────────────────────────────────────────────────────
 interface Match {
