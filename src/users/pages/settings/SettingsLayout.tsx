@@ -35,7 +35,7 @@ export function SettingsLayout() {
   return (
     <SettingsProvider>
       <div className="min-h-full">
-        <div className="sticky top-0 z-20 bg-black/90 backdrop-blur-md border-b border-[#1f1f1f]">
+        <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
           <div className="px-4 py-3 flex items-center gap-3">
             {!isHub ? (
               <button
