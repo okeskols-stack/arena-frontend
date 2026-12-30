@@ -44,9 +44,9 @@ export function SettingsHub() {
   const navigate = useNavigate();
 
   return (
-    <div className="divide-y divide-[#1f1f1f]">
-      <p className="px-4 py-3 text-xs text-[#71767b] leading-relaxed">
-        Manage your Arena preferences. Account, privacy, notifications, display, and security settings require server sync when the backend is connected.
+    <div className="divide-y divide-[#2a2d31]">
+      <p className="px-4 py-3 text-xs text-[#8b9196] leading-relaxed">
+        Manage your Arena preferences across account, privacy, notifications, display, and security.
       </p>
       {SECTIONS.map((section) => {
         const Icon = section.icon;
@@ -62,9 +62,9 @@ export function SettingsHub() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold text-white">{section.label}</p>
-              <p className="text-xs text-[#71767b] mt-0.5 line-clamp-2">{section.desc}</p>
+              <p className="text-xs text-[#8b9196] mt-0.5 line-clamp-2">{section.desc}</p>
             </div>
-            <ChevronRight className={cn('w-4 h-4 text-[#71767b] shrink-0')} />
+            <ChevronRight className={cn('w-4 h-4 text-[#8b9196] shrink-0')} />
           </button>
         );
       })}
