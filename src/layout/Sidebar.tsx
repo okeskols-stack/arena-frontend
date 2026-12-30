@@ -5,6 +5,7 @@ import {
   Search,
   Zap,
   MessageCircle,
+  Newspaper,
   Bell,
   Users,
   Trophy,
@@ -38,7 +39,7 @@ interface SidebarProps {
 
 const userNavItems: NavItem[] = [
   { icon: Home, label: 'Home', path: '/' },
-  { icon: MessageCircle, label: 'Social', path: '/feed' },
+  { icon: Newspaper, label: 'Social', path: '/feed' },
   { icon: Search, label: 'Explore', path: '/explore' },
   { icon: Zap, label: 'Live', path: '/live', isLive: true },
   { icon: Target, label: 'Predictions', path: '/predictions' },
