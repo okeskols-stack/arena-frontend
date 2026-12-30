@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Heart, MessageCircle, Repeat2,
   Bookmark, Share, Zap, Trash2
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
+import { ShareSheet } from '../../components/SharedComponents';
 
 const initialBookmarks = [
   { id: 'b1', user: { name: 'Transfer News', handle: '@transfernews', verified: true, tipster: false }, content: '🚨 BREAKING: Real Madrid are closing in on a summer deal. More details dropping in the next hour. #TransferNews', time: '3h ago', likes: 5621, comments: 892, reposts: 1203, tag: 'Transfers' },
@@ -24,6 +26,9 @@ function Avatar({ name }: { name: string }) {
 }
 
 export function BookmarksPage() {
+  const navigate = useNavigate();
+  const [sharePost, setSharePost] = useState<{ id: string; content: string } | null>(null);
+  const [reposted, setReposted] = useState<Record<string, boolean>>({});
   const [bookmarks, setBookmarks] = useState(initialBookmarks);
   const [liked, setLiked] = useState<Record<string, boolean>>({});
   const fmt = (n: number) => n >= 1000 ? `${(n / 1000).toFixed(1)}K` : String(n);
@@ -49,7 +54,11 @@ export function BookmarksPage() {
         ) : bookmarks.map((post, i) => (
           <motion.div key={post.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -100 }}
             transition={{ delay: i * 0.04 }}
-            className="flex gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
+            onClick={() => navigate(`/post/${post.id}`)}
+            role="link"
+            tabIndex={0}
+            onKeyDown={event => { if (event.key === "Enter") navigate(`/post/${post.id}`); }}
+            className="flex gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors cursor-pointer"
           >
             <Avatar name={post.user.name} />
             <div className="flex-1 min-w-0">
@@ -64,7 +73,7 @@ export function BookmarksPage() {
                   <span className="text-[9px] bg-[#ef4444]/20 text-[#ef4444] px-1.5 py-0.5 rounded-full font-bold shrink-0">TIPSTER</span>
                 )}
                 <span className="text-[#8b9196] text-xs">{post.user.handle} · {post.time}</span>
-                <button onClick={() => removeBookmark(post.id)}
+                <button onClick={event => { event.stopPropagation(); removeBookmark(post.id); }}
                   className="ml-auto p-1 rounded-full hover:bg-[#ef4444]/10 text-[#8b9196] hover:text-[#ef4444] transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -75,28 +84,33 @@ export function BookmarksPage() {
               )}
               <p className="text-sm text-[#e7e9ea] leading-relaxed mb-3">{post.content}</p>
               <div className="flex items-center justify-between text-[#8b9196]">
-                <button className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
+                <button onClick={event => { event.stopPropagation(); navigate(`/post/${post.id}`); }} className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
                   <MessageCircle className="w-4 h-4" />{fmt(post.comments)}
                 </button>
-                <button className="flex items-center gap-1 text-xs hover:text-green-500 transition-colors">
-                  <Repeat2 className="w-4 h-4" />{fmt(post.reposts)}
+                <button onClick={event => { event.stopPropagation(); setReposted(current => ({ ...current, [post.id]: !current[post.id] })); }} className="flex items-center gap-1 text-xs hover:text-green-500 transition-colors">
+                  <Repeat2 className="w-4 h-4" />{fmt(post.reposts + (reposted[post.id] ? 1 : 0))}
                 </button>
-                <button onClick={() => setLiked(l => ({ ...l, [post.id]: !l[post.id] }))}
+                <button onClick={event => { event.stopPropagation(); setLiked(l => ({ ...l, [post.id]: !l[post.id] })); }}
                   className={cn('flex items-center gap-1 text-xs transition-colors', liked[post.id] ? 'text-[#ef4444]' : 'hover:text-[#ef4444]')}
                 >
                   <Heart className={cn('w-4 h-4', liked[post.id] && 'fill-[#ef4444]')} />
                   {fmt(post.likes + (liked[post.id] ? 1 : 0))}
                 </button>
-                <button onClick={() => removeBookmark(post.id)} className="flex items-center gap-1 text-xs text-[#ef4444] hover:text-red-300 transition-colors">
+                <button onClick={event => { event.stopPropagation(); removeBookmark(post.id); }} className="flex items-center gap-1 text-xs text-[#ef4444] hover:text-red-300 transition-colors">
                   <Bookmark className="w-4 h-4 fill-[#ef4444]" />
                 </button>
-                <button className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
+                <button onClick={event => { event.stopPropagation(); setSharePost(post); }} className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
                   <Share className="w-4 h-4" />
                 </button>
               </div>
             </div>
           </motion.div>
         ))}
+      </AnimatePresence>
+      <AnimatePresence>
+        {sharePost && (
+          <ShareSheet onClose={() => setSharePost(null)} postContent={sharePost.content} shareUrl={`${window.location.origin}/post/${sharePost.id}`} />
+        )}
       </AnimatePresence>
     </div>
   );
