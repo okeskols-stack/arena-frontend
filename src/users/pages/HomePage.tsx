@@ -662,6 +662,8 @@ export function HomePage() {
               </div>
             </div>
 
+            <p className="px-4 pt-2 text-[10px] text-[#8b9196]">Sample community feed · posts and reactions are preview-only.</p>
+
             {/* Search label */}
             {searchQuery && (
               <div className="px-4 py-2 border-b border-[#2a2d31]">
