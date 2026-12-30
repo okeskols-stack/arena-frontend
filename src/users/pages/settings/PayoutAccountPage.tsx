@@ -10,42 +10,42 @@ export function PayoutAccountPage() {
 
   return (
     <div>
-      <p className="px-4 py-3 text-xs text-[#71767b] leading-relaxed border-b border-[#1f1f1f]">
+      <p className="px-4 py-3 text-xs text-[#8b9196] leading-relaxed border-b border-[#2a2d31]">
         Add the bank account where your tipster earnings will be paid out. Details are stored locally until payout API is connected.
       </p>
 
       <div className="p-4 space-y-4">
-        <div className="flex items-center gap-3 p-4 bg-[#111] border border-[#1f1f1f] rounded-xl">
+        <div className="flex items-center gap-3 p-4 bg-[#141517] border border-[#2a2d31] rounded-xl">
           <Building2 className="w-8 h-8 text-[#ef4444] shrink-0" />
           <div>
             <p className="text-sm font-bold text-white">Nigerian Bank Account</p>
-            <p className="text-xs text-[#71767b]">Payouts processed within 2–3 business days</p>
+            <p className="text-xs text-[#8b9196]">Payouts processed within 2–3 business days</p>
           </div>
         </div>
 
         <div>
-          <label className="text-xs text-[#71767b] font-semibold mb-1 block">Bank Name</label>
+          <label className="text-xs text-[#8b9196] font-semibold mb-1 block">Bank Name</label>
           <input
             value={bankName}
             onChange={(e) => setBankName(e.target.value)}
-            className="w-full bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+            className="w-full bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
           />
         </div>
         <div>
-          <label className="text-xs text-[#71767b] font-semibold mb-1 block">Account Number</label>
+          <label className="text-xs text-[#8b9196] font-semibold mb-1 block">Account Number</label>
           <input
             value={accountNumber}
             onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
             inputMode="numeric"
-            className="w-full bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+            className="w-full bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
           />
         </div>
         <div>
-          <label className="text-xs text-[#71767b] font-semibold mb-1 block">Account Name</label>
+          <label className="text-xs text-[#8b9196] font-semibold mb-1 block">Account Name</label>
           <input
             value={accountName}
             onChange={(e) => setAccountName(e.target.value)}
-            className="w-full bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
+            className="w-full bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white outline-none"
           />
         </div>
 
