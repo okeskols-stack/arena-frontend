@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Heart, MessageCircle, Repeat2, Bookmark, Share } from 'lucide-react';
 import { useFeedStore } from '../../stores/feedStore';
+import { cn } from '../../lib/utils';
 import type { AnalysisCard as AnalysisCardType } from '../../types/feed';
 import { MoreMenu, ShareSheet } from '../SharedComponents';
 
