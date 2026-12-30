@@ -6,6 +6,7 @@ import type { FeedCard, CardType } from '../../types/feed';
 
 interface FeedContainerProps {
   filter?: CardType | 'all';
+  cardId?: string;
   onUserClick?: (userId: string) => void;
   onMatchClick?: (matchId: string) => void;
   onFollowClick?: (userId: string) => void;
@@ -14,6 +15,7 @@ interface FeedContainerProps {
 
 export function FeedContainer({
   filter = 'all',
+  cardId,
   onUserClick,
   onMatchClick,
   onFollowClick,
@@ -24,6 +26,8 @@ export function FeedContainer({
     sort: 'new',
     filter: filter === 'all' ? undefined : [filter],
   });
+
+  const visibleCards = cardId ? cards.filter(card => card.id === cardId) : cards;
 
   const { containerRef, sentinelRef } = useInfiniteScroll({
     onLoadMore: loadMore,
@@ -77,7 +81,7 @@ export function FeedContainer({
       {/* Feed Cards */}
       <div className="space-y-4">
         <AnimatePresence mode="popLayout">
-          {cards.map((card: FeedCard, index: number) => (
+          {visibleCards.map((card: FeedCard, index: number) => (
             <motion.div
               key={card.id}
               layout
@@ -111,7 +115,7 @@ export function FeedContainer({
           </motion.div>
         )}
 
-        {!hasMore && cards.length > 0 && (
+        {!hasMore && visibleCards.length > 0 && (
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -123,7 +127,7 @@ export function FeedContainer({
       </div>
 
       {/* Empty State */}
-      {cards.length === 0 && !loading && !error && (
+      {visibleCards.length === 0 && !loading && !error && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -139,7 +143,7 @@ export function FeedContainer({
         </motion.div>
       )}
 
-      {cards.length === 0 && !loading && error && (
+      {visibleCards.length === 0 && !loading && error && (
         <div className="py-12 text-center">
           <p className="font-bold text-white mb-1">Feed unavailable</p>
           <p className="text-sm text-[#71767b]">Check your connection and try again.</p>
