@@ -11,7 +11,7 @@ const INITIAL_MUTED = [
 
 function Avatar({ name }: { name: string }) {
   return (
-    <div className="w-10 h-10 rounded-full bg-[#71767b]/20 flex items-center justify-center text-sm font-black text-[#71767b] shrink-0">
+    <div className="w-10 h-10 rounded-full bg-[#71767b]/20 flex items-center justify-center text-sm font-black text-[#8b9196] shrink-0">
       {name[0]?.toUpperCase()}
     </div>
   );
@@ -28,30 +28,30 @@ export function MutedAccountsPage() {
 
   return (
     <div>
-      <p className="px-4 py-3 text-xs text-[#71767b] leading-relaxed border-b border-[#1f1f1f]">
+      <p className="px-4 py-3 text-xs text-[#8b9196] leading-relaxed border-b border-[#2a2d31]">
         Muted accounts stay followed but their posts and notifications are hidden from your feed.
       </p>
 
       {muted.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
-          <VolumeX className="w-10 h-10 text-[#71767b] mb-3" />
+          <VolumeX className="w-10 h-10 text-[#8b9196] mb-3" />
           <p className="text-sm font-bold text-white">No muted accounts</p>
-          <p className="text-xs text-[#71767b] mt-1">Accounts you mute will appear here.</p>
+          <p className="text-xs text-[#8b9196] mt-1">Accounts you mute will appear here.</p>
         </div>
       ) : (
-        <div className="divide-y divide-[#1f1f1f]">
+        <div className="divide-y divide-[#2a2d31]">
           {muted.map((user) => (
             <div key={user.id} className="flex items-center gap-3 px-4 py-3">
               <Avatar name={user.name} />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-bold text-white truncate">{user.name}</p>
-                <p className="text-xs text-[#71767b] truncate">{user.handle}</p>
+                <p className="text-xs text-[#8b9196] truncate">{user.handle}</p>
               </div>
               <button
                 type="button"
                 onClick={() => unmute(user.id, user.name)}
                 className={cn(
-                  'px-3 py-1.5 rounded-full border border-[#1f1f1f] text-xs font-bold text-white',
+                  'px-3 py-1.5 rounded-full border border-[#2a2d31] text-xs font-bold text-white',
                   'hover:bg-white/5 transition-colors shrink-0'
                 )}
               >
