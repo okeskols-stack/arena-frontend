@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Heart, MessageCircle, Repeat2, Bookmark, Share } from 'lucide-react';
 import { useFeedStore } from '../../stores/feedStore';
 import type { AnalysisCard as AnalysisCardType } from '../../types/feed';
+import { MoreMenu, ShareSheet } from '../SharedComponents';
 
 interface AnalysisCardProps {
   card: AnalysisCardType;
@@ -11,6 +13,10 @@ interface AnalysisCardProps {
 }
 
 export function AnalysisCard({ card, onUserClick, onMatchClick }: AnalysisCardProps) {
+  const navigate = useNavigate();
+  const [reposted, setReposted] = useState(false);
+  const [showMore, setShowMore] = useState(false);
+  const [showShare, setShowShare] = useState(false);
   const [liked, setLiked] = useState(card.liked || false);
   const [bookmarked, setBookmarked] = useState(card.bookmarked || false);
   const [likes, setLikes] = useState(card.likes || 0);
@@ -28,6 +34,7 @@ export function AnalysisCard({ card, onUserClick, onMatchClick }: AnalysisCardPr
   };
 
   return (
+    <>
     <motion.div
       layout
       className="bg-[#0a0a0a] rounded-2xl border border-[#1f1f1f] overflow-hidden hover:border-[#ef4444]/30 transition-colors"
@@ -35,13 +42,7 @@ export function AnalysisCard({ card, onUserClick, onMatchClick }: AnalysisCardPr
       {/* Header */}
       <div className="p-4 border-b border-[#1f1f1f]">
         <div className="flex items-center gap-3 mb-3">
-          <motion.img
-            whileHover={{ scale: 1.05 }}
-            src={card.user.avatar}
-            alt={card.user.name}
-            className="w-12 h-12 rounded-full object-cover cursor-pointer"
-            onClick={() => onUserClick?.(card.user.name)}
-          />
+          <button type="button" onClick={() => onUserClick?.(card.user.name)} aria-label={`Open ${card.user.name} profile`} className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1c1e21] text-lg">{card.user.avatar?.startsWith("http") ? <img src={card.user.avatar} alt="" className="h-full w-full object-cover" /> : card.user.avatar || card.user.name.slice(0, 1).toUpperCase()}</button>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
               <p className="font-bold text-white truncate">{card.user.name}</p>
@@ -62,7 +63,7 @@ export function AnalysisCard({ card, onUserClick, onMatchClick }: AnalysisCardPr
             </div>
             <p className="text-xs text-[#71767b]">@{card.user.handle}</p>
           </div>
-          <button className="text-[#71767b] hover:text-[#ef4444] transition-colors">⋯</button>
+          <button type="button" onClick={() => setShowMore(true)} aria-label="Analysis post options" className="text-[#71767b] hover:text-[#ef4444] transition-colors">⋯</button>
         </div>
       </div>
 
@@ -152,6 +153,7 @@ export function AnalysisCard({ card, onUserClick, onMatchClick }: AnalysisCardPr
         <motion.button
           whileHover={{ scale: 1.1, color: '#ef4444' }}
           whileTap={{ scale: 0.95 }}
+          onClick={() => navigate(`/post/${card.id}`)}
           className="flex items-center gap-2 hover:text-[#ef4444] transition-colors"
         >
           <MessageCircle size={18} />
@@ -161,10 +163,11 @@ export function AnalysisCard({ card, onUserClick, onMatchClick }: AnalysisCardPr
         <motion.button
           whileHover={{ scale: 1.1, color: '#ef4444' }}
           whileTap={{ scale: 0.95 }}
-          className="flex items-center gap-2 hover:text-[#ef4444] transition-colors"
+          onClick={() => setReposted(value => !value)}
+          className={cn("flex items-center gap-2 transition-colors", reposted ? "text-green-400" : "hover:text-green-400")}
         >
           <Repeat2 size={18} />
-          <span className="text-xs">{card.reposts || 0}</span>
+          <span className="text-xs">{(card.reposts || 0) + (reposted ? 1 : 0)}</span>
         </motion.button>
 
         <motion.button
@@ -181,11 +184,15 @@ export function AnalysisCard({ card, onUserClick, onMatchClick }: AnalysisCardPr
         <motion.button
           whileHover={{ scale: 1.1, color: '#ef4444' }}
           whileTap={{ scale: 0.95 }}
+          onClick={() => setShowShare(true)}
           className="flex items-center gap-2 hover:text-[#ef4444] transition-colors"
         >
           <Share size={18} />
         </motion.button>
       </div>
     </motion.div>
+      {showMore && <MoreMenu onClose={() => setShowMore(false)} userName={card.user.name} onRepost={() => setReposted(true)} onQuote={() => navigate(`/post/${card.id}`)} onShare={() => setShowShare(true)} />}
+      {showShare && <ShareSheet onClose={() => setShowShare(false)} postContent={card.content} shareUrl={`${window.location.origin}/post/${card.id}`} />}
+    </>
   );
 }
