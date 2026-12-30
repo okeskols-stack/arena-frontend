@@ -40,7 +40,7 @@ export function AnalysisCard({ card, onUserClick, onMatchClick }: AnalysisCardPr
             src={card.user.avatar}
             alt={card.user.name}
             className="w-12 h-12 rounded-full object-cover cursor-pointer"
-            onClick={() => onUserClick?.(card.user.id)}
+            onClick={() => onUserClick?.(card.user.name)}
           />
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
