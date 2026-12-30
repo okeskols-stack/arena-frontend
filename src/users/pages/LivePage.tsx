@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, Clock, Calendar, Trophy, ChevronRight } from 'lucide-react';
 import { cn } from '../../lib/utils';
@@ -130,12 +131,18 @@ function MatchCard({ match, onClick }: { match: Match; onClick: () => void }) {
 
 // ── Live Page ─────────────────────────────────────────────────
 export function LivePage() {
+  const { id: routeMatchId } = useParams();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'live' | 'today' | 'upcoming' | 'results'>('live');
   const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
 
-  // If a match is selected show the detail page
+  // Support both in-page selection and directly shareable match URLs.
+  if (routeMatchId) {
+    return <MatchDetailPage matchId={routeMatchId} onBack={() => navigate('/live')} />;
+  }
+
   if (selectedMatchId) {
-    return <MatchDetailPage onBack={() => setSelectedMatchId(null)} />;
+    return <MatchDetailPage matchId={selectedMatchId} onBack={() => setSelectedMatchId(null)} />;
   }
 
   const tabs = [
