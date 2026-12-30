@@ -407,6 +407,9 @@ export function CommunitiesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
               onClick={() => navigate(`/communities/${community.id}`, { state: { community } })}
+              role="link"
+              tabIndex={0}
+              onKeyDown={event => { if (event.key === "Enter") navigate(`/communities/${community.id}`, { state: { community } }); }}
               className="flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
             >
               <div className="w-12 h-12 rounded-2xl bg-[#ef4444]/10 border border-[#ef4444]/20 flex items-center justify-center text-2xl shrink-0">
