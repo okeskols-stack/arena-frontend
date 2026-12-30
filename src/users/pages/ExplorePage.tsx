@@ -1,12 +1,11 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, TrendingUp, Hash, Trophy
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { SearchBar, FilterTabs, SearchResultsList } from '../../components/SearchComponents';
-import { TeamDetailPage } from './TeamDetailPage';
-import { PlayerProfilePage } from './PlayerProfilePage';
 
 // ── Mock Data ─────────────────────────────────────────────────
 const trending = [
@@ -55,19 +54,10 @@ const players = [
 
 // ── Explore Page ──────────────────────────────────────────────
 export function ExplorePage() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'trending' | 'sports' | 'search' | 'hashtags'>('trending');
   const [searchFilter, setSearchFilter] = useState<'teams' | 'players'>('teams');
   const [query, setQuery] = useState('');
-  const [selectedTeam, setSelectedTeam] = useState<string | null>(null);
-  const [selectedPlayer, setSelectedPlayer] = useState<string | null>(null);
-
-  if (selectedTeam) {
-    return <TeamDetailPage onBack={() => setSelectedTeam(null)} />;
-  }
-
-  if (selectedPlayer) {
-    return <PlayerProfilePage onBack={() => setSelectedPlayer(null)} />;
-  }
 
   const tabs = [
     { key: 'trending', label: 'Trending', icon: TrendingUp },
@@ -230,9 +220,9 @@ export function ExplorePage() {
                 emptyText={`No ${searchFilter} matched your search.`}
                 onSelect={(id: string) => {
                   if (searchFilter === 'teams') {
-                    setSelectedTeam(id);
+                    navigate(`/team/${id}`);
                   } else {
-                    setSelectedPlayer(id);
+                    navigate(`/player/${id}`);
                   }
                 }}
               />
