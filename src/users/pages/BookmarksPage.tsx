@@ -32,9 +32,9 @@ export function BookmarksPage() {
 
   return (
     <div>
-      <div className="sticky top-0 z-20 bg-black/90 backdrop-blur-md border-b border-[#1f1f1f] px-4 py-3">
+      <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31] px-4 py-3">
         <h1 className="text-lg font-black text-white">Bookmarks</h1>
-        <p className="text-xs text-[#71767b] mt-0.5">{bookmarks.length} saved posts</p>
+        <p className="text-xs text-[#8b9196] mt-0.5">{bookmarks.length} saved posts</p>
       </div>
 
       <AnimatePresence>
@@ -42,14 +42,14 @@ export function BookmarksPage() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
             className="flex flex-col items-center justify-center py-20 text-center px-8"
           >
-            <Bookmark className="w-12 h-12 text-[#71767b] mb-3" />
+            <Bookmark className="w-12 h-12 text-[#8b9196] mb-3" />
             <p className="font-bold text-white mb-1">No bookmarks yet</p>
-            <p className="text-sm text-[#71767b]">Save posts by tapping the bookmark icon</p>
+            <p className="text-sm text-[#8b9196]">Save posts by tapping the bookmark icon</p>
           </motion.div>
         ) : bookmarks.map((post, i) => (
           <motion.div key={post.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -100 }}
             transition={{ delay: i * 0.04 }}
-            className="flex gap-3 px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] transition-colors"
+            className="flex gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
           >
             <Avatar name={post.user.name} />
             <div className="flex-1 min-w-0">
@@ -63,9 +63,9 @@ export function BookmarksPage() {
                 {post.user.tipster && (
                   <span className="text-[9px] bg-[#ef4444]/20 text-[#ef4444] px-1.5 py-0.5 rounded-full font-bold shrink-0">TIPSTER</span>
                 )}
-                <span className="text-[#71767b] text-xs">{post.user.handle} · {post.time}</span>
+                <span className="text-[#8b9196] text-xs">{post.user.handle} · {post.time}</span>
                 <button onClick={() => removeBookmark(post.id)}
-                  className="ml-auto p-1 rounded-full hover:bg-[#ef4444]/10 text-[#71767b] hover:text-[#ef4444] transition-colors"
+                  className="ml-auto p-1 rounded-full hover:bg-[#ef4444]/10 text-[#8b9196] hover:text-[#ef4444] transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -74,7 +74,7 @@ export function BookmarksPage() {
                 <span className="inline-block text-[10px] text-[#ef4444] bg-[#ef4444]/10 px-2 py-0.5 rounded-full mb-1.5 font-semibold">{post.tag}</span>
               )}
               <p className="text-sm text-[#e7e9ea] leading-relaxed mb-3">{post.content}</p>
-              <div className="flex items-center justify-between text-[#71767b]">
+              <div className="flex items-center justify-between text-[#8b9196]">
                 <button className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
                   <MessageCircle className="w-4 h-4" />{fmt(post.comments)}
                 </button>
