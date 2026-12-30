@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, TrendingUp, Hash, Trophy
@@ -55,9 +55,13 @@ const players = [
 // ── Explore Page ──────────────────────────────────────────────
 export function ExplorePage() {
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<'trending' | 'sports' | 'search' | 'hashtags'>('trending');
+  const { tag } = useParams<{ tag: string }>();
+  const [searchParams] = useSearchParams();
+  const initialQuery = tag ?? searchParams.get('q') ?? '';
+  const initialHashtag = Boolean(tag) || initialQuery.startsWith('#');
+  const [activeTab, setActiveTab] = useState<'trending' | 'sports' | 'search' | 'hashtags'>(() => initialHashtag ? 'hashtags' : initialQuery ? 'search' : 'trending');
   const [searchFilter, setSearchFilter] = useState<'teams' | 'players'>('teams');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery.replace(/^#/, ''));
 
   const tabs = [
     { key: 'trending', label: 'Trending', icon: TrendingUp },
@@ -155,7 +159,7 @@ export function ExplorePage() {
               <div className="px-4 py-3 border-b border-[#2a2d31]">
                 <h2 className="text-base font-black text-white">Trending in Sports</h2>
               </div>
-              {trending.map((item, i) => (
+              {trending.filter(item => !query || item.tag.toLowerCase().includes(query.toLowerCase())).map((item, i) => (
                 <motion.div
                   key={item.id}
                   initial={{ opacity: 0, y: 6 }}
