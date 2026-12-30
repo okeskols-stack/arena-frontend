@@ -17,6 +17,28 @@ const match = {
   status: 'live',
 };
 
+const matchDetails: Record<string, typeof match> = {
+  l1: match,
+  l2: {
+    id: 'l2',
+    home: { name: 'Real Madrid', short: 'RMA', color: '#FEBE10', score: 3 },
+    away: { name: 'Barcelona', short: 'BAR', color: '#A50044', score: 2 },
+    minute: "78'",
+    league: 'La Liga',
+    stadium: 'Santiago Bernabéu',
+    status: 'live',
+  },
+  l3: {
+    id: 'l3',
+    home: { name: 'Lakers', short: 'LAL', color: '#552583', score: 89 },
+    away: { name: 'Warriors', short: 'GSW', color: '#1D428A', score: 84 },
+    minute: 'Q3',
+    league: 'NBA',
+    stadium: 'Crypto.com Arena',
+    status: 'live',
+  },
+};
+
 const events = [
   { id: 'e1', minute: "67'", type: 'goal', team: 'home', player: 'Haaland', desc: '⚽ GOAL! Erling Haaland scores from close range. Man City 2-1 Arsenal', important: true },
   { id: 'e2', minute: "54'", type: 'yellow', team: 'away', player: 'Partey', desc: '🟨 Yellow card for Thomas Partey — reckless challenge on Rodri', important: false },
@@ -81,12 +103,15 @@ function StatBar({ label, home, away, homeVal, awayVal }: {
 // ── Match Detail Page ─────────────────────────────────────────
 interface MatchDetailPageProps {
   onBack: () => void;
+  matchId?: string;
 }
 
-export function MatchDetailPage({ onBack }: MatchDetailPageProps) {
+export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps) {
+  const selectedMatch = matchDetails[matchId] ?? match;
+  const hasDetailedFeed = matchId === 'l1';
   const [activeTab, setActiveTab] = useState<'commentary' | 'stats' | 'chat'>('commentary');
   const [chatInput, setChatInput] = useState('');
-  const [messages, setMessages] = useState(chatMessages);
+  const [messages, setMessages] = useState(() => hasDetailedFeed ? chatMessages : []);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -101,7 +126,7 @@ export function MatchDetailPage({ onBack }: MatchDetailPageProps) {
       id: `cm${Date.now()}`,
       user: 'Me',
       text: chatInput.trim(),
-      time: match.minute,
+      time: selectedMatch.minute,
       mine: true,
     }]);
     setChatInput('');
@@ -125,12 +150,12 @@ export function MatchDetailPage({ onBack }: MatchDetailPageProps) {
           <ArrowLeft className="w-5 h-5 text-white" />
         </button>
         <div>
-          <p className="text-sm font-bold text-white">{match.league}</p>
-          <p className="text-xs text-[#71767b]">{match.stadium}</p>
+          <p className="text-sm font-bold text-white">{selectedMatch.league}</p>
+          <p className="text-xs text-[#71767b]">{selectedMatch.stadium}</p>
         </div>
         <div className="ml-auto flex items-center gap-1 bg-[#ef4444]/15 px-2.5 py-1 rounded-full">
           <div className="w-1.5 h-1.5 rounded-full bg-[#ef4444] animate-pulse" />
-          <span className="text-xs text-[#ef4444] font-bold">LIVE {match.minute}</span>
+          <span className="text-xs text-[#ef4444] font-bold">LIVE {selectedMatch.minute}</span>
         </div>
       </div>
 
@@ -142,23 +167,23 @@ export function MatchDetailPage({ onBack }: MatchDetailPageProps) {
           <div className="flex-1 flex flex-col items-center gap-2">
             <div
               className="w-14 h-14 rounded-full flex items-center justify-center text-xl font-black text-white"
-              style={{ backgroundColor: `${match.home.color}20`, border: `2px solid ${match.home.color}40` }}
+              style={{ backgroundColor: `${selectedMatch.home.color}20`, border: `2px solid ${selectedMatch.home.color}40` }}
             >
-              {match.home.short}
+              {selectedMatch.home.short}
             </div>
-            <p className="text-sm font-bold text-white text-center">{match.home.name}</p>
+            <p className="text-sm font-bold text-white text-center">{selectedMatch.home.name}</p>
           </div>
 
           {/* Score */}
           <div className="flex flex-col items-center gap-1">
             <div className="flex items-center gap-3">
-              <span className="text-5xl font-black text-white">{match.home.score}</span>
+              <span className="text-5xl font-black text-white">{selectedMatch.home.score}</span>
               <span className="text-2xl text-[#71767b]">-</span>
-              <span className="text-5xl font-black text-white">{match.away.score}</span>
+              <span className="text-5xl font-black text-white">{selectedMatch.away.score}</span>
             </div>
             <div className="flex items-center gap-1">
               <Clock className="w-3 h-3 text-[#ef4444]" />
-              <span className="text-xs text-[#ef4444] font-bold">{match.minute}</span>
+              <span className="text-xs text-[#ef4444] font-bold">{selectedMatch.minute}</span>
             </div>
           </div>
 
@@ -166,23 +191,23 @@ export function MatchDetailPage({ onBack }: MatchDetailPageProps) {
           <div className="flex-1 flex flex-col items-center gap-2">
             <div
               className="w-14 h-14 rounded-full flex items-center justify-center text-xl font-black text-white"
-              style={{ backgroundColor: `${match.away.color}20`, border: `2px solid ${match.away.color}40` }}
+              style={{ backgroundColor: `${selectedMatch.away.color}20`, border: `2px solid ${selectedMatch.away.color}40` }}
             >
-              {match.away.short}
+              {selectedMatch.away.short}
             </div>
-            <p className="text-sm font-bold text-white text-center">{match.away.name}</p>
+            <p className="text-sm font-bold text-white text-center">{selectedMatch.away.name}</p>
           </div>
         </div>
 
         {/* Goal scorers */}
         <div className="flex justify-between mt-3 px-2">
           <div className="text-xs text-[#71767b] space-y-0.5">
-            {events.filter(e => e.type === 'goal' && e.team === 'home').map(e => (
+            {(hasDetailedFeed ? events : []).filter(e => e.type === 'goal' && e.team === 'home').map(e => (
               <p key={e.id}>⚽ {e.player} {e.minute}</p>
             ))}
           </div>
           <div className="text-xs text-[#71767b] space-y-0.5 text-right">
-            {events.filter(e => e.type === 'goal' && e.team === 'away').map(e => (
+            {(hasDetailedFeed ? events : []).filter(e => e.type === 'goal' && e.team === 'away').map(e => (
               <p key={e.id}>{e.minute} {e.player} ⚽</p>
             ))}
           </div>
@@ -226,7 +251,8 @@ export function MatchDetailPage({ onBack }: MatchDetailPageProps) {
             {/* ── Commentary ── */}
             {activeTab === 'commentary' && (
               <div className="divide-y divide-[#1f1f1f]">
-                {events.map((event, i) => (
+                {!hasDetailedFeed && <p className="px-4 py-8 text-center text-sm text-[#8b9196]">Detailed commentary is not available for this match in the current preview.</p>}
+                {(hasDetailedFeed ? events : []).map((event, i) => (
                   <motion.div
                     key={event.id}
                     initial={{ opacity: 0, x: -8 }}
@@ -267,13 +293,14 @@ export function MatchDetailPage({ onBack }: MatchDetailPageProps) {
             {/* ── Stats ── */}
             {activeTab === 'stats' && (
               <div className="px-4 py-4">
+                {!hasDetailedFeed && <p className="py-8 text-center text-sm text-[#8b9196]">Match statistics are not connected for this fixture yet.</p>}
                 {/* Team labels */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-sm font-black text-white">{match.home.short}</span>
+                  <span className="text-sm font-black text-white">{selectedMatch.home.short}</span>
                   <span className="text-xs text-[#71767b]">Match Stats</span>
-                  <span className="text-sm font-black text-white">{match.away.short}</span>
+                  <span className="text-sm font-black text-white">{selectedMatch.away.short}</span>
                 </div>
-                {stats.map(stat => (
+                {(hasDetailedFeed ? stats : []).map(stat => (
                   <StatBar key={stat.label} {...stat} />
                 ))}
               </div>
@@ -282,6 +309,7 @@ export function MatchDetailPage({ onBack }: MatchDetailPageProps) {
             {/* ── Live Chat ── */}
             {activeTab === 'chat' && (
               <div className="flex flex-col h-full">
+                {!hasDetailedFeed && <p className="px-4 py-3 text-xs text-[#8b9196]">Live chat is a local preview and is not shared with other viewers.</p>}
                 <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
                   {messages.map((msg, i) => (
                     <motion.div
@@ -324,7 +352,7 @@ export function MatchDetailPage({ onBack }: MatchDetailPageProps) {
                     value={chatInput}
                     onChange={e => setChatInput(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && sendMessage()}
-                    placeholder="React to the match..."
+                    placeholder="React to the selectedMatch..."
                     className="flex-1 bg-[#111] border border-[#1f1f1f] px-4 py-2 rounded-full text-sm outline-none text-white placeholder:text-[#71767b] focus:border-[#ef4444]/30 transition-all"
                   />
                   <button
