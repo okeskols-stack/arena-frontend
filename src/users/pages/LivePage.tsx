@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, Clock, Calendar, Trophy, ChevronRight } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { MatchDetailPage } from './Matchdetailpage';
+import { useDetailView } from '../../contexts/DetailViewContext';
+import { useEffect } from 'react';
 
 // ── Types ─────────────────────────────────────────────────────
 interface Match {
@@ -133,8 +135,14 @@ function MatchCard({ match, onClick }: { match: Match; onClick: () => void }) {
 export function LivePage() {
   const { id: routeMatchId } = useParams();
   const navigate = useNavigate();
+  const { setShowDetailView } = useDetailView();
   const [activeTab, setActiveTab] = useState<'live' | 'today' | 'upcoming' | 'results'>('live');
   const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setShowDetailView(Boolean(selectedMatchId || routeMatchId));
+    return () => setShowDetailView(false);
+  }, [selectedMatchId, routeMatchId, setShowDetailView]);
 
   // Support both in-page selection and directly shareable match URLs.
   if (routeMatchId) {
