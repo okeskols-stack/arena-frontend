@@ -36,6 +36,33 @@ export function RightSidebar() {
   return (
     <aside className="w-full p-4" style={{ scrollbarWidth: 'none' }}>
       <div>
+        {/* Live now */}
+        <section className="mb-4 rounded-2xl border border-[#2a2d31] bg-[#141517] p-4" aria-labelledby="right-rail-live-title">
+          <div className="mb-3 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Zap className="h-4 w-4 text-[#ef4444]" />
+              <h3 id="right-rail-live-title" className="text-sm font-bold text-white">Live now</h3>
+            </div>
+            <span className="rounded-full bg-[#3a1618] px-2 py-0.5 text-[10px] font-bold text-[#ef4444]">PREVIEW</span>
+          </div>
+          <div className="space-y-2">
+            {[
+              { home: 'Man City', away: 'Arsenal', score: '2 – 1', minute: "67'" },
+              { home: 'Real Madrid', away: 'Barcelona', score: '3 – 2', minute: "78'" },
+              { home: 'Lakers', away: 'Warriors', score: '89 – 84', minute: 'Q3' },
+            ].map((match) => (
+              <button key={match.home} type="button" onClick={() => navigate('/live')} className="flex min-h-touch w-full items-center gap-2 rounded-xl border border-[#2a2d31] bg-[#0a0a0b] px-3 py-2 text-left transition-colors hover:border-[#ef4444]/40">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-[#ef4444]" />
+                <span className="min-w-0 flex-1 truncate text-xs font-semibold text-white">{match.home} <span className="text-[#8b9196]">vs</span> {match.away}</span>
+                <span className="shrink-0 text-xs font-black text-white">{match.score}</span>
+                <span className="shrink-0 text-[10px] font-semibold text-[#ef4444]">{match.minute}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-2 text-[10px] text-[#8b9196]">Illustrative fixtures, not a live sports data feed.</p>
+          <button type="button" onClick={() => navigate('/live')} className="mt-3 text-xs font-bold text-[#ef4444] hover:underline">View all matches</button>
+        </section>
+
         {/* Top Tipsters */}
         <div className="bg-[#12121A] border border-[#1f1f1f] rounded-2xl p-4 mb-4">
         <div className="flex items-center gap-2 mb-4">
