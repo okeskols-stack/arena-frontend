@@ -97,6 +97,8 @@ interface MoreMenuProps {
 export function MoreMenu({ onClose, userName, onRepost, onQuote, onShare }: MoreMenuProps) {
   const [reported, setReported] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [unfollowed, setUnfollowed] = useState(false);
+  const [notInterested, setNotInterested] = useState(false);
 
   const options = [
     ...(onRepost ? [{ icon: Repeat2, label: 'Repost', desc: 'Share this post with your followers', color: 'text-green-400', action: () => { onRepost(); onClose(); } }] : []),
@@ -104,8 +106,8 @@ export function MoreMenu({ onClose, userName, onRepost, onQuote, onShare }: More
     ...(onShare ? [{ icon: Share2, label: 'Share post', desc: 'Send this post to another app', color: 'text-white', action: () => { onShare(); onClose(); } }] : []),
     { icon: Flag, label: reported ? 'Reported ✓' : 'Report Post', desc: 'Let us know if this post violates our guidelines', color: 'text-[#ef4444]', action: () => { setReported(true); setTimeout(onClose, 1000); } },
     { icon: muted ? Volume2 : VolumeX, label: muted ? `Unmute @${userName ?? 'user'}` : `Mute @${userName ?? 'user'}`, desc: muted ? 'You will see their posts again' : 'Stop seeing posts from this account', color: 'text-[#71767b]', action: () => setMuted(m => !m) },
-    { icon: UserMinus, label: `Unfollow @${userName ?? 'user'}`, desc: 'Stop following this account', color: 'text-[#71767b]', action: onClose },
-    { icon: EyeOff, label: 'Not interested in this post', desc: 'See fewer posts like this', color: 'text-[#71767b]', action: onClose },
+    { icon: UserMinus, label: unfollowed ? `Follow @${userName ?? 'user'}` : `Unfollow @${userName ?? 'user'}`, desc: 'Toggle this account in your local preview', color: 'text-[#71767b]', action: () => setUnfollowed(value => !value) },
+    { icon: EyeOff, label: notInterested ? 'Undo not interested' : 'Not interested in this post', desc: 'Adjust this local feed preference', color: 'text-[#71767b]', action: () => setNotInterested(value => !value) },
   ];
 
   return (
