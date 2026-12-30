@@ -21,6 +21,11 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
   const [shareFeedback, setShareFeedback] = useState('');
   const [reposted, setReposted] = useState(false);
   const [showMore, setShowMore] = useState(false);
+  const videoSource = card.videoUrl && !card.videoUrl.includes('example.com')
+    ? card.videoUrl
+    : card.id.length % 2 === 0
+      ? 'https://assets.mixkit.co/videos/preview/mixkit-playing-basketball-in-an-outdoor-court-3435-large.mp4'
+      : 'https://assets.mixkit.co/videos/preview/mixkit-soccer-ball-kicked-into-the-goal-41764-large.mp4';
   const { ref, isVisible } = useIntersectionObserver({
     threshold: 0.7,
   });
@@ -115,7 +120,7 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
       >
         <video
           ref={videoRef}
-          src={card.videoUrl}
+          src={videoSource}
           poster={card.thumbnailUrl}
           className="w-full h-full object-cover"
           preload="metadata"
