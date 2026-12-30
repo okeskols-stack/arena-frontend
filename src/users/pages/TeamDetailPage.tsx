@@ -80,7 +80,7 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
   return (
     <div>
       {/* Header */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-[#1f1f1f] sticky top-0 z-20 bg-black/90 backdrop-blur-md">
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md">
         <button onClick={onBack} className="p-1.5 rounded-full hover:bg-white/10 transition-colors">
           <ArrowLeft className="w-5 h-5 text-white" />
         </button>
@@ -90,7 +90,7 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
         </div>
         <div className="flex-1 min-w-0">
           <p className="font-black text-white text-sm">{team.name}</p>
-          <p className="text-xs text-[#71767b]">{team.country} {team.league}</p>
+          <p className="text-xs text-[#8b9196]">{team.country} {team.league}</p>
         </div>
         <FollowButton size="sm" />
       </div>
@@ -104,34 +104,34 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
           </div>
           <div className="flex-1 pb-1">
             <p className="text-xl font-black text-white">{team.name}</p>
-            <p className="text-xs text-[#71767b]">{team.followers} followers · {team.league}</p>
+            <p className="text-xs text-[#8b9196]">{team.followers} followers · {team.league}</p>
           </div>
         </div>
       </div>
 
       {/* Quick stats */}
-      <div className="grid grid-cols-4 border-b border-[#1f1f1f]">
+      <div className="grid grid-cols-4 border-b border-[#2a2d31]">
         {[
           { label: 'Position', value: `#${team.position}` },
           { label: 'Points', value: team.points },
           { label: 'Won', value: team.won },
           { label: 'GD', value: `+${team.gf - team.ga}` },
         ].map(s => (
-          <div key={s.label} className="flex flex-col items-center py-3 border-r border-[#1f1f1f] last:border-0">
+          <div key={s.label} className="flex flex-col items-center py-3 border-r border-[#2a2d31] last:border-0">
             <p className="text-lg font-black text-white">{s.value}</p>
-            <p className="text-[10px] text-[#71767b]">{s.label}</p>
+            <p className="text-[10px] text-[#8b9196]">{s.label}</p>
           </div>
         ))}
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-1 px-4 py-2 border-b border-[#1f1f1f] overflow-x-auto scrollbar-hide">
+      <div className="flex items-center gap-1 px-4 py-2 border-b border-[#2a2d31] overflow-x-auto scrollbar-hide">
         {tabs.map(tab => {
           const Icon = tab.icon;
           return (
             <button key={tab.key} onClick={() => setActiveTab(tab.key)}
               className={cn('flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0',
-                activeTab === tab.key ? 'bg-[#ef4444] text-white' : 'text-[#71767b] hover:text-white hover:bg-white/5'
+                activeTab === tab.key ? 'bg-[#ef4444] text-white' : 'text-[#8b9196] hover:text-white hover:bg-white/5'
               )}
             >
               <Icon className="w-3.5 h-3.5" />{tab.label}
@@ -146,7 +146,7 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
           {/* Overview */}
           {activeTab === 'overview' && (
             <div className="p-4 space-y-4">
-              <div className="bg-[#111] border border-[#1f1f1f] rounded-2xl p-4 space-y-3">
+              <div className="bg-[#141517] border border-[#2a2d31] rounded-2xl p-4 space-y-3">
                 <p className="font-bold text-white text-sm">Club Info</p>
                 {[
                   { label: 'Founded', value: team.founded },
@@ -155,13 +155,13 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
                   { label: 'Manager', value: team.manager },
                   { label: 'League', value: team.league },
                 ].map(info => (
-                  <div key={info.label} className="flex items-center justify-between border-b border-[#1f1f1f] pb-2 last:border-0 last:pb-0">
-                    <p className="text-xs text-[#71767b]">{info.label}</p>
+                  <div key={info.label} className="flex items-center justify-between border-b border-[#2a2d31] pb-2 last:border-0 last:pb-0">
+                    <p className="text-xs text-[#8b9196]">{info.label}</p>
                     <p className="text-sm font-semibold text-white">{info.value}</p>
                   </div>
                 ))}
               </div>
-              <div className="bg-[#111] border border-[#1f1f1f] rounded-2xl p-4">
+              <div className="bg-[#141517] border border-[#2a2d31] rounded-2xl p-4">
                 <p className="font-bold text-white text-sm mb-3">Season Record</p>
                 <div className="grid grid-cols-3 gap-3">
                   {[
@@ -174,7 +174,7 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
                   ].map(s => (
                     <div key={s.label} className="bg-black/40 rounded-xl p-3 text-center">
                       <p className={cn('text-xl font-black', s.color)}>{s.value}</p>
-                      <p className="text-[10px] text-[#71767b] mt-0.5">{s.label}</p>
+                      <p className="text-[10px] text-[#8b9196] mt-0.5">{s.label}</p>
                     </div>
                   ))}
                 </div>
@@ -185,25 +185,25 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
           {/* Squad */}
           {activeTab === 'squad' && (
             <div>
-              <div className="px-4 py-2 border-b border-[#1f1f1f]">
-                <p className="text-xs text-[#71767b]">{squad.length} players · tap to view profile</p>
+              <div className="px-4 py-2 border-b border-[#2a2d31]">
+                <p className="text-xs text-[#8b9196]">{squad.length} players · tap to view profile</p>
               </div>
               {squad.map((player, i) => (
                 <motion.div key={player.id} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}
                   onClick={() => setSelectedPlayer(player.id)}
-                  className="flex items-center gap-3 px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] cursor-pointer transition-colors"
+                  className="flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-full bg-[#111] border border-[#1f1f1f] flex items-center justify-center text-xs font-black text-[#71767b] shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[#141517] border border-[#2a2d31] flex items-center justify-center text-xs font-black text-[#8b9196] shrink-0">
                     {player.number}
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-bold text-sm text-white">{player.name}</p>
-                    <p className="text-xs text-[#71767b]">{player.nationality} · Age {player.age}</p>
+                    <p className="text-xs text-[#8b9196]">{player.nationality} · Age {player.age}</p>
                   </div>
                   <span className={cn('text-[10px] px-2 py-0.5 rounded-full font-bold', posColor(player.position))}>
                     {player.position}
                   </span>
-                  <ChevronRight className="w-4 h-4 text-[#71767b] shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-[#8b9196] shrink-0" />
                 </motion.div>
               ))}
             </div>
@@ -215,9 +215,9 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
               <p className="font-bold text-white text-sm">Season Statistics</p>
               {teamStats.map((stat, i) => (
                 <motion.div key={stat.label} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
-                  className="flex items-center justify-between bg-[#111] border border-[#1f1f1f] rounded-xl px-4 py-3"
+                  className="flex items-center justify-between bg-[#141517] border border-[#2a2d31] rounded-xl px-4 py-3"
                 >
-                  <p className="text-sm text-[#71767b]">{stat.label}</p>
+                  <p className="text-sm text-[#8b9196]">{stat.label}</p>
                   <div className="flex items-center gap-3">
                     <p className="text-lg font-black text-white">{stat.value}</p>
                     <span className="text-[10px] bg-[#ef4444]/20 text-[#ef4444] px-2 py-0.5 rounded-full font-bold">{stat.rank}</span>
@@ -230,16 +230,16 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
           {/* Fixtures */}
           {activeTab === 'fixtures' && (
             <div>
-              <div className="px-4 py-2 border-b border-[#1f1f1f]">
-                <p className="text-xs text-[#71767b]">Upcoming matches</p>
+              <div className="px-4 py-2 border-b border-[#2a2d31]">
+                <p className="text-xs text-[#8b9196]">Upcoming matches</p>
               </div>
               {fixtures.map((fix, i) => (
                 <motion.div key={fix.id} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
-                  className="px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] cursor-pointer transition-colors"
+                  className="px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs text-[#71767b]">{fix.league}</span>
-                    <span className="text-xs text-[#71767b]">{fix.date} · {fix.time}</span>
+                    <span className="text-xs text-[#8b9196]">{fix.league}</span>
+                    <span className="text-xs text-[#8b9196]">{fix.date} · {fix.time}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <p className={cn('font-bold text-sm', fix.home === team.name ? 'text-white' : 'text-[#e7e9ea]')}>{fix.home}</p>
@@ -254,8 +254,8 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
           {/* Results */}
           {activeTab === 'results' && (
             <div>
-              <div className="px-4 py-2 border-b border-[#1f1f1f]">
-                <p className="text-xs text-[#71767b]">Recent results · tap to view match detail</p>
+              <div className="px-4 py-2 border-b border-[#2a2d31]">
+                <p className="text-xs text-[#8b9196]">Recent results · tap to view match detail</p>
               </div>
               {results.map((res, i) => {
                 const cityHome = res.home === team.name;
@@ -266,12 +266,12 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
                 return (
                   <motion.div key={res.id} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
                     onClick={() => setSelectedMatch(res.id)}
-                    className="px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] cursor-pointer transition-colors"
+                    className="px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs text-[#71767b]">{res.league}</span>
+                      <span className="text-xs text-[#8b9196]">{res.league}</span>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs text-[#71767b]">{res.date}</span>
+                        <span className="text-xs text-[#8b9196]">{res.date}</span>
                         <span className={cn('text-[10px] px-2 py-0.5 rounded-full font-black',
                           won ? 'bg-green-500/20 text-green-400' : drew ? 'bg-yellow-500/20 text-yellow-400' : 'bg-[#ef4444]/20 text-[#ef4444]'
                         )}>{won ? 'W' : drew ? 'D' : 'L'}</span>
