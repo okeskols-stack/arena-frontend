@@ -122,8 +122,8 @@ const AdminDashboard: React.FC = () => {
               icon={<Percent className="w-4 h-4" />}
               onClick={() => navigate('/admin/pricing')}
             />
-            <QuickActionButton label="View Logs" variant="muted" />
-            <QuickActionButton label="Emergency Controls" variant="muted" />
+            <QuickActionButton label="View Logs · unavailable in preview" variant="muted" disabled />
+            <QuickActionButton label="Emergency Controls · unavailable in preview" variant="muted" disabled />
           </div>
         </DashboardCard>
       </div>
