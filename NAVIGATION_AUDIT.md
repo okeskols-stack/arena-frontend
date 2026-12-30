@@ -134,10 +134,12 @@ The video detail route reuses the existing video card/player component and filte
 | Communities | Member avatar/name | `/user/:name` | Connected |
 | Communities | Comment action | `/post/:postId` | Connected |
 | Communities | Like/repost/join/chat | Local preview state | Connected |
+| Communities | Post options | Disabled with preview explanation | Intentionally unavailable |
 | Communities | Share | Device share with community post URL | Connected |
 | Messages | Conversation selection | `/messages/:chatId` | Connected |
 | Messages | Voice/video call controls | Disabled with availability explanation | Intentionally unavailable |
 | Messages | Send/reaction/clear sample messages | Local conversation preview state | Connected as preview interactions |
+| Messages | Search/report/delete conversation actions | Local notice or explicitly unavailable; no remote action is claimed | Preview-only |
 | Messages | Conversation back | `/messages` | Connected |
 | Notifications | Post likes/comments/reposts | `/post/preview-post` | Connected to preview thread |
 | Notifications | Follows | `/user/:name` | Connected |
@@ -145,6 +147,7 @@ The video detail route reuses the existing video card/player component and filte
 | Notifications | Prediction/tipster alerts | `/predictions` | Connected |
 | Wallet | Overview/deposit/withdraw/history/earnings tabs | `/wallet` and `/wallet/:walletTab` | Connected; content is local preview |
 | Wallet | Deposit/withdraw submit | Disabled with preview explanation | Intentionally unavailable |
+| Predictions | Emoji and voice composer controls | Disabled with availability explanation | Intentionally unavailable |
 
 Messages and community chat are local UI previews; they do not send or persist remote messages.
 
@@ -172,4 +175,4 @@ These aliases are retained so existing or older links resolve to the intended pa
 
 ## Audit limitations
 
-This review checked the registered route table, navigation callbacks, visible action controls in the primary feed/profile/video/sports/admin/settings flows, and disabled controls that depend on missing services. It is a static source audit, not a successful production build or end-to-end browser test. No backend, API, database, authentication provider, payment processor, webhook, or external sports-data integration was added or changed.
+This review checked the registered route table, navigation callbacks, visible action controls in the primary feed/profile/video/sports/admin/settings flows, and disabled controls that depend on missing services. It is a static source audit, not a successful production build or end-to-end browser test. The wallet payment-result route is not exposed because payment submission is disabled in this frontend-only build. No backend, API, database, authentication provider, payment processor, webhook, or external sports-data integration was added or changed.
