@@ -147,13 +147,14 @@ const MainLayout: React.FC = () => {
     '/posts/',
     '/post/',
     '/videos/',
+    '/communities/',
   ];
 
   const hideOnMobile = hideMobileNavAndHeaderPaths.some(path => location.pathname.startsWith(path)) || showDetailView;
   const shouldShowGlobalHeader = !mobileView || !hideOnMobile;
   const shouldShowBottomNav = !sidebarOpen && (!mobileView || !hideOnMobile);
 
-  const isFullBleedLayout = ['/messages', '/predictions', '/profile', '/user', '/videos', '/teams/', '/team/', '/players/', '/player/', '/posts/', '/post/', '/admin'].some(path => location.pathname.startsWith(path));
+  const isFullBleedLayout = ['/messages', '/predictions', '/profile', '/user', '/videos', '/teams/', '/team/', '/players/', '/player/', '/posts/', '/post/', '/communities/', '/admin'].some(path => location.pathname.startsWith(path));
   const needsMobileNavPadding = mobileView && !hideOnMobile && !sidebarOpen;
 
   return (
