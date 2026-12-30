@@ -11,7 +11,7 @@ export function VideoPage() {
     <FeedProvider>
       <div className="w-full">
         {/* Header */}
-        <div className="sticky top-0 z-30 bg-black/90 backdrop-blur-md border-b border-[#1f1f1f]">
+        <div className="sticky top-0 z-30 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
           <div className="px-4 py-4 flex items-center gap-3">
             <button
               onClick={() => navigate(-1)}
@@ -21,7 +21,7 @@ export function VideoPage() {
             </button>
             <div>
               <h1 className="text-xl font-bold text-white">Videos</h1>
-              <p className="text-xs text-[#71767b] mt-0.5">Explore sports highlights and clips</p>
+              <p className="text-xs text-[#8b9196] mt-0.5">Explore sports highlights and clips</p>
             </div>
           </div>
         </div>
