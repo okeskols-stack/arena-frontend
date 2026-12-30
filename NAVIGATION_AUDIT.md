@@ -59,6 +59,14 @@ The global header's Messages and Notifications controls open `/messages` and `/n
 
 The Social navigation item opens the separate `/feed` feed page. Feed author links, match cards, and trending tags use the same public-profile, match-detail, and Explore destinations as Home.
 
+## Other feed card types
+
+- Prediction card author → `/user/:name`; match → `/live/match/:id`; comments → `/post/:postId`.
+- Prediction card like, repost, and bookmark → local preview state; Share → share sheet; More → post options menu.
+- Analysis card author/match → public profile/match; comments → post thread; repost/bookmark/like → local preview state; Share → share sheet; More → post options menu.
+- Recommended-user card avatar/name/View Profile → public profile; Follow and Like → local preview state.
+- Trending card topic/Explore/comments → Explore hashtag search; Share → device share or clipboard.
+
 ## Profiles and post threads
 
 | Control | Destination or action | Status |
@@ -108,7 +116,7 @@ Team/player detail screens use sample preview records. Their navigation is conne
 | Video discussion/comments | `/post/:postId` | Connected |
 | Video match chip | `/live/match/:id` | Connected |
 | Video play/pause, seek, mute | Local player controls | Connected |
-| Video like/bookmark | Local preview state | Connected |
+| Video like/repost/bookmark | Local preview state | Connected |
 | Video share | Device share or clipboard URL | Connected |
 | Video list author/match/tag callbacks | Profile, match, and Explore routes | Connected |
 
