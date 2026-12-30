@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, type MouseEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, Heart, MessageCircle, Repeat2,
@@ -8,8 +9,6 @@ import {
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { MatchDetailPage } from './Matchdetailpage';
-import { PostThreadPage } from './PostThreadPage';
-import { UserProfileView } from './UserProfileView';
 import { ShareSheet, MoreMenu, PollCreator } from '../../components/SharedComponents';
 import { FeedProvider } from '../../stores/feedStore';
 import { FeedContainer } from '../../components/feed/FeedContainer';
@@ -467,6 +466,7 @@ function PostCard({ post, onPostClick, onUserClick, onShare }: {
 // ── Home Page ─────────────────────────────────────────────────
 export function HomePage() {
   const { setShowDetailView } = useDetailView();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'trending' | 'new' | 'following' | 'video'>('trending');
   const [showModal, setShowModal] = useState(false);
   const [showButton, setShowButton] = useState(true);
@@ -475,8 +475,6 @@ export function HomePage() {
   const [activeSport, setActiveSport] = useState('All');
   const sportFilters = ['All', 'Football', 'NBA', 'Transfers', 'MLS', 'UCL'];
   const [selectedMatch, setSelectedMatch] = useState<string | null>(null);
-  const [selectedPost, setSelectedPost] = useState<Post | null>(null);
-  const [selectedUser, setSelectedUser] = useState<string | null>(null);
   const [sharePost, setSharePost] = useState<Post | null>(null);
   const [morePost, setMorePost] = useState<Post | null>(null);
   const [showPoll, setShowPoll] = useState(false);
@@ -546,7 +544,7 @@ export function HomePage() {
   return (
     <div className="relative">
       <AnimatePresence mode="wait">
-        {!selectedPost && !selectedMatch && !selectedUser ? (
+        {!selectedMatch ? (
           <motion.div
             key="home-feed"
             initial={{ opacity: 0, x: -10 }}
@@ -680,7 +678,7 @@ export function HomePage() {
                   <FeedProvider>
                     <FeedContainer
                       filter="video"
-                      onUserClick={(name: string) => setSelectedUser(name)}
+                      onUserClick={(name: string) => navigate(`/user/${encodeURIComponent(name)}`)}
                       onMatchClick={(matchId: string) => setSelectedMatch(matchId)}
                       onTagClick={(_tag: string) => {/* Handle tag click */}}
                     />
@@ -698,8 +696,8 @@ export function HomePage() {
                     <PostCard
                       key={post.id}
                       post={post}
-                      onPostClick={setSelectedPost}
-                      onUserClick={setSelectedUser}
+                      onPostClick={(post) => navigate(`/post/${post.id}`, { state: { post } })}
+                      onUserClick={(name) => navigate(`/user/${encodeURIComponent(name)}`)}
                       onShare={setSharePost}
                       onMore={setMorePost}
                     />
@@ -707,22 +705,6 @@ export function HomePage() {
                 </motion.div>
               )}
             </AnimatePresence>
-          </motion.div>
-        ) : null}
-
-        {selectedPost ? (
-          <motion.div
-            key="post-thread"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 20 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-          >
-            <PostThreadPage
-              post={selectedPost}
-              onBack={() => setSelectedPost(null)}
-              onUserClick={(name) => { setSelectedPost(null); setSelectedUser(name); }}
-            />
           </motion.div>
         ) : null}
 
@@ -738,22 +720,11 @@ export function HomePage() {
           </motion.div>
         ) : null}
 
-        {selectedUser ? (
-          <motion.div
-            key="user-profile"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 20 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-          >
-            <UserProfileView userName={selectedUser} onBack={() => setSelectedUser(null)} />
-          </motion.div>
-        ) : null}
       </AnimatePresence>
 
       {/* Floating Post Button */}
       <AnimatePresence>
-        {showButton && !selectedPost && !selectedMatch && !selectedUser && (
+        {showButton && !selectedMatch && (
           <motion.button
             initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0 }}
             whileTap={{ scale: 0.9 }} onClick={() => setShowModal(true)}
@@ -777,12 +748,21 @@ export function HomePage() {
           <ShareSheet
             onClose={() => setSharePost(null)}
             postContent={sharePost.content}
+            shareUrl={`${window.location.origin}/post/${sharePost.id}`}
           />
         )}
         {morePost && (
           <MoreMenu
             onClose={() => setMorePost(null)}
             userName={morePost.user.name}
+            onShare={() => setSharePost(morePost)}
+            onRepost={() => setPosts(current => current.map(post => post.id === morePost.id ? { ...post, reposts: post.reposts + 1 } : post))}
+            onQuote={() => setPosts(current => [{
+              id: `quote-${Date.now()}`,
+              user: { name: 'SportX Fan', handle: '@sportxfan', verified: false, tipster: false },
+              content: `Quoted post by ${morePost.user.name}: ${morePost.content}`,
+              time: 'Just now', likes: 0, comments: 0, reposts: 0,
+            }, ...current])}
           />
         )}
         {showPoll && (
