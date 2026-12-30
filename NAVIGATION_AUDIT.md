@@ -127,12 +127,16 @@ The video detail route reuses the existing video card/player component and filte
 
 | Area | Control | Destination or action | Status |
 |---|---|---|---|
-| Communities | Community selection | Opens that community's feed/chat view | Connected in-page |
+| Communities | Community card | `/communities/:communityId` | Connected |
+| Communities | Community detail back | `/communities` | Connected |
 | Communities | Member avatar/name | `/user/:name` | Connected |
 | Communities | Comment action | `/post/:postId` | Connected |
 | Communities | Like/repost/join/chat | Local preview state | Connected |
 | Communities | Share | Device share with community post URL | Connected |
-| Messages | Conversation selection | Opens the selected conversation | Connected in-page preview |
+| Messages | Conversation selection | `/messages/:chatId` | Connected |
+| Messages | Voice/video call controls | Disabled with availability explanation | Intentionally unavailable |
+| Messages | Send/reaction/clear sample messages | Local conversation preview state | Connected as preview interactions |
+| Messages | Conversation back | `/messages` | Connected |
 | Notifications | Post likes/comments/reposts | `/post/preview-post` | Connected to preview thread |
 | Notifications | Follows | `/user/:name` | Connected |
 | Notifications | Match alerts | `/live` | Connected |
