@@ -65,6 +65,7 @@ function Avatar({ name, size = 'md', image }: { name: string; size?: 'sm' | 'md'
 
 // ── Tipsters Section ───────────────────────────────────────────────────────────
 function TipstersGrid() {
+  const navigate = useNavigate();
   const [following, setFollowing] = useState<Record<number, boolean>>({ 1: true, 2: true, 3: true, 4: true });
   return (
     <div className="w-full">
@@ -84,13 +85,13 @@ function TipstersGrid() {
             className="bg-[#141517] border border-[#2a2d31] rounded-2xl p-3 flex flex-col items-center gap-2 shrink-0 w-[110px]"
           >
             <div className="relative">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center font-black text-black text-base shadow-md">
+              <button type="button" onClick={() => navigate(`/user/${encodeURIComponent(t.name)}`)} aria-label={`Open ${t.name} profile`} className="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center font-black text-black text-base shadow-md">
                 {t.name[0]}
-              </div>
+              </button>
               <span className="absolute -bottom-1 -right-1 text-sm">{t.sport}</span>
             </div>
             <div className="text-center min-w-0 w-full">
-              <p className="text-xs font-bold text-white truncate">{t.name}</p>
+              <button type="button" onClick={() => navigate(`/user/${encodeURIComponent(t.name)}`)} className="text-xs font-bold text-white truncate hover:underline">{t.name}</button>
               <p className="text-[10px] text-green-400 font-bold mt-0.5">{t.winRate} WR</p>
             </div>
             <button
