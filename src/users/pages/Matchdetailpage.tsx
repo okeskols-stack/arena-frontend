@@ -79,7 +79,7 @@ function StatBar({ label, home, away, homeVal, awayVal }: {
     <div className="mb-4">
       <div className="flex items-center justify-between mb-1.5">
         <span className="text-sm font-bold text-white w-12 text-left">{home}</span>
-        <span className="text-xs text-[#71767b] flex-1 text-center">{label}</span>
+        <span className="text-xs text-[#8b9196] flex-1 text-center">{label}</span>
         <span className="text-sm font-bold text-white w-12 text-right">{away}</span>
       </div>
       <div className="flex h-1.5 rounded-full overflow-hidden bg-[#1f1f1f]">
@@ -142,7 +142,7 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
     <div className="flex flex-col h-[calc(100vh-56px)]">
 
       {/* Back button */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-[#1f1f1f] shrink-0">
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] shrink-0">
         <button
           onClick={onBack}
           className="p-1.5 rounded-full hover:bg-white/10 transition-colors"
@@ -151,7 +151,7 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
         </button>
         <div>
           <p className="text-sm font-bold text-white">{selectedMatch.league}</p>
-          <p className="text-xs text-[#71767b]">{selectedMatch.stadium}</p>
+          <p className="text-xs text-[#8b9196]">{selectedMatch.stadium}</p>
         </div>
         <div className="ml-auto flex items-center gap-1 bg-[#ef4444]/15 px-2.5 py-1 rounded-full">
           <div className="w-1.5 h-1.5 rounded-full bg-[#ef4444] animate-pulse" />
@@ -160,7 +160,7 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
       </div>
 
       {/* Scoreboard */}
-      <div className="px-4 py-5 border-b border-[#1f1f1f] shrink-0 bg-gradient-to-b from-[#111] to-black">
+      <div className="px-4 py-5 border-b border-[#2a2d31] shrink-0 bg-gradient-to-b from-[#111] to-black">
         <div className="flex items-center justify-between gap-4">
 
           {/* Home */}
@@ -178,7 +178,7 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
           <div className="flex flex-col items-center gap-1">
             <div className="flex items-center gap-3">
               <span className="text-5xl font-black text-white">{selectedMatch.home.score}</span>
-              <span className="text-2xl text-[#71767b]">-</span>
+              <span className="text-2xl text-[#8b9196]">-</span>
               <span className="text-5xl font-black text-white">{selectedMatch.away.score}</span>
             </div>
             <div className="flex items-center gap-1">
@@ -201,12 +201,12 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
 
         {/* Goal scorers */}
         <div className="flex justify-between mt-3 px-2">
-          <div className="text-xs text-[#71767b] space-y-0.5">
+          <div className="text-xs text-[#8b9196] space-y-0.5">
             {(hasDetailedFeed ? events : []).filter(e => e.type === 'goal' && e.team === 'home').map(e => (
               <p key={e.id}>⚽ {e.player} {e.minute}</p>
             ))}
           </div>
-          <div className="text-xs text-[#71767b] space-y-0.5 text-right">
+          <div className="text-xs text-[#8b9196] space-y-0.5 text-right">
             {(hasDetailedFeed ? events : []).filter(e => e.type === 'goal' && e.team === 'away').map(e => (
               <p key={e.id}>{e.minute} {e.player} ⚽</p>
             ))}
@@ -215,7 +215,7 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-1 px-4 py-2 border-b border-[#1f1f1f] shrink-0">
+      <div className="flex items-center gap-1 px-4 py-2 border-b border-[#2a2d31] shrink-0">
         {tabs.map(tab => {
           const Icon = tab.icon;
           return (
@@ -226,7 +226,7 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
                 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all',
                 activeTab === tab.key
                   ? 'bg-[#ef4444] text-white'
-                  : 'text-[#71767b] hover:text-white hover:bg-white/5'
+                  : 'text-[#8b9196] hover:text-white hover:bg-white/5'
               )}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -250,7 +250,7 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
 
             {/* ── Commentary ── */}
             {activeTab === 'commentary' && (
-              <div className="divide-y divide-[#1f1f1f]">
+              <div className="divide-y divide-[#2a2d31]">
                 {!hasDetailedFeed && <p className="px-4 py-8 text-center text-sm text-[#8b9196]">Detailed commentary is not available for this match in the current preview.</p>}
                 {(hasDetailedFeed ? events : []).map((event, i) => (
                   <motion.div
@@ -266,7 +266,7 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
                     <div className="w-10 shrink-0 text-right">
                       <span className={cn(
                         'text-xs font-black',
-                        event.important ? 'text-[#ef4444]' : 'text-[#71767b]'
+                        event.important ? 'text-[#ef4444]' : 'text-[#8b9196]'
                       )}>
                         {event.minute}
                       </span>
@@ -274,7 +274,7 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
                     <div className="flex-1">
                       <p className={cn(
                         'text-sm leading-relaxed',
-                        event.important ? 'text-white font-semibold' : 'text-[#71767b]'
+                        event.important ? 'text-white font-semibold' : 'text-[#8b9196]'
                       )}>
                         {event.desc}
                       </p>
@@ -297,7 +297,7 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
                 {/* Team labels */}
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-sm font-black text-white">{selectedMatch.home.short}</span>
-                  <span className="text-xs text-[#71767b]">Match Stats</span>
+                  <span className="text-xs text-[#8b9196]">Match Stats</span>
                   <span className="text-sm font-black text-white">{selectedMatch.away.short}</span>
                 </div>
                 {(hasDetailedFeed ? stats : []).map(stat => (
@@ -329,17 +329,17 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
                         msg.mine ? 'items-end' : 'items-start'
                       )}>
                         {!msg.mine && (
-                          <p className="text-[10px] text-[#71767b] mb-0.5 ml-1">{msg.user}</p>
+                          <p className="text-[10px] text-[#8b9196] mb-0.5 ml-1">{msg.user}</p>
                         )}
                         <div className={cn(
                           'px-3 py-2 rounded-2xl text-sm',
                           msg.mine
                             ? 'bg-[#ef4444] text-white rounded-br-sm'
-                            : 'bg-[#111] text-[#e7e9ea] border border-[#1f1f1f] rounded-bl-sm'
+                            : 'bg-[#141517] text-[#e7e9ea] border border-[#2a2d31] rounded-bl-sm'
                         )}>
                           {msg.text}
                         </div>
-                        <p className="text-[10px] text-[#71767b] mt-0.5 mx-1">{msg.time}</p>
+                        <p className="text-[10px] text-[#8b9196] mt-0.5 mx-1">{msg.time}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -347,13 +347,13 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
                 </div>
 
                 {/* Chat Input */}
-                <div className="flex items-center gap-2 px-3 py-2 border-t border-[#1f1f1f] bg-black shrink-0">
+                <div className="flex items-center gap-2 px-3 py-2 border-t border-[#2a2d31] bg-black shrink-0">
                   <input
                     value={chatInput}
                     onChange={e => setChatInput(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && sendMessage()}
                     placeholder="React to the selectedMatch..."
-                    className="flex-1 bg-[#111] border border-[#1f1f1f] px-4 py-2 rounded-full text-sm outline-none text-white placeholder:text-[#71767b] focus:border-[#ef4444]/30 transition-all"
+                    className="flex-1 bg-[#141517] border border-[#2a2d31] px-4 py-2 rounded-full text-sm outline-none text-white placeholder:text-[#8b9196] focus:border-[#ef4444]/30 transition-all"
                   />
                   <button
                     onClick={sendMessage}
