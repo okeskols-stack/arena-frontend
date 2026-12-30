@@ -192,7 +192,7 @@ export function AnalysisCard({ card, onUserClick, onMatchClick }: AnalysisCardPr
         </motion.button>
       </div>
     </motion.div>
-      {showMore && <MoreMenu onClose={() => setShowMore(false)} userName={card.user.name} onRepost={() => setReposted(true)} onQuote={() => navigate(`/post/${card.id}`)} onShare={() => setShowShare(true)} />}
+      {showMore && <MoreMenu onClose={() => setShowMore(false)} userName={card.user.name} onRepost={() => setReposted(true)} onQuote={() => navigate(`/post/${card.id}`)} quoteLabel="Open discussion" quoteDescription="View the post thread and reply" onShare={() => setShowShare(true)} />}
       {showShare && <ShareSheet onClose={() => setShowShare(false)} postContent={card.content} shareUrl={`${window.location.origin}/post/${card.id}`} />}
     </>
   );
