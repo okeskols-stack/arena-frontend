@@ -365,3 +365,24 @@ The current implementation defines the core tokens in `src/index.css` and expose
 ### Implementation boundary
 
 This design foundation changes presentation and responsive layout only. It does not authorize changes to authentication rules, role permissions, API contracts, database models, payment logic or server-side business rules. Any UI work that exposes a missing backend capability must remain clearly identified as a frontend state until that capability is separately implemented.
+
+
+---
+
+## 11. First nine screens – implementation notes
+
+The first nine user-facing screens have received the initial responsive UI pass on the `ios-inspired-cross-platform-ui` branch:
+
+1. **Home:** sport filter chips now narrow the sample feed by its existing sport tags; the existing feed, post and media interactions remain local preview behaviour.
+2. **Explore:** the Explore screen is now registered in the application routes. Trending counts, team/player listings and sport categories remain sample content.
+3. **Live:** match tabs and fixture cards remain available; the right rail includes a live-match preview. Fixture scores and clocks are illustrative, not a live data provider.
+4. **Match details:** selected fixture IDs now resolve to the matching preview fixture, including shareable `/live/match/:id` routes. Only the original sample fixture has commentary/statistics; other fixtures explicitly show unavailable-detail states. Live chat remains local preview state.
+5. **Predictions:** channel and leaderboard UI remains sample content. Subscription, prediction settlement and wallet charging are not connected.
+6. **Videos:** the video feed uses the existing feed service; upload and hosting are not connected.
+7. **Communities:** discovery and detail interactions remain local preview state; membership and chat are not persisted.
+8. **Wallet:** sample balances and transactions are labelled as preview data. Deposit and withdrawal controls are disabled until a payment backend is connected.
+9. **Notifications:** sample activity is labelled as preview data and notification rows use keyboard-accessible button semantics.
+
+The shared palette has been normalized across these screens. The mobile navigation now follows the five-item design (Home, Live, Predictions, Notifications, Profile).
+
+**Important boundary:** this phase is a frontend presentation and navigation pass. It does not provide real-time sports data, persistent social interactions, notification delivery, community messaging, prediction settlement, or payment processing. Those require separately configured backend services and data contracts.
