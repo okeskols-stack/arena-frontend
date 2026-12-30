@@ -386,3 +386,26 @@ The first nine user-facing screens have received the initial responsive UI pass 
 The shared palette has been normalized across these screens. The mobile navigation now follows the five-item design (Home, Live, Predictions, Notifications, Profile).
 
 **Important boundary:** this phase is a frontend presentation and navigation pass. It does not provide real-time sports data, persistent social interactions, notification delivery, community messaging, prediction settlement, or payment processing. Those require separately configured backend services and data contracts.
+
+
+---
+
+## 12. Remaining application screens – UI/UX pass
+
+The follow-up pass extends the same visual system and route coverage to the rest of the screens already present in the frontend:
+
+- **Profiles and social detail:** own profile, public user profile, post thread, team detail and player profile.
+- **Creator and role workspaces:** become-a-tipster flow, tipster dashboard and admin dashboard.
+- **Saved content and conversations:** bookmarks and messages.
+- **Settings:** settings hub, account, privacy, blocked and muted accounts, connected accounts, notifications, display, language, security, active sessions, downloads, payout account, channel settings, channel members and subscription pricing.
+- **Administration:** platform pricing and dashboard surfaces.
+- **Authentication and supporting pages:** sign-in/sign-up, password recovery, OTP and legal information.
+- **Standalone feed:** aligned with the shared palette.
+
+The main application now exposes direct frontend routes for /teams/:teamId, /players/:playerId and /posts/:postId in addition to the existing nested interactions. These routes render the current sample UI content and are intended as navigation/presentation entry points.
+
+### Frontend-only rule
+
+This repository's assigned scope is UI/UX and frontend navigation. Do not add or modify backend services, API integrations, database schemas or migrations, authentication providers, server functions, payment processing, webhooks, external sports-data connections or persistent notification/message infrastructure. Keep existing service interfaces untouched. Use existing frontend state and clearly labelled preview content for demonstrations. Do not imply that sample values are live or persisted.
+
+Any controls that would normally require a remote service must remain visual/local preview interactions, or be visibly disabled with a concise explanation. A missing service is not permission to create one in this repository.
