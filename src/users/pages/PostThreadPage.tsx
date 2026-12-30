@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft, Heart, MessageCircle, Repeat2,
@@ -151,6 +152,7 @@ interface PostThreadPageProps {
 }
 
 export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProps) {
+  const navigate = useNavigate();
   const [liked, setLiked] = useState(false);
   const [bookmarked, setBookmarked] = useState(false);
   const [reposted, setReposted] = useState(false);
@@ -291,7 +293,7 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
 
       {/* Reply composer */}
       <div className="flex gap-3 px-4 py-3 border-b border-[#2a2d31]">
-        <button type="button" onClick={() => window.location.assign("/profile")} aria-label="Open your profile" className="h-fit rounded-full"><Avatar name="Me" size="sm" /></button>
+        <button type="button" onClick={() => navigate("/profile")} aria-label="Open your profile" className="h-fit rounded-full"><Avatar name="Me" size="sm" /></button>
         <div className="flex-1">
           <textarea
             ref={replyRef}
