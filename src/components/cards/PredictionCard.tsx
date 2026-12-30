@@ -74,7 +74,7 @@ export function PredictionCard({ card, onUserClick, onMatchClick }: PredictionCa
           </div>
         </div>
 
-        <button className="p-2 hover:bg-white/5 rounded-full transition-colors">
+        <button type="button" onClick={() => setShowMore(true)} aria-label="Prediction options" className="p-2 hover:bg-white/5 rounded-full transition-colors">
           <MoreHorizontal className="w-4 h-4 text-[#71767b]" />
         </button>
       </div>
@@ -108,6 +108,9 @@ export function PredictionCard({ card, onUserClick, onMatchClick }: PredictionCa
         <div className="bg-[#111] rounded-xl p-3 border border-[#ef4444]/10">
           <p className="text-sm font-semibold text-white mb-2">Prediction</p>
           <p className="text-sm text-[#e7e9ea]">{card.prediction}</p>
+          <button type="button" onClick={() => navigate(`/predictions/${card.id}`)} className="mt-2 inline-flex min-h-touch items-center rounded-full border border-[#ef4444]/30 px-3 text-xs font-bold text-[#ef4444] hover:bg-[#ef4444]/10">
+            View prediction
+          </button>
         </div>
 
         {/* Stats Grid */}
