@@ -39,24 +39,24 @@ export function ConnectedAccountsPage() {
 
   return (
     <div>
-      <p className="px-4 py-3 text-xs text-[#71767b] leading-relaxed border-b border-[#1f1f1f]">
+      <p className="px-4 py-3 text-xs text-[#8b9196] leading-relaxed border-b border-[#2a2d31]">
         Link social accounts for faster sign-in. Disconnecting removes that login method from your account.
       </p>
 
-      <div className="divide-y divide-[#1f1f1f]">
+      <div className="divide-y divide-[#2a2d31]">
         {providers.map((provider) => (
           <div key={provider.id} className="flex items-center gap-3 px-4 py-4">
             <div
               className={cn(
                 'w-10 h-10 rounded-xl flex items-center justify-center text-sm font-black shrink-0',
-                provider.id === 'google' ? 'bg-white text-black' : 'bg-black text-white border border-[#1f1f1f]'
+                provider.id === 'google' ? 'bg-white text-black' : 'bg-black text-white border border-[#2a2d31]'
               )}
             >
               {provider.icon || ''}
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold text-white">{provider.name}</p>
-              <p className="text-xs text-[#71767b] truncate">
+              <p className="text-xs text-[#8b9196] truncate">
                 {provider.connected ? provider.email : 'Not connected'}
               </p>
             </div>
