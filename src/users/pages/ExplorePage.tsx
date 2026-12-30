@@ -240,12 +240,14 @@ export function ExplorePage() {
                 <h2 className="text-base font-black text-white">Trending Hashtags</h2>
               </div>
               {trending.map((item, i) => (
-                <motion.div
+                <motion.button
+                  type="button"
                   key={item.id}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.04 }}
-                  className="flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
+                  onClick={() => navigate(`/search?q=%23${encodeURIComponent(item.tag.replace(/^#/, ''))}`)}
+                  className="w-full text-left flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
                 >
                   <div className="w-10 h-10 rounded-full bg-[#ef4444]/10 flex items-center justify-center shrink-0">
                     <Hash className="w-5 h-5 text-[#ef4444]" />
@@ -257,7 +259,7 @@ export function ExplorePage() {
                   {item.hot && (
                     <span className="text-[9px] bg-[#ef4444]/20 text-[#ef4444] px-1.5 py-0.5 rounded-full font-bold">🔥 HOT</span>
                   )}
-                </motion.div>
+                </motion.button>
               ))}
             </div>
           )}
