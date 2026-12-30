@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, MessageCircle, Share2, Bookmark, Play, Pause, Volume2, VolumeX } from 'lucide-react';
+import { Heart, MessageCircle, Share2, Bookmark, Play, Pause, Volume2, VolumeX, Repeat2 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import type { VideoCard as VideoCardType } from '../../types/feed';
 import { formatDuration, formatNumber } from '../../utils/feed/feedUtils';
@@ -18,6 +18,7 @@ interface VideoCardProps {
 export function VideoCard({ card, onUserClick }: VideoCardProps) {
   const navigate = useNavigate();
   const [shareFeedback, setShareFeedback] = useState('');
+  const [reposted, setReposted] = useState(false);
   const { ref, isVisible } = useIntersectionObserver({
     threshold: 0.7,
   });
@@ -265,6 +266,20 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
               <MessageCircle className="w-5 h-5" />
             </div>
             <span className="text-xs font-semibold">{formatNumber(card.comments ?? 0)}</span>
+          </motion.button>
+
+          {/* Repost */}
+          <motion.button
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setReposted(value => !value)}
+            aria-label={reposted ? "Undo repost" : "Repost video"}
+            className={reposted ? "text-green-400" : "text-white/70 hover:text-green-400"}
+          >
+            <div className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
+              <Repeat2 className="w-5 h-5" />
+            </div>
+            <span className="text-xs font-semibold">{reposted ? "Reposted" : "Repost"}</span>
           </motion.button>
 
           {/* Share */}
