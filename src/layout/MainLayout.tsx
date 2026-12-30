@@ -131,6 +131,7 @@ const MainLayout: React.FC = () => {
   const hideMobileNavAndHeaderPaths = [
     '/messages',
     '/become-tipster',
+    '/live/match',
   ];
 
   const hideOnMobile = hideMobileNavAndHeaderPaths.some(path => location.pathname.startsWith(path)) || showDetailView;
