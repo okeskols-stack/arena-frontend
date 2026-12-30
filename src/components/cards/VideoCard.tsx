@@ -268,20 +268,6 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
             <span className="text-xs font-semibold">{formatNumber(card.comments ?? 0)}</span>
           </motion.button>
 
-          {/* Repost */}
-          <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setReposted(value => !value)}
-            aria-label={reposted ? "Undo repost" : "Repost video"}
-            className={reposted ? "text-green-400" : "text-white/70 hover:text-green-400"}
-          >
-            <div className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
-              <Repeat2 className="w-5 h-5" />
-            </div>
-            <span className="text-xs font-semibold">{reposted ? "Reposted" : "Repost"}</span>
-          </motion.button>
-
           {/* Share */}
           <motion.button
             whileHover={{ scale: 1.1 }}
@@ -321,6 +307,9 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
           <p className="text-xs text-[#8b9196] line-clamp-2">{card.description}</p>
           {card.match && <button type="button" onClick={() => navigate(`/live/match/${card.match!.id}`)} className="mt-2 inline-flex min-h-touch items-center rounded-full border border-[#2a2d31] bg-[#141517] px-3 text-[11px] font-semibold text-[#8b9196] hover:text-white">Match: {card.match.home} vs {card.match.away}</button>}
           {shareFeedback && <p role="status" className="mt-2 text-xs text-[#8b9196]">{shareFeedback}</p>}
+          <button type="button" onClick={() => setReposted(value => !value)} className={cn("inline-flex min-h-touch items-center gap-2 text-xs font-semibold", reposted ? "text-green-400" : "text-[#8b9196] hover:text-green-400")}>
+            <Repeat2 className="h-4 w-4" />{reposted ? "Reposted" : "Repost"}
+          </button>
         </div>
       </div>
     </motion.div>
