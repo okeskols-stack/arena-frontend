@@ -131,6 +131,8 @@ const MainLayout: React.FC = () => {
     return <LoadingFallback />;
   }
 
+  const isAdminLayout = location.pathname.startsWith('/admin');
+
   const hideMobileNavAndHeaderPaths = [
     '/messages',
     '/become-tipster',
@@ -144,7 +146,7 @@ const MainLayout: React.FC = () => {
   const shouldShowGlobalHeader = !mobileView || !hideOnMobile;
   const shouldShowBottomNav = !sidebarOpen && (!mobileView || !hideOnMobile);
 
-  const isFullBleedLayout = ['/messages', '/predictions', '/profile', '/user', '/videos', '/teams/', '/players/', '/posts/'].some(path => location.pathname.startsWith(path));
+  const isFullBleedLayout = ['/messages', '/predictions', '/profile', '/user', '/videos', '/teams/', '/players/', '/posts/', '/admin'].some(path => location.pathname.startsWith(path));
   const needsMobileNavPadding = mobileView && !hideOnMobile && !sidebarOpen;
 
   return (
@@ -157,7 +159,7 @@ const MainLayout: React.FC = () => {
       )}
 
       {/* 3-Column Layout with Fixed Sidebar */}
-      <div className="flex flex-1 overflow-hidden pr-0 xl:pr-80 min-h-0">
+      <div className={cn("flex flex-1 overflow-hidden min-h-0", !isAdminLayout && "xl:pr-80")}>
         {/* Left Sidebar - Desktop */}
         <div className="hidden md:block md:w-[4.5rem] lg:w-72 md:border-r md:border-[#1f1f1f] md:h-app-content md:overflow-hidden shrink-0">
           <Sidebar
@@ -279,9 +281,11 @@ const MainLayout: React.FC = () => {
           </main>
 
           {/* Right Sidebar - Fully Independent Scrolling */}
-          <div className="hidden xl:flex xl:fixed xl:top-app-header xl:right-0 xl:w-80 xl:h-app-content xl:overflow-y-auto xl:border-l xl:border-[#1f1f1f] xl:bg-[#050505] scrollbar-none">
-            <RightSidebar />
-          </div>
+          {!isAdminLayout && (
+            <div className="hidden xl:flex xl:fixed xl:top-app-header xl:right-0 xl:w-80 xl:h-app-content xl:overflow-y-auto xl:border-l xl:border-[#2a2d31] xl:bg-[#0a0a0b] scrollbar-none">
+              <RightSidebar />
+            </div>
+          )}
         </div>
       </div>
 
