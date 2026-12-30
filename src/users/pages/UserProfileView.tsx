@@ -74,18 +74,18 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
   return (
     <div className="min-h-full">
       {/* Centered Header */}
-      <div className="sticky top-0 z-20 bg-black/95 backdrop-blur-md border-b border-[#1f1f1f] px-4 py-3.5 flex items-center justify-between">
+      <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31] px-4 py-3.5 flex items-center justify-between">
         <button onClick={onBack} className="p-1.5 rounded-full hover:bg-white/10 transition-colors text-white shrink-0" title="Back">
           <ArrowLeft className="w-5 h-5" />
         </button>
         <h1 className="text-base font-black text-white text-center flex-1">{user.name}</h1>
         <button
           onClick={() => setShowMoreMenu(m => !m)}
-          className="p-1.5 rounded-full hover:bg-white/10 transition-colors text-[#71767b] hover:text-white shrink-0 relative"
+          className="p-1.5 rounded-full hover:bg-white/10 transition-colors text-[#8b9196] hover:text-white shrink-0 relative"
         >
           <MoreHorizontal className="w-5 h-5" />
           {showMoreMenu && (
-            <div className="absolute right-0 top-10 w-48 bg-[#0f0f11] border border-[#2a2a30] rounded-2xl overflow-hidden shadow-2xl z-50">
+            <div className="absolute right-0 top-10 w-48 bg-[#141517] border border-[#2a2a30] rounded-2xl overflow-hidden shadow-2xl z-50">
               {[
                 { label: 'Share Profile', action: () => { navigator.share?.({ title: user.name, url: window.location.href }); setShowMoreMenu(false); } },
                 { label: 'Copy Profile Link', action: () => { navigator.clipboard?.writeText(window.location.href); setShowMoreMenu(false); } },
@@ -95,7 +95,7 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
                 <button
                   key={item.label}
                   onClick={item.action}
-                  className="w-full text-left px-4 py-3 text-sm text-white hover:bg-white/5 transition-colors border-b border-[#1f1f1f] last:border-0"
+                  className="w-full text-left px-4 py-3 text-sm text-white hover:bg-white/5 transition-colors border-b border-[#2a2d31] last:border-0"
                 >
                   {item.label}
                 </button>
@@ -107,7 +107,7 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
 
 
       {/* Centered Profile Details Section */}
-      <div className="bg-black border-b border-[#1f1f1f] px-4 py-8 flex flex-col items-center">
+      <div className="bg-black border-b border-[#2a2d31] px-4 py-8 flex flex-col items-center">
         {/* Avatar */}
         <div className="ring-4 ring-black rounded-full overflow-hidden bg-black mb-4 shadow-xl shrink-0">
           <Avatar name={user.name} size="lg" image={user.profilePicture} />
@@ -126,7 +126,7 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
               <span className="text-[10px] bg-[#ef4444]/20 text-[#ef4444] px-2 py-0.5 rounded-full font-bold">TIPSTER</span>
             )}
           </div>
-          <p className="text-sm text-[#71767b] mt-0.5">{user.handle}</p>
+          <p className="text-sm text-[#8b9196] mt-0.5">{user.handle}</p>
         </div>
 
         {/* Bio */}
@@ -149,11 +149,11 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
         <div className="flex gap-8 text-center mb-6">
           <div className="hover:opacity-80 cursor-pointer">
             <p className="text-base font-black text-white">{fmt(user.followers)}</p>
-            <p className="text-xs text-[#71767b] mt-0.5">Followers</p>
+            <p className="text-xs text-[#8b9196] mt-0.5">Followers</p>
           </div>
           <div className="hover:opacity-80 cursor-pointer">
             <p className="text-base font-black text-white">{fmt(user.following)}</p>
-            <p className="text-xs text-[#71767b] mt-0.5">Following</p>
+            <p className="text-xs text-[#8b9196] mt-0.5">Following</p>
           </div>
         </div>
 
@@ -162,7 +162,7 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
           <button onClick={() => setFollowing(f => !f)}
             className={cn('w-full h-11 rounded-full text-xs font-black transition-all active:scale-98 shadow-md',
               following
-                ? 'border border-[#2a2a30] text-[#71767b] hover:border-[#ef4444]/50 hover:text-[#ef4444] hover:bg-white/5'
+                ? 'border border-[#2a2a30] text-[#8b9196] hover:border-[#ef4444]/50 hover:text-[#ef4444] hover:bg-white/5'
                 : 'bg-white text-black hover:bg-white/90'
             )}
           >
@@ -170,11 +170,11 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
           </button>
         </div>
       </div>
-      <div className="flex items-center px-4 py-2 gap-1 border-b border-[#1f1f1f]">
+      <div className="flex items-center px-4 py-2 gap-1 border-b border-[#2a2d31]">
         {(['posts', 'replies'] as const).map(tab => (
           <button key={tab} onClick={() => setActiveTab(tab)}
             className={cn('px-4 py-1.5 rounded-full text-xs font-bold capitalize transition-all',
-              activeTab === tab ? 'bg-[#ef4444] text-white' : 'text-[#71767b] hover:text-white hover:bg-white/5'
+              activeTab === tab ? 'bg-[#ef4444] text-white' : 'text-[#8b9196] hover:text-white hover:bg-white/5'
             )}
           >{tab}</button>
         ))}
@@ -183,14 +183,14 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
         <motion.div key={activeTab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           {mockPosts.map((post, i) => (
             <motion.div key={post.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
-              className="px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] transition-colors cursor-pointer"
+              className="px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors cursor-pointer"
             >
               {post.tag && (
                 <span className="inline-block text-[10px] text-[#ef4444] bg-[#ef4444]/10 px-2 py-0.5 rounded-full mb-1.5 font-semibold">{post.tag}</span>
               )}
               <p className="text-sm text-[#e7e9ea] leading-relaxed mb-2">{post.content}</p>
-              <p className="text-xs text-[#71767b] mb-2">{post.time}</p>
-              <div className="flex items-center gap-5 text-[#71767b]">
+              <p className="text-xs text-[#8b9196] mb-2">{post.time}</p>
+              <div className="flex items-center gap-5 text-[#8b9196]">
                 <button className="flex items-center gap-1 text-xs hover:text-[#ef4444] transition-colors">
                   <MessageCircle className="w-4 h-4" />{post.comments}
                 </button>
