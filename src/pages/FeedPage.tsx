@@ -12,7 +12,7 @@ export function FeedPage() {
   };
 
   const handleMatchClick = (matchId: string) => {
-    navigate(`/match/${matchId}`);
+    navigate(`/live/match/${matchId}`);
   };
 
   const handleFollowClick = (userId: string) => {
