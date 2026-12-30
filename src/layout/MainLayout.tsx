@@ -30,6 +30,9 @@ const SettingsPage = React.lazy(() => import('../users/pages/SettingsPage').then
 const BookmarksPage = React.lazy(() => import('../users/pages/BookmarksPage').then(m => ({ default: m.BookmarksPage })));
 const UserProfileView = React.lazy(() => import('../users/pages/UserProfileView').then(m => ({ default: m.UserProfileRoute })));
 const BecomeTipsterPage = React.lazy(() => import('../users/pages/BecomeTipsterPage'));
+const TeamDetailPage = React.lazy(() => import('../users/pages/TeamDetailPage').then(m => ({ default: m.TeamDetailPage })));
+const PlayerProfilePage = React.lazy(() => import('../users/pages/PlayerProfilePage').then(m => ({ default: m.PlayerProfilePage })));
+const PostThreadPage = React.lazy(() => import('../users/pages/PostThreadPage').then(m => ({ default: m.PostThreadPage })));
 
 function LoadingFallback() {
   return (
@@ -219,6 +222,13 @@ const MainLayout: React.FC = () => {
                     <Route path="/settings/*" element={<SettingsPage userRole={user.role} />} />
                     <Route path="/profile" element={<ProfilePage appUser={user} />} />
                     <Route path="/user/:name" element={<UserProfileView />} />
+                    <Route path="/teams/:teamId" element={<TeamDetailPage onBack={() => navigate('/explore')} />} />
+                    <Route path="/players/:playerId" element={<PlayerProfilePage onBack={() => navigate('/explore')} />} />
+                    <Route path="/posts/:postId" element={<PostThreadPage
+                      post={{ id: 'preview-post', user: { name: 'Arena Community', handle: '@arena', verified: true, tipster: false }, content: 'Explore this community discussion and join the conversation.', time: 'Preview', likes: 0, comments: 0, reposts: 0 }}
+                      onBack={() => navigate(-1)}
+                      onUserClick={(name) => navigate(`/user/${encodeURIComponent(name)}`)}
+                    />} />
                     <Route path="/become-tipster" element={<BecomeTipsterPage />} />
 
                     {/* Tipster-only Routes */}
