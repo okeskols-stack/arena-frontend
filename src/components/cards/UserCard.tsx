@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { cn } from '../../lib/utils';
 import { Heart, MessageCircle, UserPlus, TrendingUp } from 'lucide-react';
 import type { UserCard as UserCardType } from '../../types/feed';
 
