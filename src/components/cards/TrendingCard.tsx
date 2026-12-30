@@ -139,6 +139,7 @@ export function TrendingCard({ card, onTagClick }: TrendingCardProps) {
         <motion.button
           whileHover={{ scale: 1.1, color: '#ef4444' }}
           whileTap={{ scale: 0.95 }}
+          onClick={() => onTagClick?.(card.tag)}
           className="flex items-center gap-2 hover:text-[#ef4444] transition-colors"
         >
           <MessageCircle size={18} />
@@ -148,6 +149,7 @@ export function TrendingCard({ card, onTagClick }: TrendingCardProps) {
         <motion.button
           whileHover={{ scale: 1.1, color: '#ef4444' }}
           whileTap={{ scale: 0.95 }}
+          onClick={() => { void navigator.share?.({ title: '#' + card.tag, text: card.description, url: window.location.origin + '/search?q=%23' + encodeURIComponent(card.tag) }); }}
           className="flex items-center gap-2 hover:text-[#ef4444] transition-colors"
         >
           <Share size={18} />
