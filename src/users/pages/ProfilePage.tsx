@@ -294,6 +294,7 @@ function PostsTab({ appUser }: { appUser: AppUser }) {
 
 // ── People Tab ─────────────────────────────────────────────────────────────────
 function PeopleTab({ list }: { list: typeof followersList }) {
+  const navigate = useNavigate();
   const [following, setFollowing] = useState<Record<number, boolean>>({});
   return (
     <div className="w-full">
@@ -306,10 +307,10 @@ function PeopleTab({ list }: { list: typeof followersList }) {
           className="flex items-center justify-between px-4 py-3.5 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
         >
           <div className="flex items-center gap-3 min-w-0 flex-1">
-            <Avatar name={f.name} size="md" />
+            <button type="button" onClick={() => navigate(`/user/${encodeURIComponent(f.name)}`)} aria-label={`Open ${f.name} profile`} className="rounded-full"><Avatar name={f.name} size="md" /></button>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <p className="font-bold text-sm text-white truncate">{f.name}</p>
+                <button type="button" onClick={() => navigate(`/user/${encodeURIComponent(f.name)}`)} className="font-bold text-sm text-white truncate hover:underline">{f.name}</button>
                 {f.verified && (
                   <div className="w-4 h-4 rounded-full bg-[#ef4444] flex items-center justify-center shrink-0">
                     <Zap className="w-2.5 h-2.5 text-white" />
@@ -336,6 +337,7 @@ function PeopleTab({ list }: { list: typeof followersList }) {
 
 // ── Subscriptions Tab ──────────────────────────────────────────────────────────
 function SubscriptionsTab() {
+  const navigate = useNavigate();
   return (
     <div className="w-full p-4 space-y-3">
       {subscriptions.map((sub, i) => (
@@ -348,9 +350,9 @@ function SubscriptionsTab() {
         >
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-3 min-w-0">
-              <Avatar name={sub.name} size="md" />
+              <button type="button" onClick={() => navigate(`/user/${encodeURIComponent(sub.name)}`)} aria-label={`Open ${sub.name} profile`} className="rounded-full"><Avatar name={sub.name} size="md" /></button>
               <div className="min-w-0">
-                <p className="font-bold text-sm text-white truncate">{sub.name}</p>
+                <button type="button" onClick={() => navigate(`/user/${encodeURIComponent(sub.name)}`)} className="font-bold text-sm text-white truncate hover:underline">{sub.name}</button>
                 <p className="text-xs text-[#8b9196]">{sub.handle}</p>
               </div>
             </div>
@@ -366,7 +368,7 @@ function SubscriptionsTab() {
           </div>
           <div className="flex items-center justify-between">
             <span className="text-xs text-green-400 font-bold">{sub.winRate} Win Rate</span>
-            <button className="px-3 py-1.5 border border-[#ef4444]/30 text-[#ef4444] text-xs font-bold rounded-full hover:bg-[#ef4444]/10 transition-colors">
+            <button type="button" disabled title="Subscription management is unavailable in this preview" className="px-3 py-1.5 border border-[#2a2d31] text-[#8b9196] text-xs font-bold rounded-full opacity-50 cursor-not-allowed">
               Manage
             </button>
           </div>
