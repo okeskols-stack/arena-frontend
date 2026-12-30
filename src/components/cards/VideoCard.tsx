@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart, MessageCircle, Share2, Bookmark, Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { cn } from '../../lib/utils';
@@ -14,7 +15,9 @@ interface VideoCardProps {
   onMatchClick?: (matchId: string) => void;
 }
 
-export function VideoCard({ card }: VideoCardProps) {
+export function VideoCard({ card, onUserClick }: VideoCardProps) {
+  const navigate = useNavigate();
+  const [shareFeedback, setShareFeedback] = useState('');
   const { ref, isVisible } = useIntersectionObserver({
     threshold: 0.7,
   });
@@ -40,6 +43,22 @@ export function VideoCard({ card }: VideoCardProps) {
   const handleBookmark = () => {
     setBookmarked(!bookmarked);
     bookmarkCard(card.id);
+  };
+
+  const handleShare = async () => {
+    const url = `${window.location.origin}/post/${card.id}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: card.title, text: card.description, url });
+      } else {
+        await navigator.clipboard?.writeText(url);
+        setShareFeedback('Link copied');
+        window.setTimeout(() => setShareFeedback(''), 1800);
+      }
+    } catch {
+      setShareFeedback('Sharing cancelled');
+      window.setTimeout(() => setShareFeedback(''), 1800);
+    }
   };
 
   const handleSeek = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -73,6 +92,17 @@ export function VideoCard({ card }: VideoCardProps) {
       exit={{ opacity: 0, y: -20 }}
       className="bg-[#0a0a0a] rounded-2xl overflow-hidden border border-[#1f1f1f] shadow-2xl"
     >
+      <div className="flex items-center gap-3 px-4 pt-4 pb-3">
+        <button type="button" onClick={() => onUserClick?.(card.user.name)} className="flex min-w-0 items-center gap-3 text-left" aria-label={`Open ${card.user.name}'s profile`}>
+          <img src={card.user.avatar} alt="" className="h-10 w-10 shrink-0 rounded-full bg-[#1c1e21] object-cover" />
+          <span className="min-w-0">
+            <span className="block truncate text-sm font-bold text-white">{card.user.name}{card.user.verified ? ' ✓' : ''}</span>
+            <span className="block truncate text-xs text-[#8b9196]">{card.user.handle} · {card.timestamp}</span>
+          </span>
+        </button>
+        {card.user.tipster && <span className="ml-auto shrink-0 rounded-full bg-[#3a1618] px-2 py-1 text-[9px] font-bold text-[#ef4444]">TIPSTER</span>}
+      </div>
+
       {/* Video Container */}
       <div
         className="relative w-full bg-black aspect-video overflow-hidden group"
@@ -226,6 +256,8 @@ export function VideoCard({ card }: VideoCardProps) {
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
+            onClick={() => navigate(`/post/${card.id}`)}
+            aria-label="Open video discussion"
             className="text-white/70 hover:text-white transition-colors"
           >
             <div className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
@@ -238,6 +270,8 @@ export function VideoCard({ card }: VideoCardProps) {
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
+            onClick={handleShare}
+            aria-label="Share video"
             className="text-white/70 hover:text-white transition-colors"
           >
             <div className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 transition-colors">
@@ -267,8 +301,9 @@ export function VideoCard({ card }: VideoCardProps) {
       <div className="p-4 space-y-3">
         {/* Title and Description (Caption) */}
         <div>
-          <h3 className="font-bold text-white text-sm leading-tight mb-1">{card.title}</h3>
-          <p className="text-xs text-[#71767b] line-clamp-2">{card.description}</p>
+          <button type="button" onClick={() => navigate(`/post/${card.id}`)} className="block text-left font-bold text-white text-sm leading-tight mb-1 hover:text-[#ef4444]">{card.title}</button>
+          <p className="text-xs text-[#8b9196] line-clamp-2">{card.description}</p>
+          {shareFeedback && <p role="status" className="mt-2 text-xs text-[#8b9196]">{shareFeedback}</p>}
         </div>
       </div>
     </motion.div>
