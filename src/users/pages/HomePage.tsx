@@ -287,7 +287,7 @@ function PostModal({ onClose, onPost, onOpenPoll, onProfileClick }: {
 }
 
 // ── Post Card ─────────────────────────────────────────────────
-function PostCard({ post, onPostClick, onUserClick, onShare }: {
+function PostCard({ post, onPostClick, onUserClick, onShare, onMore }: {
   post: Post;
   onPostClick: (post: Post) => void;
   onUserClick: (name: string) => void;
@@ -297,12 +297,14 @@ function PostCard({ post, onPostClick, onUserClick, onShare }: {
   const [liked, setLiked] = useState(false);
   const [bookmarked, setBookmarked] = useState(false);
   const [reposted, setReposted] = useState(false);
-  const [showDropdown, setShowDropdown] = useState(false);
   const fmt = (n: number) => n >= 1000 ? `${(n / 1000).toFixed(1)}K` : String(n);
 
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
       className="px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors cursor-pointer"
+      role="link"
+      tabIndex={0}
+      onKeyDown={event => { if (event.key === "Enter") onPostClick(post); }}
       onClick={() => onPostClick(post)}
     >
       <div className="flex gap-3">
