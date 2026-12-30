@@ -372,6 +372,8 @@ export function CommunitiesPage() {
         </div>
       </div>
 
+      <p className="px-4 pt-2 text-[10px] text-[#8b9196]">Sample communities · membership and chat changes are local preview state.</p>
+
       {/* List */}
       <AnimatePresence mode="wait">
         <motion.div
