@@ -34,11 +34,11 @@ export function LanguageSettingsPage() {
 
   return (
     <div>
-      <p className="px-4 py-3 text-xs text-[#71767b] leading-relaxed border-b border-[#1f1f1f]">
+      <p className="px-4 py-3 text-xs text-[#8b9196] leading-relaxed border-b border-[#2a2d31]">
         Choose your preferred language. Saved on this device — full translations roll out progressively.
       </p>
 
-      <div className="divide-y divide-[#1f1f1f]">
+      <div className="divide-y divide-[#2a2d31]">
         {LANGUAGES.map((lang) => {
           const active = selected === lang.code;
           return (
@@ -52,7 +52,7 @@ export function LanguageSettingsPage() {
                 <p className={cn('text-sm font-bold', active ? 'text-[#ef4444]' : 'text-white')}>
                   {lang.native}
                 </p>
-                <p className="text-xs text-[#71767b]">{lang.label}</p>
+                <p className="text-xs text-[#8b9196]">{lang.label}</p>
               </div>
               {active && <Check className="w-5 h-5 text-[#ef4444] shrink-0" />}
             </button>
