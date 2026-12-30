@@ -21,6 +21,7 @@ const FeedPage = React.lazy(() => import('../pages/FeedPage').then(m => ({ defau
 const ExplorePage = React.lazy(() => import('../users/pages/ExplorePage').then(m => ({ default: m.ExplorePage })));
 const VideoPage = React.lazy(() => import('../pages/VideoPage').then(m => ({ default: m.VideoPage })));
 const PredictionsPage = React.lazy(() => import('../users/pages/PredictionsPage').then(m => ({ default: m.PredictionsPage })));
+const PredictionDetailPage = React.lazy(() => import('../pages/PredictionDetailPage').then(m => ({ default: m.PredictionDetailPage })));
 const CommunitiesPage = React.lazy(() => import('../users/pages/CommunitiesPage').then(m => ({ default: m.CommunitiesPage })));
 const MessagesPage = React.lazy(() => import('../users/pages/MessagesPage').then(m => ({ default: m.MessagesPage })));
 const NotificationsPage = React.lazy(() => import('../users/pages/NotificationsPage').then(m => ({ default: m.NotificationsPage })));
@@ -229,6 +230,7 @@ const MainLayout: React.FC = () => {
                     <Route path="/feed" element={<FeedProvider><FeedPage /></FeedProvider>} />
                     <Route path="/videos" element={<VideoPage />} />
                     <Route path="/predictions" element={<PredictionsPage />} />
+                    <Route path="/predictions/:predictionId" element={<PredictionDetailPage />} />
                     <Route path="/communities" element={<CommunitiesPage />} />
                     <Route path="/communities/:communityId" element={<CommunitiesPage />} />
                     <Route path="/messages" element={<MessagesPage />} />
@@ -239,6 +241,7 @@ const MainLayout: React.FC = () => {
                     <Route path="/settings/*" element={<SettingsPage userRole={user.role} />} />
                     <Route path="/profile" element={<ProfilePage appUser={user} />} />
                     <Route path="/user/:name" element={<UserProfileView />} />
+                    <Route path="/tipster/:name" element={<UserProfileView />} />
                     <Route path="/teams/:teamId" element={<TeamDetailPage onBack={() => navigate('/explore')} />} />
                     <Route path="/team/:teamId" element={<TeamDetailPage onBack={() => navigate('/explore')} />} />
                     <Route path="/players/:playerId" element={<PlayerProfilePage onBack={() => navigate('/explore')} />} />
