@@ -53,7 +53,7 @@ function MemberRow({
           )}
           {member.plan === 'vip' && <Crown className="w-3.5 h-3.5 text-yellow-400 shrink-0" />}
         </div>
-        <p className="text-xs text-[#71767b] truncate">
+        <p className="text-xs text-[#8b9196] truncate">
           {member.isOnline ? 'online' : member.lastSeen ? `last seen ${member.lastSeen}` : member.handle}
         </p>
       </div>
@@ -63,7 +63,7 @@ function MemberRow({
             new
           </span>
         )}
-        <ChevronRight className="w-4 h-4 text-[#71767b]" />
+        <ChevronRight className="w-4 h-4 text-[#8b9196]" />
       </div>
     </button>
   );
@@ -71,15 +71,15 @@ function MemberRow({
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="px-4 py-2 bg-[#0a0a0c] border-y border-[#1f1f1f]">
-      <p className="text-[11px] font-black text-[#71767b] uppercase tracking-widest">{children}</p>
+    <div className="px-4 py-2 bg-[#0a0a0c] border-y border-[#2a2d31]">
+      <p className="text-[11px] font-black text-[#8b9196] uppercase tracking-widest">{children}</p>
     </div>
   );
 }
 
 function LetterHeader({ letter }: { letter: string }) {
   return (
-    <div className="px-4 py-1.5 bg-[#111] border-b border-[#1f1f1f] sticky top-0 z-10">
+    <div className="px-4 py-1.5 bg-[#141517] border-b border-[#2a2d31] sticky top-0 z-10">
       <p className="text-sm font-black text-[#ef4444]">{letter}</p>
     </div>
   );
@@ -124,7 +124,7 @@ export function ChannelMembersPage() {
   if (!channel) {
     return (
       <div className="px-4 py-16 text-center">
-        <p className="text-sm text-[#71767b] mb-4">Channel not found</p>
+        <p className="text-sm text-[#8b9196] mb-4">Channel not found</p>
         <button
           type="button"
           onClick={() => navigate('/settings/account/channels')}
@@ -139,28 +139,28 @@ export function ChannelMembersPage() {
   return (
     <div className="pb-4">
       {/* Channel summary */}
-      <div className="px-4 py-4 border-b border-[#1f1f1f] bg-[#12121A]">
+      <div className="px-4 py-4 border-b border-[#2a2d31] bg-[#12121A]">
         <p className="text-2xl font-black text-white">{allMembers.length}</p>
-        <p className="text-sm text-[#71767b]">
+        <p className="text-sm text-[#8b9196]">
           members · {onlineCount} online · {newMembers.length} new
         </p>
       </div>
 
       {/* Search */}
-      <div className="px-4 py-3 border-b border-[#1f1f1f] sticky top-0 z-20 bg-[#050505]/95 backdrop-blur-md">
-        <div className="flex items-center gap-2 bg-[#111] border border-[#1f1f1f] focus-within:border-[#ef4444]/50 rounded-xl px-3 py-2.5">
-          <Search className="w-4 h-4 text-[#71767b] shrink-0" />
+      <div className="px-4 py-3 border-b border-[#2a2d31] sticky top-0 z-20 bg-[#050505]/95 backdrop-blur-md">
+        <div className="flex items-center gap-2 bg-[#141517] border border-[#2a2d31] focus-within:border-[#ef4444]/50 rounded-xl px-3 py-2.5">
+          <Search className="w-4 h-4 text-[#8b9196] shrink-0" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name or username..."
-            className="flex-1 bg-transparent text-sm text-white placeholder:text-[#71767b] outline-none"
+            className="flex-1 bg-transparent text-sm text-white placeholder:text-[#8b9196] outline-none"
           />
         </div>
       </div>
 
       {/* Filters */}
-      <div className="flex gap-2 px-4 py-3 border-b border-[#1f1f1f] overflow-x-auto scrollbar-none">
+      <div className="flex gap-2 px-4 py-3 border-b border-[#2a2d31] overflow-x-auto scrollbar-none">
         {([
           { key: 'all', label: `All (${allMembers.length})` },
           { key: 'online', label: `Online (${onlineCount})` },
@@ -173,7 +173,7 @@ export function ChannelMembersPage() {
             onClick={() => setFilter(tab.key)}
             className={cn(
               'px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors',
-              filter === tab.key ? 'bg-[#ef4444] text-white' : 'bg-[#111] text-[#71767b] hover:text-white'
+              filter === tab.key ? 'bg-[#ef4444] text-white' : 'bg-[#141517] text-[#8b9196] hover:text-white'
             )}
           >
             {tab.label}
@@ -183,16 +183,16 @@ export function ChannelMembersPage() {
 
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-16 px-6 text-center">
-          <Users className="w-10 h-10 text-[#71767b] mb-3" />
+          <Users className="w-10 h-10 text-[#8b9196] mb-3" />
           <p className="text-sm font-bold text-white">No members found</p>
-          <p className="text-xs text-[#71767b] mt-1">Try a different search or filter.</p>
+          <p className="text-xs text-[#8b9196] mt-1">Try a different search or filter.</p>
         </div>
       ) : showSections ? (
         <>
           {newMembers.length > 0 && (
             <>
               <SectionLabel>New Members</SectionLabel>
-              <div className="divide-y divide-[#1f1f1f]">
+              <div className="divide-y divide-[#2a2d31]">
                 {newMembers.map((member) => (
                   <MemberRow key={member.id} member={member} onClick={() => openProfile(member)} />
                 ))}
@@ -204,7 +204,7 @@ export function ChannelMembersPage() {
           {alphaGroups.map((group) => (
             <div key={group.letter}>
               <LetterHeader letter={group.letter} />
-              <div className="divide-y divide-[#1f1f1f]">
+              <div className="divide-y divide-[#2a2d31]">
                 {group.members.map((member) => (
                   <MemberRow key={member.id} member={member} onClick={() => openProfile(member)} />
                 ))}
@@ -213,7 +213,7 @@ export function ChannelMembersPage() {
           ))}
         </>
       ) : (
-        <div className="divide-y divide-[#1f1f1f]">
+        <div className="divide-y divide-[#2a2d31]">
           {filtered
             .sort((a, b) => a.name.localeCompare(b.name))
             .map((member) => (
