@@ -42,11 +42,11 @@ export function DownloadDataPage() {
 
   return (
     <div>
-      <p className="px-4 py-3 text-xs text-[#71767b] leading-relaxed border-b border-[#1f1f1f]">
+      <p className="px-4 py-3 text-xs text-[#8b9196] leading-relaxed border-b border-[#2a2d31]">
         Request a copy of your Arena data. You can choose what to include in the export file.
       </p>
 
-      <div className="p-4 space-y-3 border-b border-[#1f1f1f]">
+      <div className="p-4 space-y-3 border-b border-[#2a2d31]">
         {[
           { label: 'Posts & activity', value: includePosts, setter: setIncludePosts },
           { label: 'Messages', value: includeMessages, setter: setIncludeMessages },
@@ -70,15 +70,15 @@ export function DownloadDataPage() {
             <CheckCircle2 className="w-5 h-5 text-green-400 shrink-0 mt-0.5" />
             <div className="flex-1">
               <p className="text-sm font-bold text-white">Export ready</p>
-              <p className="text-xs text-[#71767b] mt-1">Your data package is ready to download.</p>
+              <p className="text-xs text-[#8b9196] mt-1">Your data package is ready to download.</p>
             </div>
           </div>
         ) : (
-          <div className="flex items-start gap-3 p-4 bg-[#111] border border-[#1f1f1f] rounded-xl">
-            <FileArchive className="w-5 h-5 text-[#71767b] shrink-0 mt-0.5" />
+          <div className="flex items-start gap-3 p-4 bg-[#141517] border border-[#2a2d31] rounded-xl">
+            <FileArchive className="w-5 h-5 text-[#8b9196] shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-bold text-white">JSON export</p>
-              <p className="text-xs text-[#71767b] mt-1">
+              <p className="text-xs text-[#8b9196] mt-1">
                 {status === 'preparing' ? 'Building your archive...' : 'Typically ready within a few seconds.'}
               </p>
             </div>
