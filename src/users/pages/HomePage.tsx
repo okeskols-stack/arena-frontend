@@ -470,6 +470,8 @@ export function HomePage() {
   const [showButton, setShowButton] = useState(true);
   const [posts, setPosts] = useState(mockPosts);
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeSport, setActiveSport] = useState('All');
+  const sportFilters = ['All', 'Football', 'NBA', 'Transfers', 'MLS', 'UCL'];
   const [selectedMatch, setSelectedMatch] = useState<string | null>(null);
   const [selectedPost, setSelectedPost] = useState<Post | null>(null);
   const [selectedUser, setSelectedUser] = useState<string | null>(null);
@@ -518,13 +520,14 @@ export function HomePage() {
     }, ...prev]);
   };
 
-  const filteredPosts = searchQuery
-    ? posts.filter(p =>
-        p.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.tag?.toLowerCase().includes(searchQuery.toLowerCase())
-      )
-    : posts;
+  const filteredPosts = posts.filter(post => {
+    const matchesSearch = !searchQuery ||
+      post.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      post.user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      post.tag?.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSport = activeSport === 'All' || post.tag?.toLowerCase() === activeSport.toLowerCase();
+    return matchesSearch && matchesSport;
+  });
 
   const tabs = [
     { key: 'trending', label: 'Trending' },
@@ -642,6 +645,16 @@ export function HomePage() {
               </AnimatePresence>
             </div>
 
+            <div className="border-b border-[#2a2d31] px-3 py-2 overflow-x-auto scrollbar-none" aria-label="Filter feed by sport">
+              <div className="flex w-max items-center gap-2">
+                {sportFilters.map(sport => (
+                  <button key={sport} type="button" aria-pressed={activeSport === sport} onClick={() => setActiveSport(sport)} className={cn('min-h-touch rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors', activeSport === sport ? 'border-[#ef4444]/50 bg-[#3a1618] text-[#ef4444]' : 'border-[#2a2d31] bg-[#141517] text-[#8b9196] hover:text-white')}>
+                    {sport}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Search label */}
             {searchQuery && (
               <div className="px-4 py-2 border-b border-[#2a2d31]">
@@ -712,7 +725,7 @@ export function HomePage() {
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.2 }}
           >
-            <MatchDetailPage onBack={() => setSelectedMatch(null)} />
+            <MatchDetailPage matchId={selectedMatch} onBack={() => setSelectedMatch(null)} />
           </motion.div>
         ) : null}
 
