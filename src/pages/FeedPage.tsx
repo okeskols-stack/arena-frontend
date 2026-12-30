@@ -8,7 +8,7 @@ export function FeedPage() {
   const [filters, setFilters] = useState<'all' | 'following' | 'trending'>('all');
 
   const handleUserClick = (userId: string) => {
-    navigate(`/user/${userId}`);
+    navigate(`/user/${encodeURIComponent(userId)}`);
   };
 
   const handleMatchClick = (matchId: string) => {
