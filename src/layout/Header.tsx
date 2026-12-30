@@ -8,66 +8,66 @@ interface HeaderProps {
   onMenuClick: () => void;
 }
 
-export function Header({
-  title = 'Arena',
-  onMenuClick,
-}: HeaderProps) {
+export function Header({ title = 'Arena', onMenuClick }: HeaderProps) {
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <header className={cn(
-      'sticky top-0 z-40 backdrop-blur-md transition-all duration-300 min-h-app-header pt-safe bg-black/80 border-b',
-      scrolled ? 'bg-black/95 border-[#ef4444]/20' : 'border-[#2f3336]'
-    )}>
-      <div className="flex items-center justify-between px-3 sm:px-4 h-app-header">
-
-        {/* Left — menu (mobile/tablet only) + logo and branding (all screen sizes) */}
-        <div className="flex items-center gap-2">
+    <header
+      className={cn(
+        'sticky top-0 z-40 min-h-app-header pt-safe backdrop-blur-xl border-b transition-colors duration-standard',
+        scrolled
+          ? 'bg-[#0a0a0b]/95 border-[#ef4444]/25'
+          : 'bg-[#0a0a0b]/85 border-[#2a2d31]'
+      )}
+    >
+      <div className="flex items-center justify-between px-3 sm:px-5 h-app-header">
+        <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             onClick={onMenuClick}
-            aria-label="Open menu"
-            className="p-2 rounded-full hover:bg-white/10 transition-colors md:hidden min-h-touch min-w-touch flex items-center justify-center -ml-1"
+            aria-label="Open navigation menu"
+            className="rounded-full hover:bg-white/[0.08] transition-colors md:hidden touch-target flex items-center justify-center -ml-1"
           >
-            <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
 
-          {/* Branding Logo & Title - Visible on all viewports */}
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-full overflow-hidden bg-[#ef4444] shrink-0">
-              <img src="/logo.jpg" alt="Arena" className="w-full h-full object-cover" />
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-xl overflow-hidden bg-[#3a1618] ring-1 ring-white/10 shrink-0">
+              <img src="/logo.jpg" alt="" className="w-full h-full object-cover" />
             </div>
-            <span className="text-white font-black text-base sm:text-lg tracking-tight">{title}</span>
+            <span className="text-[#f1f3f4] font-extrabold text-base sm:text-lg tracking-tight truncate">{title}</span>
           </div>
         </div>
 
-        {/* Right — bells */}
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 shrink-0">
           <button
+            type="button"
             onClick={() => navigate('/messages')}
             aria-label="Messages"
-            className="relative p-2 rounded-full hover:bg-white/10 transition-colors text-white min-h-touch min-w-touch flex items-center justify-center"
+            title="Messages"
+            className="relative rounded-full hover:bg-white/[0.08] transition-colors text-[#c2c7cc] hover:text-white touch-target flex items-center justify-center"
           >
             <Mail className="w-5 h-5" />
           </button>
           <button
+            type="button"
             onClick={() => navigate('/notifications')}
             aria-label="Notifications"
-            className="relative p-2 rounded-full hover:bg-white/10 transition-colors text-white min-h-touch min-w-touch flex items-center justify-center"
+            title="Notifications"
+            className="relative rounded-full hover:bg-white/[0.08] transition-colors text-[#c2c7cc] hover:text-white touch-target flex items-center justify-center"
           >
             <Bell className="w-5 h-5" />
           </button>
         </div>
-
       </div>
     </header>
   );
