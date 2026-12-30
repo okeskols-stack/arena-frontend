@@ -2,10 +2,11 @@ import { motion } from 'framer-motion';
 import { ChevronLeft } from 'lucide-react';
 import { FeedProvider } from '../stores/feedStore';
 import { FeedContainer } from '../components/feed/FeedContainer';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export function VideoPage() {
   const navigate = useNavigate();
+  const { videoId } = useParams<{ videoId: string }>();
 
   return (
     <FeedProvider>
@@ -20,8 +21,8 @@ export function VideoPage() {
               <ChevronLeft className="w-5 h-5 text-white" />
             </button>
             <div>
-              <h1 className="text-xl font-bold text-white">Videos</h1>
-              <p className="text-xs text-[#8b9196] mt-0.5">Explore sports highlights and clips</p>
+              <h1 className="text-xl font-bold text-white">{videoId ? "Video" : "Videos"}</h1>
+              <p className="text-xs text-[#8b9196] mt-0.5">{videoId ? "Watch this clip and join the discussion" : "Explore sports highlights and clips"}</p>
             </div>
           </div>
         </div>
@@ -37,6 +38,7 @@ export function VideoPage() {
         >
           <FeedContainer
             filter="video"
+            cardId={videoId}
             onUserClick={(name: string) => navigate(`/user/${encodeURIComponent(name)}`)}
             onMatchClick={(matchId: string) => navigate(`/live/match/${matchId}`)}
             onTagClick={(tag: string) => navigate(`/search?q=%23${encodeURIComponent(tag.replace(/^#/, ''))}`)}
