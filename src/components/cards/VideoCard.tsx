@@ -315,7 +315,7 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
           </button>
         </div>
       </div>
-      {showMore && <MoreMenu onClose={() => setShowMore(false)} userName={card.user.name} onRepost={() => setReposted(true)} onQuote={() => navigate(`/post/${card.id}`)} onShare={handleShare} />}
+      {showMore && <MoreMenu onClose={() => setShowMore(false)} userName={card.user.name} onRepost={() => setReposted(true)} onQuote={() => navigate(`/post/${card.id}`)} quoteLabel="Open discussion" quoteDescription="View the post thread and reply" onShare={handleShare} />}
     </motion.div>
   );
 }
