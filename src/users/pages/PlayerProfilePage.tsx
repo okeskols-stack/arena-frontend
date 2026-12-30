@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft, BarChart2, TrendingUp,
@@ -65,6 +66,7 @@ interface PlayerProfilePageProps {
 }
 
 export function PlayerProfilePage({ onBack }: PlayerProfilePageProps) {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'season' | 'career' | 'transfers'>('season');
   const [following, setFollowing] = useState(false);
 
@@ -116,7 +118,7 @@ export function PlayerProfilePage({ onBack }: PlayerProfilePageProps) {
           {/* Info */}
           <div className="flex-1 min-w-0">
             <h1 className="text-xl font-black text-white">{player.name}</h1>
-            <p className="text-sm text-[#8b9196] mb-2">{player.nationality} · {player.team} · #{player.number}</p>
+            <p className="text-sm text-[#8b9196] mb-2">{player.nationality} · <button type="button" onClick={() => navigate('/team/2')} className="hover:text-white hover:underline">{player.team}</button> · #{player.number}</p>
             <div className="flex flex-wrap gap-2">
               <span className="text-[10px] bg-[#ef4444]/20 text-[#ef4444] px-2 py-0.5 rounded-full font-bold">
                 {player.position}
