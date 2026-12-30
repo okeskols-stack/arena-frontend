@@ -46,7 +46,7 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
   };
 
   const handleShare = async () => {
-    const url = `${window.location.origin}/post/${card.id}`;
+    const url = `${window.location.origin}/videos/${card.id}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: card.title, text: card.description, url });
@@ -302,7 +302,7 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
       <div className="p-4 space-y-3">
         {/* Title and Description (Caption) */}
         <div>
-          <button type="button" onClick={() => navigate(`/post/${card.id}`)} className="block text-left font-bold text-white text-sm leading-tight mb-1 hover:text-[#ef4444]">{card.title}</button>
+          <button type="button" onClick={() => navigate(`/videos/${card.id}`)} className="block text-left font-bold text-white text-sm leading-tight mb-1 hover:text-[#ef4444]">{card.title}</button>
           <p className="text-xs text-[#8b9196] line-clamp-2">{card.description}</p>
           {card.match && <button type="button" onClick={() => navigate(`/live/match/${card.match!.id}`)} className="mt-2 inline-flex min-h-touch items-center rounded-full border border-[#2a2d31] bg-[#141517] px-3 text-[11px] font-semibold text-[#8b9196] hover:text-white">Match: {card.match.home} vs {card.match.away}</button>}
           {shareFeedback && <p role="status" className="mt-2 text-xs text-[#8b9196]">{shareFeedback}</p>}
