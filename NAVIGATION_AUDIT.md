@@ -62,6 +62,7 @@ The Social navigation item opens the separate `/feed` feed page. Feed author lin
 ## Other feed card types
 
 - Prediction card author → `/user/:name`; match → `/live/match/:id`; comments → `/post/:postId`.
+- Prediction card View prediction → `/predictions/:predictionId`; match → `/live/match/:id`; comments → `/post/:postId`.
 - Prediction card like, repost, and bookmark → local preview state; Share → share sheet; More → post options menu.
 - Analysis card author/match → public profile/match; comments → post thread; repost/bookmark/like → local preview state; Share → share sheet; More → post options menu.
 - Recommended-user card avatar/name/View Profile → public profile; Follow and Like → local preview state.
@@ -74,6 +75,7 @@ The Social navigation item opens the separate `/feed` feed page. Feed author lin
 | Home/feed author avatar or name | `/user/:name` | Connected |
 | Own profile avatar in navigation/composer | `/profile` | Connected |
 | Public profile post card | `/post/:postId` | Connected |
+| Tipster profile alias | `/tipster/:name` | Connected to public profile preview |
 | Public profile comment action | `/post/:postId` | Connected |
 | Public profile repost/like/bookmark | Local preview state | Connected |
 | Public profile share action | Share sheet with post URL | Connected |
@@ -162,7 +164,10 @@ These aliases are retained so existing or older links resolve to the intended pa
 - `/match/:id` → Live match page
 - `/team/:teamId` and `/teams/:teamId` → Team detail
 - `/player/:playerId` and `/players/:playerId` → Player detail
+- `/messages/:chatId` → Selected conversation thread
+- `/communities/:communityId` → Community detail
 - `/post/:postId` and `/posts/:postId` → Post thread
+- `/tipster/:name` → Public profile preview
 
 ## Audit limitations
 
