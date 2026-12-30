@@ -16,17 +16,17 @@ interface Notification {
 }
 
 const notifications: Notification[] = [
-  { id: 'n1', type: 'like', user: 'John Pulse', text: 'liked your post about Man City', time: '2m ago', read: false, category: 'mentions', navigateTo: '/' },
+  { id: 'n1', type: 'like', user: 'John Pulse', text: 'liked your post about Man City', time: '2m ago', read: false, category: 'mentions', navigateTo: '/post/preview-post' },
   { id: 'n2', type: 'match', text: '🔴 LIVE: Man City vs Arsenal just kicked off', time: '5m ago', read: false, category: 'matches', navigateTo: '/live' },
-  { id: 'n3', type: 'comment', user: 'Sarah Kicks', text: 'replied to your post: "I agree, Liverpool are unstoppable"', time: '12m ago', read: false, category: 'mentions', navigateTo: '/' },
+  { id: 'n3', type: 'comment', user: 'Sarah Kicks', text: 'replied to your post: "I agree, Liverpool are unstoppable"', time: '12m ago', read: false, category: 'mentions', navigateTo: '/post/preview-post' },
   { id: 'n4', type: 'prediction', text: '🎯 GoldTips VIP posted a new ticket — GOLD-8K2X', time: '30m ago', read: false, category: 'predictions', navigateTo: '/predictions' },
   { id: 'n5', type: 'match', text: '⚽ GOAL! Haaland scores for Man City — 2-1', time: '45m ago', read: true, category: 'matches', navigateTo: '/live' },
-  { id: 'n6', type: 'follow', user: 'NBA Central', text: 'started following you', time: '1h ago', read: true, category: 'mentions', navigateTo: '/' },
-  { id: 'n7', type: 'repost', user: 'Transfer News', text: 'reposted your prediction about Real Madrid', time: '2h ago', read: true, category: 'mentions', navigateTo: '/' },
+  { id: 'n6', type: 'follow', user: 'NBA Central', text: 'started following you', time: '1h ago', read: true, category: 'mentions', navigateTo: '/user/NBA%20Central' },
+  { id: 'n7', type: 'repost', user: 'Transfer News', text: 'reposted your prediction about Real Madrid', time: '2h ago', read: true, category: 'mentions', navigateTo: '/post/preview-post' },
   { id: 'n8', type: 'prediction', text: '✅ Arena Free Tips ticket settled — 4 wins, 1 loss', time: '2h ago', read: true, category: 'predictions', navigateTo: '/predictions' },
   { id: 'n9', type: 'match', text: '🏀 FINAL: Lakers 112 - 98 Warriors', time: '3h ago', read: true, category: 'matches', navigateTo: '/live' },
   { id: 'n10', type: 'tipster', text: '🏆 Champions Elite posted new UCL predictions', time: '4h ago', read: true, category: 'predictions', navigateTo: '/predictions' },
-  { id: 'n11', type: 'like', user: 'UCL King', text: 'liked your comment on the Champions League post', time: '5h ago', read: true, category: 'mentions', navigateTo: '/' },
+  { id: 'n11', type: 'like', user: 'UCL King', text: 'liked your comment on the Champions League post', time: '5h ago', read: true, category: 'mentions', navigateTo: '/post/preview-post' },
   { id: 'n12', type: 'match', text: '⚽ FULL TIME: Barcelona 4-0 Valencia', time: '6h ago', read: true, category: 'matches', navigateTo: '/live' },
 ];
 
