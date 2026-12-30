@@ -80,13 +80,11 @@ function Avatar({ name, size = 'md', onClick }: {
   const colors = ['bg-red-600', 'bg-blue-600', 'bg-green-600', 'bg-purple-600', 'bg-orange-600', 'bg-pink-600'];
   const color = colors[name.charCodeAt(0) % colors.length];
   const sizes = { sm: 'w-8 h-8 text-xs', md: 'w-10 h-10 text-sm', lg: 'w-12 h-12 text-base' };
-  return (
-    <div
-      onClick={onClick}
-      className={cn('rounded-full flex items-center justify-center font-black text-white shrink-0', sizes[size], color, onClick && 'cursor-pointer')}
-    >
-      {name[0].toUpperCase()}
-    </div>
+  const className = cn('rounded-full flex items-center justify-center font-black text-white shrink-0', sizes[size], color);
+  return onClick ? (
+    <button type="button" onClick={onClick} className={className} aria-label={`Open ${name} profile`}>{name[0].toUpperCase()}</button>
+  ) : (
+    <div className={className}>{name[0].toUpperCase()}</div>
   );
 }
 
