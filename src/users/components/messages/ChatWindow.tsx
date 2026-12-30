@@ -104,7 +104,7 @@ export function ChatWindow({ chat, onBack }: ChatWindowProps) {
         <div className="flex-1 min-w-0">
           <p className="font-bold text-sm text-white leading-tight">{chat.name}</p>
           <p className="text-[11px] text-[#71767b] mt-0.5">
-            {chat.online ? '🟢 Online' : 'Last seen recently'}
+            {[conversationFlags.muted && 'Muted', conversationFlags.pinned && 'Pinned', conversationFlags.unread && 'Marked unread', conversationFlags.archived && 'Archived', conversationFlags.blocked && 'Blocked'].filter(Boolean).join(' · ') || (chat.online ? '🟢 Online' : 'Last seen recently')}
           </p>
         </div>
         <div className="flex items-center gap-0.5">
