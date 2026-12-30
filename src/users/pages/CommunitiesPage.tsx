@@ -136,7 +136,7 @@ function CommunityDetail({ community, onBack }: { community: Community; onBack: 
   return (
     <div className="flex flex-col h-[calc(100vh-56px)]">
       {/* Header */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-[#1f1f1f] bg-black/90 backdrop-blur shrink-0">
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] bg-[#0a0a0b]/95 backdrop-blur shrink-0">
         <button onClick={onBack} className="p-1.5 rounded-full hover:bg-white/10 transition-colors">
           <ArrowLeft className="w-5 h-5 text-white" />
         </button>
@@ -145,14 +145,14 @@ function CommunityDetail({ community, onBack }: { community: Community; onBack: 
         </div>
         <div className="flex-1 min-w-0">
           <p className="font-black text-sm text-white truncate">{community.name}</p>
-          <p className="text-[11px] text-[#71767b]">{community.members.toLocaleString()} members</p>
+          <p className="text-[11px] text-[#8b9196]">{community.members.toLocaleString()} members</p>
         </div>
         <button
           onClick={() => setJoined(j => !j)}
           className={cn(
             'px-3 py-1.5 rounded-full text-xs font-bold transition-all shrink-0',
             joined
-              ? 'border border-white/20 text-[#71767b] hover:border-[#ef4444]/50 hover:text-[#ef4444]'
+              ? 'border border-white/20 text-[#8b9196] hover:border-[#ef4444]/50 hover:text-[#ef4444]'
               : 'bg-gradient-to-r from-[#dc2626] to-[#ef4444] text-white'
           )}
         >
@@ -161,14 +161,14 @@ function CommunityDetail({ community, onBack }: { community: Community; onBack: 
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-1 px-4 py-2 border-b border-[#1f1f1f] shrink-0">
+      <div className="flex items-center gap-1 px-4 py-2 border-b border-[#2a2d31] shrink-0">
         {(['feed', 'chat'] as const).map(t => (
           <button
             key={t}
             onClick={() => setTab(t)}
             className={cn(
               'px-3 py-1.5 rounded-full text-xs font-bold capitalize transition-all',
-              tab === t ? 'bg-[#ef4444] text-white' : 'text-[#71767b] hover:text-white hover:bg-white/5'
+              tab === t ? 'bg-[#ef4444] text-white' : 'text-[#8b9196] hover:text-white hover:bg-white/5'
             )}
           >
             {t === 'feed' ? '📰 Feed' : '💬 Group Chat'}
@@ -183,8 +183,8 @@ function CommunityDetail({ community, onBack }: { community: Community; onBack: 
           {/* Feed */}
           {tab === 'feed' && (
             <motion.div key="feed" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-              <div className="px-4 py-3 border-b border-[#1f1f1f] bg-[#ef4444]/5">
-                <p className="text-xs text-[#71767b] leading-relaxed">{community.description}</p>
+              <div className="px-4 py-3 border-b border-[#2a2d31] bg-[#ef4444]/5">
+                <p className="text-xs text-[#8b9196] leading-relaxed">{community.description}</p>
               </div>
               {community.posts.map((post, i) => (
                 <motion.div
@@ -192,20 +192,20 @@ function CommunityDetail({ community, onBack }: { community: Community; onBack: 
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className="px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] transition-colors"
+                  className="px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <Avatar name={post.user} size="sm" />
                     <div>
                       <p className="text-xs font-bold text-white">{post.user}</p>
-                      <p className="text-[10px] text-[#71767b]">{post.time}</p>
+                      <p className="text-[10px] text-[#8b9196]">{post.time}</p>
                     </div>
-                    <button className="ml-auto p-1 rounded-full hover:bg-white/5 text-[#71767b]">
+                    <button className="ml-auto p-1 rounded-full hover:bg-white/5 text-[#8b9196]">
                       <MoreHorizontal className="w-4 h-4" />
                     </button>
                   </div>
                   <p className="text-sm text-[#e7e9ea] leading-relaxed mb-3">{post.content}</p>
-                  <div className="flex items-center gap-4 text-[#71767b]">
+                  <div className="flex items-center gap-4 text-[#8b9196]">
                     <button
                       onClick={() => setLiked(l => ({ ...l, [post.id]: !l[post.id] }))}
                       className={cn('flex items-center gap-1.5 text-xs transition-colors', liked[post.id] ? 'text-[#ef4444]' : 'hover:text-[#ef4444]')}
@@ -233,7 +233,7 @@ function CommunityDetail({ community, onBack }: { community: Community; onBack: 
                   <div className="flex flex-col items-center justify-center py-20 text-center">
                     <p className="text-3xl mb-2">💬</p>
                     <p className="text-sm font-bold text-white">No messages yet</p>
-                    <p className="text-xs text-[#71767b] mt-1">Be the first to say something!</p>
+                    <p className="text-xs text-[#8b9196] mt-1">Be the first to say something!</p>
                   </div>
                 ) : messages.map((msg, i) => (
                   <motion.div
@@ -245,16 +245,16 @@ function CommunityDetail({ community, onBack }: { community: Community; onBack: 
                   >
                     {!msg.mine && <Avatar name={msg.user} size="sm" />}
                     <div className={cn('max-w-[75%]', msg.mine ? 'items-end' : 'items-start')}>
-                      {!msg.mine && <p className="text-[10px] text-[#71767b] mb-0.5 ml-1">{msg.user}</p>}
+                      {!msg.mine && <p className="text-[10px] text-[#8b9196] mb-0.5 ml-1">{msg.user}</p>}
                       <div className={cn(
                         'px-3 py-2 rounded-2xl text-sm',
                         msg.mine
                           ? 'bg-[#ef4444] text-white rounded-br-sm'
-                          : 'bg-[#111] text-[#e7e9ea] border border-[#1f1f1f] rounded-bl-sm'
+                          : 'bg-[#141517] text-[#e7e9ea] border border-[#2a2d31] rounded-bl-sm'
                       )}>
                         {msg.text}
                       </div>
-                      <p className="text-[10px] text-[#71767b] mt-0.5 mx-1">{msg.time}</p>
+                      <p className="text-[10px] text-[#8b9196] mt-0.5 mx-1">{msg.time}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -266,13 +266,13 @@ function CommunityDetail({ community, onBack }: { community: Community; onBack: 
 
       {/* Chat Input */}
       {tab === 'chat' && (
-        <div className="flex items-center gap-2 px-3 py-2 border-t border-[#1f1f1f] bg-black shrink-0">
+        <div className="flex items-center gap-2 px-3 py-2 border-t border-[#2a2d31] bg-black shrink-0">
           <input
             value={chatInput}
             onChange={e => setChatInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && sendMessage()}
             placeholder="Message the community..."
-            className="flex-1 bg-[#111] border border-[#1f1f1f] px-4 py-2.5 rounded-full text-sm outline-none text-white placeholder:text-[#71767b] focus:border-[#ef4444]/30 transition-all"
+            className="flex-1 bg-[#141517] border border-[#2a2d31] px-4 py-2.5 rounded-full text-sm outline-none text-white placeholder:text-[#8b9196] focus:border-[#ef4444]/30 transition-all"
           />
           <button
             onClick={sendMessage}
@@ -328,7 +328,7 @@ export function CommunitiesPage() {
   return (
     <div>
       {/* Header */}
-      <div className="sticky top-0 z-20 bg-black/90 backdrop-blur-md border-b border-[#1f1f1f]">
+      <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
         <div className="px-4 py-3">
           <div className="flex items-center justify-between mb-3">
             <h1 className="text-lg font-black text-white">Communities</h1>
@@ -340,17 +340,17 @@ export function CommunitiesPage() {
             </button>
           </div>
 
-          <div className="flex items-center gap-2 bg-[#111] rounded-full px-4 py-2 border border-[#1f1f1f] focus-within:border-[#ef4444]/30 transition-all mb-3">
-            <Search className="w-4 h-4 text-[#71767b] shrink-0" />
+          <div className="flex items-center gap-2 bg-[#141517] rounded-full px-4 py-2 border border-[#2a2d31] focus-within:border-[#ef4444]/30 transition-all mb-3">
+            <Search className="w-4 h-4 text-[#8b9196] shrink-0" />
             <input
               value={query}
               onChange={e => setQuery(e.target.value)}
               placeholder="Search communities..."
-              className="flex-1 bg-transparent text-sm text-white placeholder:text-[#71767b] outline-none"
+              className="flex-1 bg-transparent text-sm text-white placeholder:text-[#8b9196] outline-none"
             />
             {query && (
               <button onClick={() => setQuery('')}>
-                <X className="w-4 h-4 text-[#71767b]" />
+                <X className="w-4 h-4 text-[#8b9196]" />
               </button>
             )}
           </div>
@@ -362,7 +362,7 @@ export function CommunitiesPage() {
                 onClick={() => setTab(t)}
                 className={cn(
                   'px-3 py-1.5 rounded-full text-xs font-bold capitalize transition-all',
-                  tab === t ? 'bg-[#ef4444] text-white' : 'text-[#71767b] hover:text-white hover:bg-white/5'
+                  tab === t ? 'bg-[#ef4444] text-white' : 'text-[#8b9196] hover:text-white hover:bg-white/5'
                 )}
               >
                 {t === 'discover' ? '🔍 Discover' : `✓ Joined (${communities.filter(c => c.joined).length})`}
@@ -383,9 +383,9 @@ export function CommunitiesPage() {
         >
           {filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center px-8">
-              <Users className="w-12 h-12 text-[#71767b] mb-3" />
+              <Users className="w-12 h-12 text-[#8b9196] mb-3" />
               <p className="font-bold text-white mb-1">No communities found</p>
-              <p className="text-sm text-[#71767b]">Try a different search or create your own</p>
+              <p className="text-sm text-[#8b9196]">Try a different search or create your own</p>
             </div>
           ) : filtered.map((community, i) => (
             <motion.div
@@ -394,7 +394,7 @@ export function CommunitiesPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
               onClick={() => setSelected(community)}
-              className="flex items-center gap-3 px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] cursor-pointer transition-colors"
+              className="flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
             >
               <div className="w-12 h-12 rounded-2xl bg-[#ef4444]/10 border border-[#ef4444]/20 flex items-center justify-center text-2xl shrink-0">
                 {community.emoji}
@@ -406,9 +406,9 @@ export function CommunitiesPage() {
                     <span className="text-[9px] bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded-full font-bold shrink-0">JOINED</span>
                   )}
                 </div>
-                <p className="text-xs text-[#71767b] truncate mb-1">{community.description}</p>
+                <p className="text-xs text-[#8b9196] truncate mb-1">{community.description}</p>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-[#71767b] flex items-center gap-1">
+                  <span className="text-[10px] text-[#8b9196] flex items-center gap-1">
                     <Users className="w-3 h-3" />
                     {community.members.toLocaleString()}
                   </span>
