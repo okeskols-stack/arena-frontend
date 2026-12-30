@@ -200,7 +200,12 @@ export function ExplorePage() {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: i * 0.05 }}
-                    className={cn('flex flex-col items-start p-4 rounded-2xl border transition-all hover:scale-[1.02]', sport.color)}
+                    onClick={() => {
+                      setQuery(sport.name);
+                      setSearchFilter('players');
+                      setActiveTab('search');
+                    }}
+                    className={cn('flex min-h-[112px] flex-col items-start p-4 rounded-2xl border transition-all hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ef4444]', sport.color)}
                   >
                     <span className="text-2xl mb-2">{sport.emoji}</span>
                     <p className="font-bold text-white text-sm">{sport.name}</p>
