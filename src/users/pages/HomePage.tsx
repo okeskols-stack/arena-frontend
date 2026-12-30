@@ -8,11 +8,9 @@ import {
   MapPin
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
-import { MatchDetailPage } from './Matchdetailpage';
 import { ShareSheet, MoreMenu, PollCreator } from '../../components/SharedComponents';
 import { FeedProvider } from '../../stores/feedStore';
 import { FeedContainer } from '../../components/feed/FeedContainer';
-import { useDetailView } from '../../contexts/DetailViewContext';
 
 // ── Types ─────────────────────────────────────────────────────
 interface Post {
@@ -466,7 +464,6 @@ function PostCard({ post, onPostClick, onUserClick, onShare }: {
 
 // ── Home Page ─────────────────────────────────────────────────
 export function HomePage() {
-  const { setShowDetailView } = useDetailView();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'trending' | 'new' | 'following' | 'video'>('trending');
   const [showModal, setShowModal] = useState(false);
@@ -475,18 +472,12 @@ export function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeSport, setActiveSport] = useState('All');
   const sportFilters = ['All', 'Football', 'NBA', 'Transfers', 'MLS', 'UCL'];
-  const [selectedMatch, setSelectedMatch] = useState<string | null>(null);
   const [sharePost, setSharePost] = useState<Post | null>(null);
   const [morePost, setMorePost] = useState<Post | null>(null);
   const [showPoll, setShowPoll] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [compactSearchActive, setCompactSearchActive] = useState(false);
   const lastScrollY = useRef(0);
-
-  useEffect(() => {
-    setShowDetailView(Boolean(selectedMatch));
-    return () => setShowDetailView(false);
-  }, [selectedMatch, setShowDetailView]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -545,7 +536,7 @@ export function HomePage() {
   return (
     <div className="relative">
       <AnimatePresence mode="wait">
-        {!selectedMatch ? (
+        {true ? (
           <motion.div
             key="home-feed"
             initial={{ opacity: 0, x: -10 }}
@@ -680,7 +671,7 @@ export function HomePage() {
                     <FeedContainer
                       filter="video"
                       onUserClick={(name: string) => navigate(`/user/${encodeURIComponent(name)}`)}
-                      onMatchClick={(matchId: string) => setSelectedMatch(matchId)}
+                      onMatchClick={(matchId: string) => navigate(`/live/match/${matchId}`)}
                       onTagClick={(_tag: string) => {/* Handle tag click */}}
                     />
                   </FeedProvider>
@@ -709,23 +700,11 @@ export function HomePage() {
           </motion.div>
         ) : null}
 
-        {selectedMatch ? (
-          <motion.div
-            key="match-detail"
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.2 }}
-          >
-            <MatchDetailPage matchId={selectedMatch} onBack={() => setSelectedMatch(null)} />
-          </motion.div>
-        ) : null}
-
       </AnimatePresence>
 
       {/* Floating Post Button */}
       <AnimatePresence>
-        {showButton && !selectedMatch && (
+        {showButton && (
           <motion.button
             initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0 }}
             whileTap={{ scale: 0.9 }} onClick={() => setShowModal(true)}
