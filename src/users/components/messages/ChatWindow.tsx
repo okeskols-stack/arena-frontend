@@ -118,9 +118,11 @@ export function ChatWindow({ chat, onBack }: ChatWindowProps) {
             <Phone className="w-5 h-5" />
           </button>
           <button
-            onClick={startVideoCall}
-            className="p-2.5 rounded-full hover:bg-white/10 text-[#71767b] hover:text-white transition-colors duration-200"
-            title="Video call"
+            type="button"
+            disabled
+            className="p-2.5 rounded-full text-[#71767b] opacity-40 cursor-not-allowed"
+            title="Video calls are unavailable in this frontend preview"
+            aria-label="Video calls unavailable"
           >
             <Video className="w-5 h-5" />
           </button>
