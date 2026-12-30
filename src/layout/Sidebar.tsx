@@ -12,6 +12,7 @@ import {
   Bookmark,
   X,
   Video,
+  Plus,
 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '../lib/utils';
@@ -74,12 +75,52 @@ export function Sidebar({ open, onClose, userRole, appUser }: SidebarProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
+  const renderNavItem = (item: NavItem) => {
+    const Icon = item.icon;
+    const isActive = item.path === '/'
+      ? location.pathname === '/'
+      : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
+
+    return (
+      <button
+        type="button"
+        key={item.path}
+        onClick={() => {
+          navigate(item.path);
+          onClose();
+        }}
+        aria-label={item.label}
+        title={item.label}
+        aria-current={isActive ? 'page' : undefined}
+        className={cn(
+          'w-full flex items-center gap-3 px-3 lg:px-4 py-2.5 lg:py-3 rounded-xl text-sm font-semibold transition-colors duration-fast text-left relative min-h-touch',
+          'md:max-lg:justify-center md:max-lg:px-1',
+          isActive
+            ? 'bg-[#3a1618] text-[#ef4444]'
+            : 'text-[#c2c7cc] hover:bg-white/[0.06] hover:text-white'
+        )}
+      >
+        <Icon className={cn('w-5 h-5 shrink-0', isActive && 'text-[#ef4444]')} />
+        <span className="flex-1 md:max-lg:hidden">{item.label}</span>
+        {item.badge ? (
+          <span className="text-[10px] bg-[#ef4444] text-white font-bold rounded-full px-2 py-0.5 md:max-lg:absolute md:max-lg:top-1 md:max-lg:right-1 md:max-lg:px-1">
+            <span className="md:max-lg:hidden">{item.badge > 9 ? '9+' : item.badge}</span>
+            <span className="hidden md:max-lg:inline">{item.badge > 9 ? '9+' : item.badge}</span>
+          </span>
+        ) : null}
+        {item.isLive && (
+          <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse md:max-lg:absolute md:max-lg:top-1 md:max-lg:right-1" />
+        )}
+      </button>
+    );
+  };
+
   return (
     <>
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed inset-0 z-40 bg-black/60 md:hidden"
+            className="fixed inset-0 z-40 bg-black/65 backdrop-blur-sm md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -91,143 +132,78 @@ export function Sidebar({ open, onClose, userRole, appUser }: SidebarProps) {
 
       <aside
         className={cn(
-          'fixed top-app-header bottom-0 left-0 z-50 w-[min(18rem,88vw)] bg-[#09090c] border-r border-[#1f1f1f] p-3 sm:p-4 transition-transform duration-300 ease-out overflow-y-auto scrollbar-none pb-safe md:relative md:w-auto md:inset-auto md:top-auto md:bottom-auto md:z-auto md:border-none md:p-4 md:flex md:flex-col md:translate-x-0 md:h-full md:bg-transparent',
+          'fixed top-app-header bottom-0 left-0 z-50 w-[min(18rem,88vw)] bg-[#111214] border-r border-[#2a2d31] p-3 sm:p-4 transition-transform duration-standard ease-standard overflow-y-auto scrollbar-none pb-safe md:relative md:w-full md:inset-auto md:top-auto md:bottom-auto md:z-auto md:border-0 md:p-2 lg:p-4 md:flex md:flex-col md:translate-x-0 md:h-full md:bg-transparent',
           isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         )}
       >
         <div className="flex flex-col h-full">
           <div>
-            <div className="flex items-center justify-between mb-4 md:mb-6 md:hidden">
+            <div className="flex items-center justify-between mb-4 md:hidden">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-full bg-[#ef4444] flex items-center justify-center text-white font-black shrink-0 text-sm">
+                <div className="w-9 h-9 rounded-xl bg-[#ef4444] flex items-center justify-center text-white font-black shrink-0 text-sm">
                   {getInitials(appUser.name || 'A')}
                 </div>
                 <div className="min-w-0">
                   <span className="text-white font-bold block truncate">{appUser.name || 'Arena'}</span>
-                  <span className="text-[11px] text-[#71767b] block truncate">{appUser.handle || '@arena'}</span>
+                  <span className="text-[11px] text-[#8b9196] block truncate">{appUser.handle || '@arena'}</span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close menu"
-                className="p-2 rounded-full bg-white/5 text-white hover:bg-white/10 transition-colors shrink-0 min-h-touch min-w-touch flex items-center justify-center"
+                className="rounded-full bg-white/5 text-white hover:bg-white/10 transition-colors shrink-0 touch-target flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            {/* Navigation Section */}
-            <div className="mb-6 relative z-10">
-              <p className="text-xs font-bold text-[#71767b] uppercase px-4 mb-2">Navigation</p>
+            <div className="mb-5">
+              <p className="text-[10px] font-bold tracking-[0.16em] text-[#8b9196] uppercase px-4 mb-2 md:max-lg:hidden">Navigation</p>
               <nav aria-label="Primary navigation" className="space-y-1">
-                {navItems.slice(0, 5).map(item => {
-                  const Icon = item.icon;
-                  const isActive = item.path === '/'
-                    ? location.pathname === '/'
-                    : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
-                  return (
-                    <button
-                      type="button"
-                      key={item.path}
-                      onClick={() => {
-                        navigate(item.path);
-                        onClose();
-                      }}
-                      aria-current={isActive ? 'page' : undefined}
-                      className={cn(
-                        'w-full flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl text-sm font-semibold transition-all text-left relative z-20 min-h-touch',
-                        isActive ? 'bg-[#1f1f1f] text-[#ef4444]' : 'text-[#e7e9ea] hover:bg-white/5 hover:text-white'
-                      )}
-                    >
-                      <Icon className={cn('w-5 h-5 shrink-0', isActive && 'text-[#ef4444]')} />
-                      <span className="flex-1">{item.label}</span>
-                      {item.badge && (
-                        <span className="text-[10px] bg-[#ef4444] text-white font-bold rounded-full px-2 py-0.5">
-                          {item.badge > 9 ? '9+' : item.badge}
-                        </span>
-                      )}
-                      {item.isLive && (
-                        <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                      )}
-                    </button>
-                  );
-                })}
+                {navItems.slice(0, 5).map(renderNavItem)}
               </nav>
             </div>
 
-            {/* Other Sections */}
-            <div className="border-t border-white/10 pt-6 relative">
-              <p className="text-xs font-bold text-[#71767b] uppercase px-4 mb-2">More</p>
+            <div className="border-t border-[#2a2d31] pt-4 relative">
+              <p className="text-[10px] font-bold tracking-[0.16em] text-[#8b9196] uppercase px-4 mb-2 md:max-lg:hidden">More</p>
               <nav aria-label="More navigation" className="space-y-1">
-                {navItems.slice(5).map(item => {
-                  const Icon = item.icon;
-                  const isActive = item.path === '/'
-                    ? location.pathname === '/'
-                    : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
-                  return (
-                    <button
-                      type="button"
-                      key={item.path}
-                      onClick={() => {
-                        navigate(item.path);
-                        onClose();
-                      }}
-                      aria-current={isActive ? 'page' : undefined}
-                      className={cn(
-                        'w-full flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl text-sm font-semibold transition-all text-left relative z-10 min-h-touch',
-                        isActive ? 'bg-[#1f1f1f] text-[#ef4444]' : 'text-[#e7e9ea] hover:bg-white/5 hover:text-white'
-                      )}
-                    >
-                      <Icon className={cn('w-5 h-5 shrink-0', isActive && 'text-[#ef4444]')} />
-                      <span className="flex-1">{item.label}</span>
-                      {item.badge && (
-                        <span className="text-[10px] bg-[#ef4444] text-white font-bold rounded-full px-2 py-0.5">
-                          {item.badge > 9 ? '9+' : item.badge}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
+                {navItems.slice(5).map(renderNavItem)}
               </nav>
             </div>
           </div>
 
-          {/* Post Action Button */}
-          <div className="mt-3 px-1 sm:px-4">
+          <div className="mt-3 px-1 lg:px-2">
             <button
               type="button"
+              aria-label="Create post"
+              title="Create post"
               onClick={() => {
-                if (location.pathname !== '/') {
-                  navigate('/');
-                }
-                setTimeout(() => {
-                  window.dispatchEvent(new CustomEvent('openPostModal'));
-                }, 100);
+                if (location.pathname !== '/') navigate('/');
+                window.setTimeout(() => window.dispatchEvent(new CustomEvent('openPostModal')), 100);
                 onClose();
               }}
-              className="w-full py-2.5 bg-gradient-to-r from-[#dc2626] to-[#ef4444] hover:opacity-95 text-white font-bold rounded-xl text-sm transition-all shadow-lg shadow-red-500/20 flex items-center justify-center gap-2 min-h-touch"
+              className="w-full min-h-touch py-2.5 bg-[#ef4444] hover:bg-[#dc2626] text-white font-bold rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
             >
-              <span>Post</span>
+              <Plus className="w-5 h-5 shrink-0" />
+              <span className="md:max-lg:hidden">Create post</span>
             </button>
           </div>
 
-          {/* User Profile Section - always at bottom */}
-          <div className="shrink-0 border-t border-white/10 pt-3 sm:pt-4 mt-auto hidden md:block">
+          <div className="shrink-0 border-t border-[#2a2d31] pt-3 mt-auto hidden md:block">
             <button
               type="button"
-              onClick={() => {
-                navigate('/profile');
-                onClose();
-              }}
-              className="w-full flex items-start gap-3 px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors duration-200"
+              onClick={() => navigate('/profile')}
+              aria-label="Open profile"
+              title={appUser.name || 'Profile'}
+              className="w-full flex items-center gap-3 px-2 lg:px-3 py-2.5 rounded-xl hover:bg-white/[0.06] transition-colors md:max-lg:justify-center"
             >
-              <div className="w-10 h-10 rounded-full bg-[#ef4444] flex items-center justify-center text-white font-black flex-shrink-0">
+              <div className="w-9 h-9 rounded-full bg-[#3a1618] text-[#ef4444] flex items-center justify-center font-bold flex-shrink-0">
                 {getInitials(appUser.name || 'A')}
               </div>
-              <div className="min-w-0 flex-1 text-left">
+              <div className="min-w-0 flex-1 text-left md:max-lg:hidden">
                 <p className="text-sm font-bold text-white truncate">{appUser.name || 'Arena User'}</p>
-                <p className="text-xs text-[#71767b] truncate">{appUser.handle || '@arena'}</p>
+                <p className="text-xs text-[#8b9196] truncate">{appUser.handle || '@arena'}</p>
               </div>
             </button>
           </div>
