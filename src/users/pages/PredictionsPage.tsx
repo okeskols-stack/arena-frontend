@@ -489,10 +489,10 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
             </div>
 
             {/* Emoji & Mic */}
-            <button className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-[#8b9196] hover:text-white transition-all">
+            <button type="button" disabled title="Emoji picker is unavailable in this preview" className="p-2.5 rounded-lg bg-white/5 text-[#8b9196] opacity-40 cursor-not-allowed">
               <Smile className="w-5 h-5" />
             </button>
-            <button className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-[#8b9196] hover:text-white transition-all">
+            <button type="button" disabled title="Voice messages are unavailable in this preview" className="p-2.5 rounded-lg bg-white/5 text-[#8b9196] opacity-40 cursor-not-allowed">
               <Mic className="w-5 h-5" />
             </button>
 
