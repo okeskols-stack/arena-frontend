@@ -6,8 +6,18 @@ import {
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
-// ── Mock Match Data ───────────────────────────────────────────
-const match = {
+// ── Match preview data ─────────────────────────────────────────
+interface MatchDetailData {
+  id: string;
+  home: { name: string; short: string; color: string; score?: number };
+  away: { name: string; short: string; color: string; score?: number };
+  minute: string;
+  league: string;
+  stadium: string;
+  status: 'live' | 'upcoming' | 'result';
+}
+
+const match: MatchDetailData = {
   id: 'l1',
   home: { name: 'Man City', short: 'MCI', color: '#6CABDD', score: 2 },
   away: { name: 'Arsenal', short: 'ARS', color: '#EF0107', score: 1 },
@@ -17,26 +27,34 @@ const match = {
   status: 'live',
 };
 
-const matchDetails: Record<string, typeof match> = {
+const matchDetails: Record<string, MatchDetailData> = {
   l1: match,
   l2: {
     id: 'l2',
     home: { name: 'Real Madrid', short: 'RMA', color: '#FEBE10', score: 3 },
     away: { name: 'Barcelona', short: 'BAR', color: '#A50044', score: 2 },
-    minute: "78'",
-    league: 'La Liga',
-    stadium: 'Santiago Bernabéu',
-    status: 'live',
+    minute: "78'", league: 'La Liga', stadium: 'Santiago Bernabéu', status: 'live',
   },
   l3: {
     id: 'l3',
     home: { name: 'Lakers', short: 'LAL', color: '#552583', score: 89 },
     away: { name: 'Warriors', short: 'GSW', color: '#1D428A', score: 84 },
-    minute: 'Q3',
-    league: 'NBA',
-    stadium: 'Crypto.com Arena',
-    status: 'live',
+    minute: 'Q3', league: 'NBA', stadium: 'Crypto.com Arena', status: 'live',
   },
+  t1: { id: 't1', home: { name: 'Liverpool', short: 'LIV', color: '#C8102E' }, away: { name: 'Chelsea', short: 'CHE', color: '#034694' }, minute: '20:00', league: 'Premier League', stadium: 'Anfield', status: 'upcoming' },
+  t2: { id: 't2', home: { name: 'Bayern Munich', short: 'BAY', color: '#DC052D' }, away: { name: 'Dortmund', short: 'BVB', color: '#FDE100' }, minute: '18:30', league: 'Bundesliga', stadium: 'Allianz Arena', status: 'upcoming' },
+  t3: { id: 't3', home: { name: 'PSG', short: 'PSG', color: '#004170' }, away: { name: 'Lyon', short: 'LYO', color: '#DA291C' }, minute: '21:00', league: 'Ligue 1', stadium: 'Parc des Princes', status: 'upcoming' },
+  t4: { id: 't4', home: { name: 'Celtics', short: 'BOS', color: '#007A33' }, away: { name: 'Heat', short: 'MIA', color: '#98002E' }, minute: '19:30', league: 'NBA', stadium: 'TD Garden', status: 'upcoming' },
+  u1: { id: 'u1', home: { name: 'Juventus', short: 'JUV', color: '#111111' }, away: { name: 'AC Milan', short: 'MIL', color: '#FB090B' }, minute: '20:45 · Tomorrow', league: 'Serie A', stadium: 'Allianz Stadium', status: 'upcoming' },
+  u2: { id: 'u2', home: { name: 'Atletico Madrid', short: 'ATM', color: '#CB3524' }, away: { name: 'Sevilla', short: 'SEV', color: '#D71920' }, minute: '21:00 · Tomorrow', league: 'La Liga', stadium: 'Metropolitano', status: 'upcoming' },
+  u3: { id: 'u3', home: { name: 'Man United', short: 'MUN', color: '#DA291C' }, away: { name: 'Tottenham', short: 'TOT', color: '#132257' }, minute: '17:30 · Sat 20 Apr', league: 'Premier League', stadium: 'Old Trafford', status: 'upcoming' },
+  u4: { id: 'u4', home: { name: 'Inter Milan', short: 'INT', color: '#0068A8' }, away: { name: 'Napoli', short: 'NAP', color: '#12A0D7' }, minute: '20:45 · Sat 20 Apr', league: 'Serie A', stadium: 'San Siro', status: 'upcoming' },
+  u5: { id: 'u5', home: { name: 'Bulls', short: 'CHI', color: '#CE1141' }, away: { name: 'Bucks', short: 'MIL', color: '#00471B' }, minute: '20:00 · Sun 21 Apr', league: 'NBA', stadium: 'United Center', status: 'upcoming' },
+  r1: { id: 'r1', home: { name: 'Arsenal', short: 'ARS', color: '#EF0107', score: 3 }, away: { name: 'Chelsea', short: 'CHE', color: '#034694', score: 1 }, minute: 'Full Time', league: 'Premier League', stadium: 'Emirates Stadium', status: 'result' },
+  r2: { id: 'r2', home: { name: 'Barcelona', short: 'BAR', color: '#A50044', score: 4 }, away: { name: 'Valencia', short: 'VAL', color: '#EE8707', score: 0 }, minute: 'Full Time', league: 'La Liga', stadium: 'Estadi Olímpic', status: 'result' },
+  r3: { id: 'r3', home: { name: 'Dortmund', short: 'BVB', color: '#FDE100', score: 2 }, away: { name: 'Leipzig', short: 'RBL', color: '#DD0741', score: 2 }, minute: 'Full Time', league: 'Bundesliga', stadium: 'Signal Iduna Park', status: 'result' },
+  r4: { id: 'r4', home: { name: 'Knicks', short: 'NYK', color: '#006BB6', score: 112 }, away: { name: 'Nets', short: 'BKN', color: '#000000', score: 98 }, minute: 'Full Time', league: 'NBA', stadium: 'Madison Square Garden', status: 'result' },
+  r5: { id: 'r5', home: { name: 'Napoli', short: 'NAP', color: '#12A0D7', score: 1 }, away: { name: 'Roma', short: 'ROM', color: '#8E1F2F', score: 3 }, minute: 'Full Time', league: 'Serie A', stadium: 'Stadio Diego Armando Maradona', status: 'result' },
 };
 
 const events = [
@@ -153,14 +171,14 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
           <p className="text-sm font-bold text-white">{selectedMatch.league}</p>
           <p className="text-xs text-[#8b9196]">{selectedMatch.stadium}</p>
         </div>
-        <div className="ml-auto flex items-center gap-1 bg-[#ef4444]/15 px-2.5 py-1 rounded-full">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#ef4444] animate-pulse" />
-          <span className="text-xs text-[#ef4444] font-bold">LIVE {selectedMatch.minute}</span>
+        <div className={cn("ml-auto rounded-full px-2.5 py-1 text-xs font-bold", selectedMatch.status === 'live' ? "flex items-center gap-1 bg-[#ef4444]/15 text-[#ef4444]" : selectedMatch.status === 'result' ? "bg-[#1c1e21] text-[#8b9196]" : "bg-[#14233f] text-[#60a5fa]")}>
+          {selectedMatch.status === 'live' && <span className="h-1.5 w-1.5 rounded-full bg-[#ef4444] animate-pulse" />}
+          {selectedMatch.status === 'live' ? `LIVE ${selectedMatch.minute}` : selectedMatch.minute}
         </div>
       </div>
 
       {/* Scoreboard */}
-      <div className="px-4 py-5 border-b border-[#2a2d31] shrink-0 bg-gradient-to-b from-[#111] to-black">
+      <div className="px-4 py-5 border-b border-[#2a2d31] shrink-0 bg-gradient-to-b from-[#141517] to-[#0a0a0b]">
         <div className="flex items-center justify-between gap-4">
 
           {/* Home */}
@@ -177,13 +195,17 @@ export function MatchDetailPage({ onBack, matchId = 'l1' }: MatchDetailPageProps
           {/* Score */}
           <div className="flex flex-col items-center gap-1">
             <div className="flex items-center gap-3">
-              <span className="text-5xl font-black text-white">{selectedMatch.home.score}</span>
-              <span className="text-2xl text-[#8b9196]">-</span>
-              <span className="text-5xl font-black text-white">{selectedMatch.away.score}</span>
+              {typeof selectedMatch.home.score === 'number' && typeof selectedMatch.away.score === 'number' ? (
+                <>
+                  <span className="text-5xl font-black text-white">{selectedMatch.home.score}</span>
+                  <span className="text-2xl text-[#8b9196]">-</span>
+                  <span className="text-5xl font-black text-white">{selectedMatch.away.score}</span>
+                </>
+              ) : <span className="text-lg font-bold text-[#8b9196]">VS</span>}
             </div>
             <div className="flex items-center gap-1">
-              <Clock className="w-3 h-3 text-[#ef4444]" />
-              <span className="text-xs text-[#ef4444] font-bold">{selectedMatch.minute}</span>
+              <Clock className={cn("w-3 h-3", selectedMatch.status === 'live' ? "text-[#ef4444]" : "text-[#8b9196]")} />
+              <span className={cn("text-xs font-bold", selectedMatch.status === 'live' ? "text-[#ef4444]" : "text-[#8b9196]")}>{selectedMatch.status === 'live' ? selectedMatch.minute : selectedMatch.status === 'result' ? 'Full Time' : 'Kick-off'}</span>
             </div>
           </div>
 
