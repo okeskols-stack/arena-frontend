@@ -11,7 +11,11 @@ interface UserCardProps {
 
 export function UserCard({ card, onUserClick, onFollowClick }: UserCardProps) {
   const [isFollowing, setIsFollowing] = useState(card.following || false);
+  const [liked, setLiked] = useState(false);
+  const [likes, setLikes] = useState(card.likes || 0);
   const [followers, setFollowers] = useState(card.user.followers ?? 0);
+
+  const handleLike = () => { setLiked(value => !value); setLikes(value => Math.max(0, value + (liked ? -1 : 1))); };
 
   const handleFollow = () => {
     setIsFollowing(!isFollowing);
@@ -40,13 +44,7 @@ export function UserCard({ card, onUserClick, onFollowClick }: UserCardProps) {
       {/* Profile Section */}
       <div className="px-4 pb-4 relative -mt-6">
         <div className="flex items-end justify-between mb-3">
-          <motion.img
-            whileHover={{ scale: 1.05 }}
-            src={card.user.avatar}
-            alt={card.user.name}
-            className="w-16 h-16 rounded-full border-4 border-[#0a0a0a] object-cover cursor-pointer"
-            onClick={() => onUserClick?.(card.user.name)}
-          />
+          <button type="button" onClick={() => onUserClick?.(card.user.name)} aria-label={`Open ${card.user.name} profile`} className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-4 border-[#0a0a0a] bg-[#1c1e21] text-xl">{card.user.avatar?.startsWith("http") ? <img src={card.user.avatar} alt="" className="h-full w-full object-cover" /> : card.user.avatar || card.user.name.slice(0, 1).toUpperCase()}</button>
 
           <motion.button
             whileHover={{ scale: 1.05 }}
@@ -161,15 +159,17 @@ export function UserCard({ card, onUserClick, onFollowClick }: UserCardProps) {
         <motion.button
           whileHover={{ scale: 1.1, color: '#ef4444' }}
           whileTap={{ scale: 0.95 }}
-          className="flex items-center gap-2 hover:text-[#ef4444] transition-colors"
+          onClick={handleLike}
+          className={cn('flex items-center gap-2 transition-colors', liked ? 'text-[#ef4444]' : 'hover:text-[#ef4444]')}
         >
-          <Heart size={18} />
-          <span className="text-xs">{card.likes || 0}</span>
+          <Heart size={18} fill={liked ? '#ef4444' : 'none'} />
+          <span className="text-xs">{likes}</span>
         </motion.button>
 
         <motion.button
           whileHover={{ scale: 1.1, color: '#ef4444' }}
           whileTap={{ scale: 0.95 }}
+          onClick={() => onUserClick?.(card.user.name)}
           className="flex items-center gap-2 hover:text-[#ef4444] transition-colors"
         >
           <MessageCircle size={18} />
