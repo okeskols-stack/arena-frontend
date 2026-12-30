@@ -326,75 +326,14 @@ function PostCard({ post, onPostClick, onUserClick, onShare, onMore }: {
               <span className="text-[#8b9196] text-xs">{post.user.handle} · {post.time}</span>
             </div>
             
-            {/* Pop-up Action Menu Bubble */}
-            <div className="relative">
-              <button
-                onClick={e => { e.stopPropagation(); setShowDropdown(!showDropdown); }}
-                className="p-1 rounded-full hover:bg-white/5 text-[#8b9196] shrink-0"
-              >
-                <MoreHorizontal className="w-4 h-4" />
-              </button>
-              <AnimatePresence>
-                {showDropdown && (
-                  <>
-                    <div className="fixed inset-0 z-30" onClick={e => { e.stopPropagation(); setShowDropdown(false); }} />
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.95, y: -5 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.95, y: -5 }}
-                      transition={{ duration: 0.1 }}
-                      className="absolute right-0 top-7 w-44 bg-[#141517] border border-[#2a2d31] rounded-xl shadow-2xl py-1 z-40 overflow-hidden"
-                      onClick={e => e.stopPropagation()}
-                    >
-                      <button
-                        onClick={e => {
-                          e.stopPropagation();
-                          setShowDropdown(false);
-                          alert(`Reported post from ${post.user.name}`);
-                        }}
-                        className="w-full flex items-center gap-2 px-3 py-2 text-xs text-white hover:bg-white/5 transition-colors text-left font-semibold"
-                      >
-                        <Flag className="w-3.5 h-3.5 text-[#ef4444] shrink-0" />
-                        <span>Report Post</span>
-                      </button>
-                      <button
-                        onClick={e => {
-                          e.stopPropagation();
-                          setShowDropdown(false);
-                          alert(`Muted ${post.user.handle}`);
-                        }}
-                        className="w-full flex items-center gap-2 px-3 py-2 text-xs text-white hover:bg-white/5 transition-colors text-left font-semibold"
-                      >
-                        <VolumeX className="w-3.5 h-3.5 text-[#8b9196] shrink-0" />
-                        <span>Mute {post.user.handle}</span>
-                      </button>
-                      <button
-                        onClick={e => {
-                          e.stopPropagation();
-                          setShowDropdown(false);
-                          alert(`Unfollowed ${post.user.handle}`);
-                        }}
-                        className="w-full flex items-center gap-2 px-3 py-2 text-xs text-white hover:bg-white/5 transition-colors text-left font-semibold"
-                      >
-                        <UserMinus className="w-3.5 h-3.5 text-[#8b9196] shrink-0" />
-                        <span>Unfollow {post.user.handle}</span>
-                      </button>
-                      <button
-                        onClick={e => {
-                          e.stopPropagation();
-                          setShowDropdown(false);
-                          alert("Marked as not interested");
-                        }}
-                        className="w-full flex items-center gap-2 px-3 py-2 text-xs text-white hover:bg-white/5 transition-colors text-left font-semibold"
-                      >
-                        <EyeOff className="w-3.5 h-3.5 text-[#8b9196] shrink-0" />
-                        <span>Not interested</span>
-                      </button>
-                    </motion.div>
-                  </>
-                )}
-              </AnimatePresence>
-            </div>
+            <button
+              type="button"
+              onClick={event => { event.stopPropagation(); onMore?.(post); }}
+              aria-label="Post options"
+              className="p-2 rounded-full text-[#8b9196] hover:bg-white/5 hover:text-white transition-colors"
+            >
+              <MoreHorizontal className="w-4 h-4" />
+            </button>
           </div>
 
           {post.tag && (
