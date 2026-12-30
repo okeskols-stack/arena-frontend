@@ -26,6 +26,8 @@ export function VideoPage() {
           </div>
         </div>
 
+        <p className="px-4 pt-2 text-[10px] text-[#8b9196]">Preview video feed · uploads and video hosting are not connected.</p>
+
         {/* Feed */}
         <motion.div
           initial={{ opacity: 0 }}
