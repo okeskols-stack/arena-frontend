@@ -187,11 +187,11 @@ function PostModal({ onClose, onPost, onOpenPoll, onProfileClick }: {
   const canPost = text.trim() || imagePreview || videoPreview;
 
   const tools = [
-    { icon: Image, label: 'Photo', action: () => imageInputRef.current?.click() },
-    { icon: Video, label: 'Video', action: () => videoInputRef.current?.click() },
-    { icon: BarChart2, label: 'Poll', action: () => { onClose(); onOpenPoll(); } },
-    { icon: Smile, label: 'Emoji', action: () => {} },
-    { icon: MapPin, label: 'Location', action: () => {} },
+    { icon: Image, label: 'Photo', action: () => imageInputRef.current?.click(), disabled: false },
+    { icon: Video, label: 'Video', action: () => videoInputRef.current?.click(), disabled: false },
+    { icon: BarChart2, label: 'Poll', action: () => { onClose(); onOpenPoll(); }, disabled: false },
+    { icon: Smile, label: 'Emoji', action: () => {}, disabled: true },
+    { icon: MapPin, label: 'Location', action: () => {}, disabled: true },
   ];
 
   return (
@@ -274,7 +274,7 @@ function PostModal({ onClose, onPost, onOpenPoll, onProfileClick }: {
         <div className="flex items-center justify-between px-4 py-3 border-t border-[#2a2d31]">
           <div className="flex items-center gap-1 text-[#ef4444]">
             {tools.map(tool => { const Icon = tool.icon; return (
-              <button key={tool.label} onClick={tool.action} className="p-2 rounded-full hover:bg-[#ef4444]/10 transition-colors" title={tool.label}>
+              <button key={tool.label} type="button" disabled={tool.disabled} onClick={tool.action} className={cn("p-2 rounded-full transition-colors", tool.disabled ? "opacity-40 cursor-not-allowed" : "hover:bg-[#ef4444]/10")} title={tool.disabled ? `${tool.label} is unavailable in this preview` : tool.label}>
                 <Icon className="w-4 h-4" />
               </button>
             ); })}
