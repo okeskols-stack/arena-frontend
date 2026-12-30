@@ -31,38 +31,38 @@ export function SubscriptionPricingPage() {
 
   return (
     <div>
-      <p className="px-4 py-3 text-xs text-[#71767b] leading-relaxed border-b border-[#1f1f1f]">
+      <p className="px-4 py-3 text-xs text-[#8b9196] leading-relaxed border-b border-[#2a2d31]">
         Set your VIP channel price. Arena takes a {pricing.subscriptionCommissionPercent}% commission on each subscription — set by admin.
       </p>
 
       <div className="p-4 space-y-4">
         <div>
-          <label className="text-xs text-[#71767b] font-semibold mb-2 block">
+          <label className="text-xs text-[#8b9196] font-semibold mb-2 block">
             Monthly VIP Subscription Price (₦)
           </label>
-          <div className="flex items-center gap-2 bg-[#111] border border-[#1f1f1f] focus-within:border-[#ef4444]/50 rounded-xl px-4 py-3 transition-all">
+          <div className="flex items-center gap-2 bg-[#141517] border border-[#2a2d31] focus-within:border-[#ef4444]/50 rounded-xl px-4 py-3 transition-all">
             <span className="text-white font-bold shrink-0">₦</span>
             <input
               type="number"
               value={channelPrice}
               onChange={(e) => setChannelPrice(e.target.value)}
               placeholder="e.g. 2500"
-              className="flex-1 bg-transparent text-sm text-white placeholder:text-[#71767b] outline-none"
+              className="flex-1 bg-transparent text-sm text-white placeholder:text-[#8b9196] outline-none"
             />
           </div>
-          <p className="text-[10px] text-[#71767b] mt-1.5 leading-relaxed">
+          <p className="text-[10px] text-[#8b9196] mt-1.5 leading-relaxed">
             Allowed range: {formatNgn(pricing.minChannelPriceNgn)} – {formatNgn(pricing.maxChannelPriceNgn)}/mo. Set to 0 for free.
           </p>
         </div>
 
         {earnings && (
-          <div className="p-4 rounded-xl bg-[#0d0d0d] border border-[#1f1f1f] space-y-2 text-xs">
-            <p className="text-[#71767b] font-bold uppercase tracking-wider">Per subscriber / month</p>
-            <div className="flex justify-between text-[#71767b]">
+          <div className="p-4 rounded-xl bg-[#141517] border border-[#2a2d31] space-y-2 text-xs">
+            <p className="text-[#8b9196] font-bold uppercase tracking-wider">Per subscriber / month</p>
+            <div className="flex justify-between text-[#8b9196]">
               <span>Subscriber pays</span>
               <span className="text-white">{formatNgn(earnings.gross)}</span>
             </div>
-            <div className="flex justify-between text-[#71767b]">
+            <div className="flex justify-between text-[#8b9196]">
               <span>Arena commission ({earnings.commissionPercent}%)</span>
               <span className="text-[#ef4444]">−{formatNgn(earnings.commission)}</span>
             </div>
