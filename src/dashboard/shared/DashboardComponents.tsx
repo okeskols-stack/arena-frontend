@@ -52,6 +52,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   change,
   changeType = 'neutral',
   icon,
+  disabled = false,
 }) => {
   const changeColor = {
     positive: 'text-green-400 bg-green-500/10 border-green-500/20',
@@ -148,6 +149,7 @@ interface QuickActionProps {
   onClick?: () => void;
   variant?: 'primary' | 'success' | 'accent' | 'muted';
   icon?: React.ReactNode;
+  disabled?: boolean;
 }
 
 export const QuickActionButton: React.FC<QuickActionProps> = ({
@@ -167,9 +169,12 @@ export const QuickActionButton: React.FC<QuickActionProps> = ({
     <button
       type="button"
       onClick={onClick}
+      disabled={disabled}
+      aria-disabled={disabled}
       className={cn(
         'w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-colors border min-h-touch',
-        styles
+        styles,
+        disabled && 'cursor-not-allowed opacity-45 hover:bg-[#1f1f1f]'
       )}
     >
       {icon}
