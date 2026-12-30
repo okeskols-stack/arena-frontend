@@ -42,14 +42,14 @@ export function PredictionCard({ card, onUserClick, onMatchClick }: PredictionCa
           <motion.div
             whileHover={{ scale: 1.05 }}
             className="w-10 h-10 rounded-full bg-[#ef4444] flex items-center justify-center font-bold text-white cursor-pointer"
-            onClick={() => onUserClick?.(card.user.id)}
+            onClick={() => onUserClick?.(card.user.name)}
           >
             {card.user.avatar}
           </motion.div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
               <button
-                onClick={() => onUserClick?.(card.user.id)}
+                onClick={() => onUserClick?.(card.user.name)}
                 className="font-bold text-white hover:underline text-sm truncate"
               >
                 {card.user.name}
