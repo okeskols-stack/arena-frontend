@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Search, Users, ClipboardCheck, Flag, CheckCircle2, Clock3, X, ShieldCheck } from 'lucide-react';
 import { cn } from '../../lib/utils';
@@ -47,6 +47,13 @@ export default function AdminReviewPage() {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<QueueItem | null>(null);
   const [filter, setFilter] = useState<'All' | QueueItem['status']>('All');
+
+  useEffect(() => {
+    setItems(previewData[kind]);
+    setSelected(null);
+    setQuery('');
+    setFilter('All');
+  }, [kind]);
 
   const visibleItems = useMemo(() => items.filter(item => {
     const matchesQuery = !query || `${item.title} ${item.subtitle} ${item.meta}`.toLowerCase().includes(query.toLowerCase());
