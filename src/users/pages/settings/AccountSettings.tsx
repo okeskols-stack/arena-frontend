@@ -30,30 +30,30 @@ export function AccountSettings({ userRole }: AccountSettingsProps) {
       <SettingsNote>{BACKEND_NOTE}</SettingsNote>
 
       <SectionHeader title="Profile Information" />
-      <div className="p-4 space-y-3 border-b border-[#1f1f1f]">
+      <div className="p-4 space-y-3 border-b border-[#2a2d31]">
         <div>
-          <label className="text-xs text-[#71767b] font-semibold mb-1 block">Display Name</label>
+          <label className="text-xs text-[#8b9196] font-semibold mb-1 block">Display Name</label>
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-all"
+            className="w-full bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-all"
           />
         </div>
         <div>
-          <label className="text-xs text-[#71767b] font-semibold mb-1 block">Username</label>
+          <label className="text-xs text-[#8b9196] font-semibold mb-1 block">Username</label>
           <input
             value={handle}
             onChange={(e) => setHandle(e.target.value)}
-            className="w-full bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-all"
+            className="w-full bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-all"
           />
         </div>
         <div>
-          <label className="text-xs text-[#71767b] font-semibold mb-1 block">Email</label>
+          <label className="text-xs text-[#8b9196] font-semibold mb-1 block">Email</label>
           <input
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             type="email"
-            className="w-full bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-all"
+            className="w-full bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-all"
           />
         </div>
         <button
