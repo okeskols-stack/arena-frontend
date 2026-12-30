@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, ArrowLeft, Users, Plus, Send,
@@ -296,14 +296,16 @@ function CommunityDetail({ community, onBack }: { community: Community; onBack: 
 
 // ── Communities Page ──────────────────────────────────────────
 export function CommunitiesPage() {
+  const navigate = useNavigate();
+  const { communityId } = useParams<{ communityId: string }>();
   const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState<Community | null>(null);
   const [tab, setTab] = useState<'discover' | 'joined'>('discover');
   const [showCreate, setShowCreate] = useState(false);
   const [communities, setCommunities] = useState(initialCommunities);
+  const selected = communityId ? communities.find(community => community.id === communityId) ?? null : null;
 
   if (selected) {
-    return <CommunityDetail community={selected} onBack={() => setSelected(null)} />;
+    return <CommunityDetail community={selected} onBack={() => navigate('/communities')} />;
   }
 
   const filtered = communities.filter(c => {
@@ -402,7 +404,7 @@ export function CommunitiesPage() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04 }}
-              onClick={() => setSelected(community)}
+              onClick={() => navigate(`/communities/${community.id}`)}
               className="flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
             >
               <div className="w-12 h-12 rounded-2xl bg-[#ef4444]/10 border border-[#ef4444]/20 flex items-center justify-center text-2xl shrink-0">
