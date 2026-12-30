@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -62,6 +62,11 @@ export function ExplorePage() {
   const [activeTab, setActiveTab] = useState<'trending' | 'sports' | 'search' | 'hashtags'>(() => initialHashtag ? 'hashtags' : initialQuery ? 'search' : 'trending');
   const [searchFilter, setSearchFilter] = useState<'teams' | 'players'>('teams');
   const [query, setQuery] = useState(initialQuery.replace(/^#/, ''));
+  useEffect(() => {
+    const nextQuery = tag ?? searchParams.get('q') ?? '';
+    setQuery(nextQuery.replace(/^#/, ''));
+    setActiveTab(Boolean(tag) || nextQuery.startsWith('#') ? 'hashtags' : nextQuery ? 'search' : 'trending');
+  }, [tag, searchParams]);
 
   const tabs = [
     { key: 'trending', label: 'Trending', icon: TrendingUp },
