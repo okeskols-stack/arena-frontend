@@ -28,6 +28,7 @@ interface CommunityPost {
   time: string;
   likes: number;
   comments: number;
+  reposts?: number;
 }
 
 interface ChatMessage {
@@ -220,7 +221,7 @@ function CommunityDetail({ community, onBack }: { community: Community; onBack: 
                       <MessageCircle className="w-4 h-4" />{post.comments}
                     </button>
                     <button onClick={() => setReposted(current => ({ ...current, [post.id]: !current[post.id] }))} className="flex items-center gap-1.5 text-xs hover:text-green-500 transition-colors">
-                      <Repeat2 className="w-4 h-4" />{post.reposts + (reposted[post.id] ? 1 : 0)}
+                      <Repeat2 className="w-4 h-4" />{(post.reposts ?? 0) + (reposted[post.id] ? 1 : 0)}
                     </button>
                     <button onClick={() => { void navigator.share?.({ title: "Arena community post", text: post.content, url: `${window.location.origin}/post/${post.id}` }); }} className="flex items-center gap-1.5 text-xs hover:text-[#ef4444] transition-colors">
                       <Share className="w-4 h-4" />
