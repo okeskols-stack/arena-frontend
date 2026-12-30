@@ -50,12 +50,12 @@ export function DisplaySettings() {
 
   return (
     <div>
-      <p className="px-4 py-3 text-xs text-[#71767b] leading-relaxed border-b border-[#1f1f1f]">
+      <p className="px-4 py-3 text-xs text-[#8b9196] leading-relaxed border-b border-[#2a2d31]">
         Display preferences are saved on this device and work without a server connection.
       </p>
 
       <SectionHeader title="Theme" />
-      <div className="px-4 py-3 border-b border-[#1f1f1f]">
+      <div className="px-4 py-3 border-b border-[#2a2d31]">
         <div className="grid grid-cols-2 gap-3">
           {[
             { mode: true, icon: Moon, label: 'Dark' },
@@ -70,11 +70,11 @@ export function DisplaySettings() {
                 onClick={() => update({ darkMode: t.mode }, `${t.label} theme`)}
                 className={cn(
                   'flex flex-col items-center gap-2 p-4 rounded-xl border transition-all min-h-touch',
-                  active ? 'bg-[#ef4444]/10 border-[#ef4444]/30' : 'bg-[#111] border-[#1f1f1f] hover:border-white/10'
+                  active ? 'bg-[#ef4444]/10 border-[#ef4444]/30' : 'bg-[#141517] border-[#2a2d31] hover:border-white/10'
                 )}
               >
-                <Icon className={cn('w-6 h-6', active ? 'text-[#ef4444]' : 'text-[#71767b]')} />
-                <span className={cn('text-xs font-bold', active ? 'text-[#ef4444]' : 'text-[#71767b]')}>
+                <Icon className={cn('w-6 h-6', active ? 'text-[#ef4444]' : 'text-[#8b9196]')} />
+                <span className={cn('text-xs font-bold', active ? 'text-[#ef4444]' : 'text-[#8b9196]')}>
                   {t.label}
                 </span>
               </button>
@@ -82,7 +82,7 @@ export function DisplaySettings() {
           })}
         </div>
         {!prefs.darkMode && (
-          <p className="text-[10px] text-[#71767b] mt-2">Light theme applies when the full theme system is enabled.</p>
+          <p className="text-[10px] text-[#8b9196] mt-2">Light theme applies when the full theme system is enabled.</p>
         )}
       </div>
 
