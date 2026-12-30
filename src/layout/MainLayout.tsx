@@ -165,7 +165,7 @@ const MainLayout: React.FC = () => {
       {/* 3-Column Layout with Fixed Sidebar */}
       <div className="flex flex-1 overflow-hidden pr-0 xl:pr-80 min-h-0">
         {/* Left Sidebar - Desktop */}
-        <div className="hidden md:block md:w-64 lg:w-72 md:border-r md:border-[#1f1f1f] md:h-app-content md:overflow-hidden shrink-0">
+        <div className="hidden md:block md:w-[4.5rem] lg:w-72 md:border-r md:border-[#1f1f1f] md:h-app-content md:overflow-hidden shrink-0">
           <Sidebar
             open={sidebarOpen}
             onClose={() => setSidebarOpen(false)}
