@@ -96,14 +96,14 @@ export default function BecomeTipsterPage() {
   return (
     <div className="min-h-screen bg-black text-white">
       {/* Header */}
-      <div className="sticky top-0 z-20 bg-black/90 backdrop-blur-md border-b border-[#1f1f1f] px-4 py-4">
+      <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31] px-4 py-4">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-9 h-9 rounded-full bg-[#ef4444]/20 flex items-center justify-center">
             <Trophy className="w-5 h-5 text-[#ef4444]" />
           </div>
           <div>
             <h1 className="text-sm font-black text-white">Become a Tipster</h1>
-            <p className="text-xs text-[#71767b]">Step {step} of 3</p>
+            <p className="text-xs text-[#8b9196]">Step {step} of 3</p>
           </div>
         </div>
 
@@ -132,16 +132,16 @@ export default function BecomeTipsterPage() {
               <h2 className="text-2xl font-black text-white mb-2">
                 Upgrade Your Account
               </h2>
-              <p className="text-sm text-[#71767b] mb-4 leading-relaxed">
+              <p className="text-sm text-[#8b9196] mb-4 leading-relaxed">
                 Becoming a tipster is a <span className="text-white font-bold">permanent upgrade</span> to your Arena account.
                 You'll gain access to exclusive tools and features to share your expertise and earn from your predictions.
               </p>
 
               {/* Platform fees */}
-              <div className="bg-[#111] border border-[#1f1f1f] rounded-2xl p-4 mb-6 space-y-2">
-                <p className="text-xs font-black text-[#71767b] uppercase tracking-wider">Platform fees</p>
+              <div className="bg-[#141517] border border-[#2a2d31] rounded-2xl p-4 mb-6 space-y-2">
+                <p className="text-xs font-black text-[#8b9196] uppercase tracking-wider">Platform fees</p>
                 <div className="flex justify-between text-sm">
-                  <span className="text-[#71767b]">One-time registration</span>
+                  <span className="text-[#8b9196]">One-time registration</span>
                   <span className="text-white font-bold">
                     {pricing.tipsterRegistrationFeeNgn > 0
                       ? formatNgn(pricing.tipsterRegistrationFeeNgn)
@@ -149,11 +149,11 @@ export default function BecomeTipsterPage() {
                   </span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-[#71767b]">Subscription commission</span>
+                  <span className="text-[#8b9196]">Subscription commission</span>
                   <span className="text-white font-bold">{pricing.subscriptionCommissionPercent}% to Arena</span>
                 </div>
                 <div className="flex justify-between text-sm">
-                  <span className="text-[#71767b]">Paid prediction commission</span>
+                  <span className="text-[#8b9196]">Paid prediction commission</span>
                   <span className="text-white font-bold">{pricing.predictionCommissionPercent}% to Arena</span>
                 </div>
               </div>
@@ -168,7 +168,7 @@ export default function BecomeTipsterPage() {
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: i * 0.07 }}
-                      className="flex items-center gap-3 bg-[#111] border border-[#1f1f1f] rounded-xl px-4 py-3"
+                      className="flex items-center gap-3 bg-[#141517] border border-[#2a2d31] rounded-xl px-4 py-3"
                     >
                       <div className="w-8 h-8 rounded-xl bg-[#ef4444]/15 flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4 text-[#ef4444]" />
@@ -183,7 +183,7 @@ export default function BecomeTipsterPage() {
               {/* Warning */}
               <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-2xl p-4 mb-6">
                 <p className="text-sm font-bold text-yellow-400 mb-1">⚠️ Important Notice</p>
-                <p className="text-xs text-[#71767b] leading-relaxed">
+                <p className="text-xs text-[#8b9196] leading-relaxed">
                   Upgrading to a Tipster account is <span className="text-white font-bold">permanent and irreversible</span>.
                   Your account will be held to a higher standard. Misleading predictions or fraudulent tickets
                   will result in immediate suspension.
@@ -191,7 +191,7 @@ export default function BecomeTipsterPage() {
               </div>
 
               {/* Code of Conduct */}
-              <div className="bg-[#111] border border-[#1f1f1f] rounded-2xl p-4 mb-6">
+              <div className="bg-[#141517] border border-[#2a2d31] rounded-2xl p-4 mb-6">
                 <p className="text-sm font-bold text-white mb-2">Tipster Code of Conduct</p>
                 <ul className="space-y-2">
                   {[
@@ -201,7 +201,7 @@ export default function BecomeTipsterPage() {
                     'Maintain transparency with your win/loss record',
                     'Respect all community members and users',
                   ].map((rule, i) => (
-                    <li key={i} className="flex items-start gap-2 text-xs text-[#71767b]">
+                    <li key={i} className="flex items-start gap-2 text-xs text-[#8b9196]">
                       <span className="text-[#ef4444] font-black shrink-0 mt-0.5">{i + 1}.</span>
                       {rule}
                     </li>
@@ -228,13 +228,13 @@ export default function BecomeTipsterPage() {
               transition={{ duration: 0.25 }}
             >
               <h2 className="text-2xl font-black text-white mb-2">Your Speciality</h2>
-              <p className="text-sm text-[#71767b] mb-6">
+              <p className="text-sm text-[#8b9196] mb-6">
                 Tell us what sports you specialise in and a bit about yourself.
               </p>
 
               {/* Sports */}
               <div className="mb-5">
-                <label className="text-xs font-bold text-[#71767b] mb-2 block">
+                <label className="text-xs font-bold text-[#8b9196] mb-2 block">
                   Sports Speciality <span className="text-[#ef4444]">*</span>
                 </label>
                 <div className="grid grid-cols-2 gap-2 mb-4">
@@ -246,7 +246,7 @@ export default function BecomeTipsterPage() {
                         'py-2 px-3 text-xs font-bold rounded-xl transition-all border',
                         selectedSports.includes(sport)
                           ? 'bg-[#ef4444] border-[#ef4444] text-white'
-                          : 'bg-[#111] border-[#1f1f1f] text-[#71767b] hover:border-[#ef4444]/50'
+                          : 'bg-[#141517] border-[#2a2d31] text-[#8b9196] hover:border-[#ef4444]/50'
                       )}
                     >
                       {selectedSports.includes(sport) && <Check className="w-3 h-3 inline mr-1" />}
@@ -258,7 +258,7 @@ export default function BecomeTipsterPage() {
 
               {/* Bio */}
               <div className="mb-4">
-                <label className="text-xs font-bold text-[#71767b] mb-2 block">
+                <label className="text-xs font-bold text-[#8b9196] mb-2 block">
                   Bio <span className="text-[#ef4444]">*</span>
                 </label>
                 <textarea
@@ -266,13 +266,13 @@ export default function BecomeTipsterPage() {
                   onChange={e => update('bio', e.target.value)}
                   placeholder="Tell us about yourself and your expertise..."
                   rows={4}
-                  className="w-full bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-4 py-3 text-sm text-white placeholder:text-[#71767b] outline-none resize-none transition-all"
+                  className="w-full bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-4 py-3 text-sm text-white placeholder:text-[#8b9196] outline-none resize-none transition-all"
                 />
               </div>
 
               {/* Experience */}
               <div className="mb-4">
-                <label className="text-xs font-bold text-[#71767b] mb-2 block">
+                <label className="text-xs font-bold text-[#8b9196] mb-2 block">
                   Experience <span className="text-[#ef4444]">*</span>
                 </label>
                 <input
@@ -280,14 +280,14 @@ export default function BecomeTipsterPage() {
                   value={form.experience}
                   onChange={e => update('experience', e.target.value)}
                   placeholder="e.g. 3 years"
-                  className="w-full bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-4 py-3 text-sm text-white placeholder:text-[#71767b] outline-none transition-all"
+                  className="w-full bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-4 py-3 text-sm text-white placeholder:text-[#8b9196] outline-none transition-all"
                 />
               </div>
 
               <div className="flex gap-3">
                 <button
                   onClick={() => setStep(1)}
-                  className="flex-1 py-3 border border-[#1f1f1f] rounded-full text-sm font-bold text-[#71767b] hover:border-white hover:text-white transition-all"
+                  className="flex-1 py-3 border border-[#2a2d31] rounded-full text-sm font-bold text-[#8b9196] hover:border-white hover:text-white transition-all"
                 >
                   Back
                 </button>
@@ -312,43 +312,43 @@ export default function BecomeTipsterPage() {
               transition={{ duration: 0.25 }}
             >
               <h2 className="text-2xl font-black text-white mb-2">Set Up Your Channel</h2>
-              <p className="text-sm text-[#71767b] mb-6">
+              <p className="text-sm text-[#8b9196] mb-6">
                 Choose a name for your prediction channel. You can create more channels later from your dashboard.
               </p>
 
               {/* Channel Name */}
               <div className="mb-4">
-                <label className="text-xs font-bold text-[#71767b] mb-2 block">
+                <label className="text-xs font-bold text-[#8b9196] mb-2 block">
                   Channel Name <span className="text-[#ef4444]">*</span>
                 </label>
-                <div className="flex items-center gap-2 bg-[#111] border border-[#1f1f1f] focus-within:border-[#ef4444]/50 rounded-xl px-4 py-3 transition-all">
-                  <Zap className="w-4 h-4 text-[#71767b] shrink-0" />
+                <div className="flex items-center gap-2 bg-[#141517] border border-[#2a2d31] focus-within:border-[#ef4444]/50 rounded-xl px-4 py-3 transition-all">
+                  <Zap className="w-4 h-4 text-[#8b9196] shrink-0" />
                   <input
                     type="text"
                     value={form.channelName}
                     onChange={e => update('channelName', e.target.value)}
                     placeholder="e.g. GoldTips VIP"
-                    className="flex-1 bg-transparent text-sm text-white placeholder:text-[#71767b] outline-none"
+                    className="flex-1 bg-transparent text-sm text-white placeholder:text-[#8b9196] outline-none"
                   />
                 </div>
               </div>
 
               {/* Channel Price */}
               <div className="mb-4">
-                <label className="text-xs font-bold text-[#71767b] mb-2 block">
+                <label className="text-xs font-bold text-[#8b9196] mb-2 block">
                   Monthly VIP Price (₦)
                 </label>
-                <div className="flex items-center gap-2 bg-[#111] border border-[#1f1f1f] focus-within:border-[#ef4444]/50 rounded-xl px-4 py-3 transition-all">
-                  <CreditCard className="w-4 h-4 text-[#71767b] shrink-0" />
+                <div className="flex items-center gap-2 bg-[#141517] border border-[#2a2d31] focus-within:border-[#ef4444]/50 rounded-xl px-4 py-3 transition-all">
+                  <CreditCard className="w-4 h-4 text-[#8b9196] shrink-0" />
                   <input
                     type="number"
                     value={form.channelPrice}
                     onChange={e => update('channelPrice', e.target.value)}
                     placeholder="e.g. 2500"
-                    className="flex-1 bg-transparent text-sm text-white placeholder:text-[#71767b] outline-none"
+                    className="flex-1 bg-transparent text-sm text-white placeholder:text-[#8b9196] outline-none"
                   />
                 </div>
-                <p className="text-[10px] text-[#71767b] mt-1">
+                <p className="text-[10px] text-[#8b9196] mt-1">
                   Set to 0 for a free channel. Allowed: {formatNgn(pricing.minChannelPriceNgn)} – {formatNgn(pricing.maxChannelPriceNgn)}/mo
                 </p>
               </div>
@@ -361,11 +361,11 @@ export default function BecomeTipsterPage() {
                     const e = calcTipsterEarnings(Number(form.channelPrice), pricing.subscriptionCommissionPercent);
                     return (
                       <>
-                        <div className="flex justify-between text-[#71767b]">
+                        <div className="flex justify-between text-[#8b9196]">
                           <span>Subscriber pays</span>
                           <span className="text-white">{formatNgn(e.gross)}</span>
                         </div>
-                        <div className="flex justify-between text-[#71767b]">
+                        <div className="flex justify-between text-[#8b9196]">
                           <span>Arena commission ({e.commissionPercent}%)</span>
                           <span className="text-[#ef4444]">−{formatNgn(e.commission)}</span>
                         </div>
@@ -380,23 +380,23 @@ export default function BecomeTipsterPage() {
               )}
 
               {/* Summary */}
-              <div className="bg-[#111] border border-[#1f1f1f] rounded-2xl p-4 mb-5">
+              <div className="bg-[#141517] border border-[#2a2d31] rounded-2xl p-4 mb-5">
                 <p className="text-sm font-bold text-white mb-3">Application Summary</p>
                 <div className="space-y-2">
                   <div className="flex justify-between text-xs">
-                    <span className="text-[#71767b]">Sports</span>
+                    <span className="text-[#8b9196]">Sports</span>
                     <span className="text-white font-semibold">{selectedSports.join(', ')}</span>
                   </div>
                   <div className="flex justify-between text-xs">
-                    <span className="text-[#71767b]">Experience</span>
+                    <span className="text-[#8b9196]">Experience</span>
                     <span className="text-white font-semibold">{form.experience || 'Not specified'}</span>
                   </div>
                   <div className="flex justify-between text-xs">
-                    <span className="text-[#71767b]">Channel</span>
+                    <span className="text-[#8b9196]">Channel</span>
                     <span className="text-white font-semibold">{form.channelName || 'Not set'}</span>
                   </div>
                   <div className="flex justify-between text-xs">
-                    <span className="text-[#71767b]">Registration fee</span>
+                    <span className="text-[#8b9196]">Registration fee</span>
                     <span className="text-white font-semibold">
                       {pricing.tipsterRegistrationFeeNgn > 0
                         ? formatNgn(pricing.tipsterRegistrationFeeNgn)
@@ -404,17 +404,17 @@ export default function BecomeTipsterPage() {
                     </span>
                   </div>
                   <div className="flex justify-between text-xs">
-                    <span className="text-[#71767b]">Arena commission</span>
+                    <span className="text-[#8b9196]">Arena commission</span>
                     <span className="text-white font-semibold">{pricing.subscriptionCommissionPercent}% on subscriptions</span>
                   </div>
                   <div className="flex justify-between text-xs">
-                    <span className="text-[#71767b]">Channel price</span>
+                    <span className="text-[#8b9196]">Channel price</span>
                     <span className="text-white font-semibold">
                       {Number(form.channelPrice) > 0 ? `${formatNgn(Number(form.channelPrice))}/mo` : 'Free Channel'}
                     </span>
                   </div>
                   <div className="flex justify-between text-xs">
-                    <span className="text-[#71767b]">Account Type</span>
+                    <span className="text-[#8b9196]">Account Type</span>
                     <span className="text-[#ef4444] font-black">TIPSTER (Permanent)</span>
                   </div>
                 </div>
@@ -435,7 +435,7 @@ export default function BecomeTipsterPage() {
               {/* Agreement checkbox */}
               <button
                 onClick={() => update('agreed', !form.agreed)}
-                className="w-full flex items-start gap-3 p-3 bg-[#111] border border-[#1f1f1f] rounded-xl hover:border-[#ef4444]/30 transition-all mb-6 text-left"
+                className="w-full flex items-start gap-3 p-3 bg-[#141517] border border-[#2a2d31] rounded-xl hover:border-[#ef4444]/30 transition-all mb-6 text-left"
               >
                 <div className={cn(
                   'w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 mt-0.5 transition-all',
@@ -445,7 +445,7 @@ export default function BecomeTipsterPage() {
                 )}>
                   {form.agreed && <Check className="w-3 h-3 text-white" />}
                 </div>
-                <p className="text-xs text-[#71767b] leading-relaxed">
+                <p className="text-xs text-[#8b9196] leading-relaxed">
                   I understand that upgrading to a Tipster account is <span className="text-white font-bold">permanent</span> and
                   I agree to the Tipster Code of Conduct. I accept full responsibility for all predictions I post.
                 </p>
@@ -455,7 +455,7 @@ export default function BecomeTipsterPage() {
                 <button
                   onClick={() => setStep(2)}
                   disabled={submitting}
-                  className="flex-1 py-3 border border-[#1f1f1f] rounded-full text-sm font-bold text-[#71767b] hover:border-white hover:text-white transition-all disabled:opacity-50"
+                  className="flex-1 py-3 border border-[#2a2d31] rounded-full text-sm font-bold text-[#8b9196] hover:border-white hover:text-white transition-all disabled:opacity-50"
                 >
                   Back
                 </button>
@@ -478,7 +478,7 @@ export default function BecomeTipsterPage() {
                 </button>
               </div>
 
-              <p className="text-[11px] text-[#71767b] text-center mt-4 leading-relaxed">
+              <p className="text-[11px] text-[#8b9196] text-center mt-4 leading-relaxed">
                 This action cannot be undone. Your account will be permanently upgraded to a Tipster account.
               </p>
             </motion.div>
