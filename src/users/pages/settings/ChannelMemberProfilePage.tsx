@@ -24,7 +24,7 @@ export function ChannelMemberProfilePage() {
   if (!channel || !member) {
     return (
       <div className="px-4 py-16 text-center">
-        <p className="text-sm text-[#71767b] mb-4">Member not found</p>
+        <p className="text-sm text-[#8b9196] mb-4">Member not found</p>
         <button
           type="button"
           onClick={() => navigate(`/settings/account/channels/${channelId}/members`)}
@@ -50,7 +50,7 @@ export function ChannelMemberProfilePage() {
   return (
     <div className="pb-8">
       {/* Profile hero */}
-      <div className="flex flex-col items-center px-4 pt-6 pb-5 border-b border-[#1f1f1f] bg-[#12121A]">
+      <div className="flex flex-col items-center px-4 pt-6 pb-5 border-b border-[#2a2d31] bg-[#12121A]">
         <div className="relative mb-4">
           <div
             className={cn(
@@ -70,13 +70,13 @@ export function ChannelMemberProfilePage() {
           {member.verified && <BadgeCheck className="w-5 h-5 text-blue-400" />}
           {member.plan === 'vip' && <Crown className="w-4 h-4 text-yellow-400" />}
         </div>
-        <p className="text-sm text-[#71767b] mt-0.5">{member.handle}</p>
+        <p className="text-sm text-[#8b9196] mt-0.5">{member.handle}</p>
 
         <p className="text-sm text-[#b0b3b8] text-center leading-relaxed mt-3 max-w-xs">
           {member.bio}
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 mt-3 text-xs text-[#71767b]">
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-3 text-xs text-[#8b9196]">
           {member.location && (
             <span className="flex items-center gap-1">
               <MapPin className="w-3 h-3" /> {member.location}
@@ -93,7 +93,7 @@ export function ChannelMemberProfilePage() {
               'text-[10px] font-bold uppercase px-2.5 py-1 rounded-full border',
               member.status === 'active'
                 ? 'bg-green-500/10 text-green-400 border-green-500/20'
-                : 'bg-[#71767b]/10 text-[#71767b] border-[#71767b]/20'
+                : 'bg-[#71767b]/10 text-[#8b9196] border-[#71767b]/20'
             )}
           >
             {member.status}
@@ -117,18 +117,18 @@ export function ChannelMemberProfilePage() {
       </div>
 
       {/* Channel info */}
-      <div className="px-4 py-4 border-b border-[#1f1f1f] space-y-3">
-        <p className="text-xs font-black text-[#71767b] uppercase tracking-wider">In this channel</p>
+      <div className="px-4 py-4 border-b border-[#2a2d31] space-y-3">
+        <p className="text-xs font-black text-[#8b9196] uppercase tracking-wider">In this channel</p>
         <div className="flex items-center gap-3 text-sm">
-          <Calendar className="w-4 h-4 text-[#71767b] shrink-0" />
+          <Calendar className="w-4 h-4 text-[#8b9196] shrink-0" />
           <div>
             <p className="text-white font-semibold">Joined {channel.name}</p>
-            <p className="text-xs text-[#71767b]">{member.joinedAt}</p>
+            <p className="text-xs text-[#8b9196]">{member.joinedAt}</p>
           </div>
         </div>
         <div className="flex items-center gap-3 text-sm">
-          <MessageCircle className="w-4 h-4 text-[#71767b] shrink-0" />
-          <p className="text-[#71767b]">
+          <MessageCircle className="w-4 h-4 text-[#8b9196] shrink-0" />
+          <p className="text-[#8b9196]">
             {member.isOnline ? (
               <span className="text-green-400 font-semibold">Online now</span>
             ) : (
@@ -152,9 +152,9 @@ export function ChannelMemberProfilePage() {
         <button
           type="button"
           onClick={() => navigate(`/user/${encodeURIComponent(member.name)}`)}
-          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-[#1f1f1f] text-white text-sm font-bold hover:bg-white/5 transition-colors"
+          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-[#2a2d31] text-white text-sm font-bold hover:bg-white/5 transition-colors"
         >
-          <ExternalLink className="w-4 h-4 text-[#71767b]" />
+          <ExternalLink className="w-4 h-4 text-[#8b9196]" />
           View Full Arena Profile
         </button>
 
