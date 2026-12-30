@@ -5,7 +5,7 @@ import {
   Search, Heart, MessageCircle, Repeat2,
   Bookmark, Share, MoreHorizontal, Zap,
   Image, Smile, X, Plus, Video, BarChart2,
-  MapPin, Play, Flag, VolumeX, UserMinus, EyeOff
+  MapPin
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { MatchDetailPage } from './Matchdetailpage';
@@ -150,10 +150,11 @@ function PollDisplay({ poll }: { poll: NonNullable<Post['poll']> }) {
 }
 
 // ── Post Modal ────────────────────────────────────────────────
-function PostModal({ onClose, onPost, onOpenPoll }: {
+function PostModal({ onClose, onPost, onOpenPoll, onProfileClick }: {
   onClose: () => void;
   onPost: (text: string, image?: string, video?: string) => void;
   onOpenPoll: () => void;
+  onProfileClick: () => void;
 }) {
   const [text, setText] = useState('');
   const [activeType, setActiveType] = useState<'post' | 'prediction'>('post');
@@ -224,7 +225,7 @@ function PostModal({ onClose, onPost, onOpenPoll }: {
         </div>
 
         <div className="flex gap-3 px-4 py-4">
-          <Avatar name="Me" size="md" />
+          <button type="button" onClick={onProfileClick} aria-label="Open your profile" className="h-fit rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ef4444]"><Avatar name="Me" size="md" /></button>
           <div className="flex-1">
             <textarea ref={textareaRef} value={text} onChange={e => setText(e.target.value)}
               placeholder={activeType === 'post' ? "What's happening in sports?" : "Share your prediction..."}
@@ -742,6 +743,7 @@ export function HomePage() {
             onClose={() => setShowModal(false)}
             onPost={handleNewPost}
             onOpenPoll={() => setShowPoll(true)}
+            onProfileClick={() => navigate('/profile')}
           />
         )}
         {sharePost && (
