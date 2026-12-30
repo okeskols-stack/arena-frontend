@@ -7,6 +7,7 @@ import {
 import { cn } from '../../lib/utils';
 import { useNavigate } from 'react-router-dom';
 import type { AppUser } from '../../core/types';
+import { ShareSheet } from '../../components/SharedComponents';
 
 // ── Mock Data ─────────────────────────────────────────────────────────────────
 const followedTipsters = [
@@ -222,6 +223,9 @@ function OverviewTab({ isTipster, onBecomeTipster }: { isTipster: boolean; onBec
 function PostsTab({ appUser }: { appUser: AppUser }) {
   const [liked, setLiked] = useState<Record<string, boolean>>({});
   const [bookmarked, setBookmarked] = useState<Record<string, boolean>>({});
+  const [reposted, setReposted] = useState<Record<string, boolean>>({});
+  const [sharePost, setSharePost] = useState<{ id: string; content: string } | null>(null);
+  const navigate = useNavigate();
   const fmt = (n: number) => n >= 1000 ? `${(n / 1000).toFixed(1)}K` : String(n);
 
   return (
@@ -232,7 +236,11 @@ function PostsTab({ appUser }: { appUser: AppUser }) {
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.05 }}
-          className="px-4 py-3.5 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
+          onClick={() => navigate(`/post/${post.id}`)}
+          role="link"
+          tabIndex={0}
+          onKeyDown={event => { if (event.key === "Enter") navigate(`/post/${post.id}`); }}
+          className="px-4 py-3.5 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors cursor-pointer"
         >
           <div className="flex gap-3">
             <Avatar name={appUser.name} size="md" />
@@ -246,28 +254,28 @@ function PostsTab({ appUser }: { appUser: AppUser }) {
               </div>
               <p className="text-sm text-[#e7e9ea] leading-relaxed mb-3">{post.content}</p>
               <div className="flex items-center justify-between text-[#8b9196]">
-                <button className="flex items-center gap-1 hover:text-[#ef4444] transition-colors p-1">
+                <button onClick={event => { event.stopPropagation(); navigate(`/post/${post.id}`); }} className="flex items-center gap-1 hover:text-[#ef4444] transition-colors p-1">
                   <MessageCircle className="w-4 h-4" />
                   <span className="text-xs">{fmt(post.comments)}</span>
                 </button>
-                <button className="flex items-center gap-1 hover:text-green-500 transition-colors p-1">
+                <button onClick={event => { event.stopPropagation(); setReposted(current => ({ ...current, [post.id]: !current[post.id] })); }} className="flex items-center gap-1 hover:text-green-500 transition-colors p-1">
                   <Repeat2 className="w-4 h-4" />
-                  <span className="text-xs">{fmt(post.reposts)}</span>
+                  <span className="text-xs">{fmt(post.reposts + (reposted[post.id] ? 1 : 0))}</span>
                 </button>
                 <button
-                  onClick={() => setLiked(l => ({ ...l, [post.id]: !l[post.id] }))}
+                  onClick={event => { event.stopPropagation(); setLiked(l => ({ ...l, [post.id]: !l[post.id] })); }}
                   className={cn('flex items-center gap-1 transition-colors p-1', liked[post.id] ? 'text-[#ef4444]' : 'hover:text-[#ef4444]')}
                 >
                   <Heart className={cn('w-4 h-4', liked[post.id] && 'fill-[#ef4444]')} />
                   <span className="text-xs">{fmt(post.likes + (liked[post.id] ? 1 : 0))}</span>
                 </button>
                 <button
-                  onClick={() => setBookmarked(b => ({ ...b, [post.id]: !b[post.id] }))}
+                  onClick={event => { event.stopPropagation(); setBookmarked(b => ({ ...b, [post.id]: !b[post.id] })); }}
                   className={cn('flex items-center gap-1 transition-colors p-1', bookmarked[post.id] ? 'text-[#ef4444]' : 'hover:text-[#ef4444]')}
                 >
                   <Bookmark className={cn('w-4 h-4', bookmarked[post.id] && 'fill-[#ef4444]')} />
                 </button>
-                <button className="p-1 hover:text-[#ef4444] transition-colors">
+                <button onClick={event => { event.stopPropagation(); setSharePost(post); }} className="p-1 hover:text-[#ef4444] transition-colors">
                   <Share className="w-4 h-4" />
                 </button>
               </div>
@@ -275,6 +283,11 @@ function PostsTab({ appUser }: { appUser: AppUser }) {
           </div>
         </motion.div>
       ))}
+      <AnimatePresence>
+        {sharePost && (
+          <ShareSheet onClose={() => setSharePost(null)} postContent={sharePost.content} shareUrl={`${window.location.origin}/post/${sharePost.id}`} />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
