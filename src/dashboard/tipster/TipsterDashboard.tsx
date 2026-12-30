@@ -1,4 +1,4 @@
-// ── Tipster Dashboard ─────────────────────────────────────────────────────────
+// ── Tipster workspace ─────────────────────────────────────────────────────────
 
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -93,7 +93,7 @@ const TipsterDashboard: React.FC = () => {
     return (
       <div className="flex flex-col items-center justify-center min-h-[16rem] gap-3">
         <div className="w-10 h-10 rounded-full border-4 border-[#ef4444] border-t-transparent animate-spin" />
-        <p className="text-sm text-[#71767b] font-semibold">Loading dashboard...</p>
+        <p className="text-sm text-[#8b9196] font-semibold">Loading dashboard...</p>
       </div>
     );
   }
@@ -101,7 +101,7 @@ const TipsterDashboard: React.FC = () => {
   if (!stats) {
     return (
       <div className="text-center py-16 px-6">
-        <p className="text-[#71767b]">Failed to load dashboard data</p>
+        <p className="text-[#8b9196]">Failed to load dashboard data</p>
       </div>
     );
   }
@@ -116,8 +116,8 @@ const TipsterDashboard: React.FC = () => {
             Welcome back, {user?.name?.split(' ')[0] ?? 'Tipster'}!
           </h1>
         </div>
-        <p className="text-xs text-[#71767b] shrink-0">
-          Last updated: {new Date().toLocaleDateString()}
+        <p className="text-xs text-[#8b9196] shrink-0">
+          Sample dashboard preview
         </p>
       </div>
 
@@ -161,7 +161,7 @@ const TipsterDashboard: React.FC = () => {
         </div>
         <div>
           <p className="text-sm font-bold text-white">{stats.streak}-day winning streak</p>
-          <p className="text-xs text-[#71767b]">Keep it going — your followers are watching</p>
+          <p className="text-xs text-[#8b9196]">Keep it going — your followers are watching</p>
         </div>
       </div>
 
@@ -205,13 +205,13 @@ const TipsterDashboard: React.FC = () => {
       <DashboardCard
         title="Performance Overview"
         action={
-          <span className="text-[10px] font-bold text-[#71767b] uppercase tracking-wider">Last 30 days</span>
+          <span className="text-[10px] font-bold text-[#8b9196] uppercase tracking-wider">Last 30 days</span>
         }
       >
-        <div className="h-48 sm:h-56 rounded-xl bg-[#0d0d0d] border border-[#1f1f1f] flex flex-col items-center justify-center gap-2 px-4">
-          <BarChart3 className="w-8 h-8 text-[#71767b]/50" />
-          <p className="text-sm text-[#71767b] text-center">Performance chart coming soon</p>
-          <p className="text-xs text-[#71767b]/70 text-center">Win rate, revenue, and subscriber trends will appear here</p>
+        <div className="h-48 sm:h-56 rounded-xl bg-[#141517] border border-[#2a2d31] flex flex-col items-center justify-center gap-2 px-4">
+          <BarChart3 className="w-8 h-8 text-[#8b9196]/50" />
+          <p className="text-sm text-[#8b9196] text-center">Performance chart coming soon</p>
+          <p className="text-xs text-[#8b9196]/70 text-center">Win rate, revenue, and subscriber trends will appear here</p>
         </div>
       </DashboardCard>
     </div>
