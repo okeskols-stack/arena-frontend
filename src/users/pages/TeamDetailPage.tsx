@@ -91,6 +91,7 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
         <div className="flex-1 min-w-0">
           <p className="font-black text-white text-sm">{team.name}</p>
           <p className="text-xs text-[#8b9196]">{team.country} {team.league}</p>
+          <span className="mt-1 inline-flex rounded-full border border-[#2a2d31] bg-[#141517] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[#8b9196]">Sample profile</span>
         </div>
         <FollowButton size="sm" />
       </div>
