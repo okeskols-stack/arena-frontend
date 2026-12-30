@@ -19,6 +19,8 @@ export function ChatWindow({ chat, onBack }: ChatWindowProps) {
   const [messages, setMessages] = useState<Message[]>(chat.messages);
   const [input, setInput] = useState('');
   const [showMenu, setShowMenu] = useState(false);
+  const [actionNotice, setActionNotice] = useState('');
+  const [conversationFlags, setConversationFlags] = useState({ muted: false, pinned: false, unread: false, archived: false, blocked: false });
   const bottomRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -62,43 +64,28 @@ export function ChatWindow({ chat, onBack }: ChatWindowProps) {
     setMessages(prev => prev.filter(msg => msg.id !== messageId));
   };
 
-  const startCall = () => {
-    alert(`Calling ${chat.name}...`);
-  };
-
-  const startVideoCall = () => {
-    alert(`Starting video call with ${chat.name}...`);
-  };
-
   const handleMenuOption = (action: string) => {
     switch (action) {
       case 'search':
-        alert('Search in conversation coming soon');
+        setActionNotice('Conversation search is not available in this preview.');
         break;
       case 'mute':
-        alert('Notifications muted for this conversation');
-        break;
       case 'pin':
-        alert('Conversation pinned');
-        break;
       case 'unread':
-        alert('Marked as unread');
-        break;
       case 'archive':
-        alert('Conversation archived');
-        break;
       case 'block':
-        alert(`${chat.name} has been blocked`);
+        setConversationFlags(current => ({ ...current, [action]: !current[action as keyof typeof current] }));
+        setActionNotice(`${action[0].toUpperCase() + action.slice(1)} preference changed in this local preview only.`);
         break;
       case 'report':
-        alert('Report submitted');
+        setActionNotice('Reporting requires a connected moderation service; nothing was submitted.');
         break;
       case 'clear':
         setMessages([]);
-        alert('Chat history cleared');
+        setActionNotice('The visible sample messages were cleared locally; this change is not saved.');
         break;
       case 'delete':
-        alert('Conversation deleted');
+        setActionNotice('Conversation deletion is unavailable in this preview; no account data was changed.');
         break;
       default:
         break;
@@ -122,9 +109,11 @@ export function ChatWindow({ chat, onBack }: ChatWindowProps) {
         </div>
         <div className="flex items-center gap-0.5">
           <button
-            onClick={startCall}
-            className="p-2.5 rounded-full hover:bg-white/10 text-[#71767b] hover:text-white transition-colors duration-200"
-            title="Call"
+            type="button"
+            disabled
+            className="p-2.5 rounded-full text-[#71767b] opacity-40 cursor-not-allowed"
+            title="Voice calls are unavailable in this frontend preview"
+            aria-label="Voice calls unavailable"
           >
             <Phone className="w-5 h-5" />
           </button>
@@ -230,6 +219,8 @@ export function ChatWindow({ chat, onBack }: ChatWindowProps) {
           </div>
         </div>
       </div>
+
+      {actionNotice && <p role="status" className="border-b border-[#2a2d31] bg-[#141517] px-4 py-2 text-xs text-[#8b9196]">{actionNotice}</p>}
 
       {/* Messages */}
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
