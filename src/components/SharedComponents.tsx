@@ -45,12 +45,12 @@ export function ShareSheet({ onClose, postContent, shareUrl }: ShareSheetProps) 
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-end" onClick={onClose}
+      className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-end md:items-center md:justify-center" onClick={onClose}
     >
       <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
         transition={{ type: 'spring', damping: 28, stiffness: 300 }}
         onClick={e => e.stopPropagation()}
-        className="w-full bg-[#0d0d0d] border-t border-[#1f1f1f] rounded-t-3xl px-5 pt-3 pb-10 pb-safe"
+        className="w-full md:max-w-md bg-[#0d0d0d] border-t md:border border-[#1f1f1f] rounded-t-3xl md:rounded-2xl px-5 pt-3 pb-10 md:pb-6 pb-safe"
       >
         <div className="w-10 h-1 bg-white/20 rounded-full mx-auto mb-5" />
         <div className="flex items-center justify-between mb-5">
@@ -112,12 +112,12 @@ export function MoreMenu({ onClose, userName, onRepost, onQuote, onShare }: More
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-end" onClick={onClose}
+      className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-end md:items-center md:justify-center" onClick={onClose}
     >
       <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
         transition={{ type: 'spring', damping: 28, stiffness: 300 }}
         onClick={e => e.stopPropagation()}
-        className="w-full bg-[#0d0d0d] border-t border-[#1f1f1f] rounded-t-3xl px-5 pt-3 pb-10 pb-safe"
+        className="w-full md:max-w-md bg-[#0d0d0d] border-t md:border border-[#1f1f1f] rounded-t-3xl md:rounded-2xl px-5 pt-3 pb-10 md:pb-6 pb-safe"
       >
         <div className="w-10 h-1 bg-white/20 rounded-full mx-auto mb-5" />
         <div className="flex items-center justify-between mb-4">
