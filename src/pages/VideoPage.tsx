@@ -37,9 +37,9 @@ export function VideoPage() {
         >
           <FeedContainer
             filter="video"
-            onUserClick={(_name: string) => {/* Handle user click */}}
-            onMatchClick={(_matchId: string) => {/* Handle match click */}}
-            onTagClick={(_tag: string) => {/* Handle tag click */}}
+            onUserClick={(name: string) => navigate(`/user/${encodeURIComponent(name)}`)}
+            onMatchClick={(matchId: string) => navigate(`/live/match/${matchId}`)}
+            onTagClick={(tag: string) => navigate(`/search?q=%23${encodeURIComponent(tag.replace(/^#/, ''))}`)}
           />
         </motion.div>
       </div>
