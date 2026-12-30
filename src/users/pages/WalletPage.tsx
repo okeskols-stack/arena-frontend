@@ -47,7 +47,8 @@ export function WalletPage({ userRole }: WalletPageProps) {
   const tabs = isTipster ? tipsterTabs : baseTabs;
   const [activeTab, setActiveTab] = useState(routeTab);
   useEffect(() => {
-    if (routeTab === 'earnings' && !isTipster) {
+    const validTabs = ['overview', 'deposit', 'withdraw', 'history', ...(isTipster ? ['earnings'] : [])];
+    if (!validTabs.includes(routeTab)) {
       navigate('/wallet', { replace: true });
       return;
     }
