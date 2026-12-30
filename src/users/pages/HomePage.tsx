@@ -536,7 +536,7 @@ export function HomePage() {
   return (
     <div className="relative">
       <AnimatePresence mode="wait">
-        {true ? (
+        {(
           <motion.div
             key="home-feed"
             initial={{ opacity: 0, x: -10 }}
@@ -672,7 +672,7 @@ export function HomePage() {
                       filter="video"
                       onUserClick={(name: string) => navigate(`/user/${encodeURIComponent(name)}`)}
                       onMatchClick={(matchId: string) => navigate(`/live/match/${matchId}`)}
-                      onTagClick={(_tag: string) => {/* Handle tag click */}}
+                      onTagClick={(tag: string) => navigate(`/search?q=%23${encodeURIComponent(tag.replace(/^#/, ''))}`)}
                     />
                   </FeedProvider>
                 </motion.div>
@@ -698,7 +698,7 @@ export function HomePage() {
               )}
             </AnimatePresence>
           </motion.div>
-        ) : null}
+        )}
 
       </AnimatePresence>
 
