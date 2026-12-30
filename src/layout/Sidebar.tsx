@@ -57,6 +57,14 @@ const tipsterNavItems: NavItem[] = [
   { icon: Trophy, label: 'Dashboard', path: '/dashboard' },
 ];
 
+const adminNavItems: NavItem[] = [
+  { icon: Home, label: 'Dashboard', path: '/admin' },
+  { icon: Users, label: 'Users', path: '/admin/users' },
+  { icon: Trophy, label: 'Tipster Review', path: '/admin/verification' },
+  { icon: Target, label: 'Reports', path: '/admin/reports' },
+  { icon: Settings, label: 'Pricing', path: '/admin/pricing' },
+];
+
 function getInitials(name: string) {
   return name
     .split(' ')
@@ -69,7 +77,7 @@ function getInitials(name: string) {
 export function Sidebar({ open, onClose, userRole, appUser }: SidebarProps) {
   const location = useLocation();
   const navigate = useNavigate();
-  const navItems = userRole === 'tipster' ? tipsterNavItems : userNavItems;
+  const navItems = userRole === 'admin' ? adminNavItems : userRole === 'tipster' ? tipsterNavItems : userNavItems;
   const isOpen = open;
 
   useEffect(() => {
