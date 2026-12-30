@@ -91,10 +91,12 @@ interface MoreMenuProps {
   userName?: string;
   onRepost?: () => void;
   onQuote?: () => void;
+  quoteLabel?: string;
+  quoteDescription?: string;
   onShare?: () => void;
 }
 
-export function MoreMenu({ onClose, userName, onRepost, onQuote, onShare }: MoreMenuProps) {
+export function MoreMenu({ onClose, userName, onRepost, onQuote, quoteLabel = 'Quote post', quoteDescription = 'Add your thoughts before sharing', onShare }: MoreMenuProps) {
   const [reported, setReported] = useState(false);
   const [muted, setMuted] = useState(false);
   const [unfollowed, setUnfollowed] = useState(false);
@@ -102,7 +104,7 @@ export function MoreMenu({ onClose, userName, onRepost, onQuote, onShare }: More
 
   const options = [
     ...(onRepost ? [{ icon: Repeat2, label: 'Repost', desc: 'Share this post with your followers', color: 'text-green-400', action: () => { onRepost(); onClose(); } }] : []),
-    ...(onQuote ? [{ icon: MessageSquareQuote, label: 'Quote post', desc: 'Add your thoughts before sharing', color: 'text-white', action: () => { onQuote(); onClose(); } }] : []),
+    ...(onQuote ? [{ icon: MessageSquareQuote, label: quoteLabel, desc: quoteDescription, color: 'text-white', action: () => { onQuote(); onClose(); } }] : []),
     ...(onShare ? [{ icon: Share2, label: 'Share post', desc: 'Send this post to another app', color: 'text-white', action: () => { onShare(); onClose(); } }] : []),
     { icon: Flag, label: reported ? 'Reported ✓' : 'Report Post', desc: 'Let us know if this post violates our guidelines', color: 'text-[#ef4444]', action: () => { setReported(true); setTimeout(onClose, 1000); } },
     { icon: muted ? Volume2 : VolumeX, label: muted ? `Unmute @${userName ?? 'user'}` : `Mute @${userName ?? 'user'}`, desc: muted ? 'You will see their posts again' : 'Stop seeing posts from this account', color: 'text-[#71767b]', action: () => setMuted(m => !m) },
