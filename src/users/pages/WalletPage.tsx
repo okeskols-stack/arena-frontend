@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowDownLeft, ArrowUpRight,
@@ -26,6 +27,9 @@ interface WalletPageProps {
   userRole: UserRole;
 }
 export function WalletPage({ userRole }: WalletPageProps) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const routeTab = location.pathname.split('/')[2] || 'overview';
   const isTipster = userRole === 'tipster';
   const balance = 4500;
   const earnings = 31000000;
@@ -41,7 +45,15 @@ export function WalletPage({ userRole }: WalletPageProps) {
     { key: 'earnings', label: ' Earnings' },
   ];
   const tabs = isTipster ? tipsterTabs : baseTabs;
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState(routeTab);
+  useEffect(() => {
+    if (routeTab === 'earnings' && !isTipster) {
+      navigate('/wallet', { replace: true });
+      return;
+    }
+    setActiveTab(routeTab);
+  }, [routeTab, isTipster, navigate]);
+  const openTab = (tab: string) => navigate(tab === 'overview' ? '/wallet' : `/wallet/${tab}`);
   const [amount, setAmount] = useState('');
   const [selectedMethod, setSelectedMethod] = useState<string | null>(null);
   return (
@@ -51,7 +63,7 @@ export function WalletPage({ userRole }: WalletPageProps) {
           <h1 className="text-lg font-black text-white mb-3">Wallet</h1>
           <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
             {tabs.map(tab => (
-              <button key={tab.key} onClick={() => setActiveTab(tab.key)}
+              <button key={tab.key} onClick={() => openTab(tab.key)}
                 className={cn('px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0',
                   activeTab === tab.key ? 'bg-[#ef4444] text-white' : 'text-[#8b9196] hover:text-white hover:bg-white/5'
                 )}
@@ -70,10 +82,10 @@ export function WalletPage({ userRole }: WalletPageProps) {
                 <p className="text-sm opacity-80 mb-1">Available Balance</p>
                 <p className="text-4xl font-black mb-4">₦{balance.toLocaleString()}</p>
                 <div className="flex gap-3">
-                  <button onClick={() => setActiveTab('deposit')} className="flex-1 flex items-center justify-center gap-2 bg-white/20 hover:bg-white/30 rounded-xl py-2.5 text-sm font-bold transition-all">
+                  <button onClick={() => openTab('deposit')} className="flex-1 flex items-center justify-center gap-2 bg-white/20 hover:bg-white/30 rounded-xl py-2.5 text-sm font-bold transition-all">
                     <ArrowDownLeft className="w-4 h-4" /> Deposit
                   </button>
-                  <button onClick={() => setActiveTab('withdraw')} className="flex-1 flex items-center justify-center gap-2 bg-white/20 hover:bg-white/30 rounded-xl py-2.5 text-sm font-bold transition-all">
+                  <button onClick={() => openTab('withdraw')} className="flex-1 flex items-center justify-center gap-2 bg-white/20 hover:bg-white/30 rounded-xl py-2.5 text-sm font-bold transition-all">
                     <ArrowUpRight className="w-4 h-4" /> Withdraw
                   </button>
                 </div>
@@ -83,7 +95,7 @@ export function WalletPage({ userRole }: WalletPageProps) {
                   <p className="text-xs text-yellow-400 font-bold mb-1"> Tipster Earnings</p>
                   <p className="text-2xl font-black text-white">₦{earnings.toLocaleString()}</p>
                   <p className="text-xs text-[#8b9196] mt-1">Total channel revenue</p>
-                  <button onClick={() => setActiveTab('earnings')} className="mt-2 text-xs text-yellow-400 font-bold hover:underline">View earnings</button>
+                  <button onClick={() => openTab('earnings')} className="mt-2 text-xs text-yellow-400 font-bold hover:underline">View earnings</button>
                 </div>
               )}
               <div className="grid grid-cols-2 gap-3">
@@ -101,7 +113,7 @@ export function WalletPage({ userRole }: WalletPageProps) {
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <p className="font-bold text-white text-sm">Recent Transactions</p>
-                  <button onClick={() => setActiveTab('history')} className="text-xs text-[#ef4444] hover:underline">See all</button>
+                  <button onClick={() => openTab('history')} className="text-xs text-[#ef4444] hover:underline">See all</button>
                 </div>
                 <div className="space-y-2">
                   {transactions.slice(0, 4).map((tx, i) => (
