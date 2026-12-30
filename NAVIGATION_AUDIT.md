@@ -118,6 +118,7 @@ Team/player detail screens use sample preview records. Their navigation is conne
 | Video play/pause, seek, mute | Local player controls | Connected |
 | Video like/repost/bookmark | Local preview state | Connected |
 | Video share | Device share or clipboard URL | Connected |
+| Video More (ellipsis) | Video options menu with repost, quote, share, report, mute and feed preferences | Connected |
 | Video list author/match/tag callbacks | Profile, match, and Explore routes | Connected |
 
 The video detail route reuses the existing video card/player component and filters the feed to the requested video ID. Video hosting/uploads are not connected; placeholder media may not play.
