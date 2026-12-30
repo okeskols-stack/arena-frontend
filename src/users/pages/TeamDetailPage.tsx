@@ -231,6 +231,10 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
               </div>
               {fixtures.map((fix, i) => (
                 <motion.div key={fix.id} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
+                  onClick={() => navigate(`/live/match/${fix.id}`)}
+                  role="link"
+                  tabIndex={0}
+                  onKeyDown={event => { if (event.key === 'Enter') navigate(`/live/match/${fix.id}`); }}
                   className="px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
                 >
                   <div className="flex items-center justify-between mb-1">
