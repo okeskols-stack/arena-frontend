@@ -116,7 +116,7 @@ function PollDisplay({ poll }: { poll: NonNullable<Post['poll']> }) {
   const total = votes.reduce((a, b) => a + b, 0);
 
   return (
-    <div className="bg-[#111] border border-[#1f1f1f] rounded-2xl p-3 mb-3">
+    <div className="bg-[#141517] border border-[#2a2d31] rounded-2xl p-3 mb-3">
       <p className="font-bold text-sm text-white mb-2">{poll.question}</p>
       <div className="space-y-2">
         {poll.options.map((opt, i) => {
@@ -138,13 +138,13 @@ function PollDisplay({ poll }: { poll: NonNullable<Post['poll']> }) {
               )}
               <div className="relative flex items-center justify-between px-3 py-2">
                 <span className={cn('text-sm font-semibold', isVoted ? 'text-[#ef4444]' : 'text-white')}>{opt}</span>
-                {voted !== null && <span className="text-xs text-[#71767b] font-bold">{pct}%</span>}
+                {voted !== null && <span className="text-xs text-[#8b9196] font-bold">{pct}%</span>}
               </div>
             </button>
           );
         })}
       </div>
-      <p className="text-[10px] text-[#71767b] mt-2">{total} votes · {poll.duration}</p>
+      <p className="text-[10px] text-[#8b9196] mt-2">{total} votes · {poll.duration}</p>
     </div>
   );
 }
@@ -203,16 +203,16 @@ function PostModal({ onClose, onPost, onOpenPoll }: {
         initial={{ y: '100%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '100%', opacity: 0 }}
         transition={{ type: 'spring', damping: 28, stiffness: 300 }}
         onClick={e => e.stopPropagation()}
-        className="w-full md:max-w-lg bg-[#0d0d0d] border border-[#1f1f1f] rounded-t-3xl md:rounded-3xl"
+        className="w-full md:max-w-lg bg-[#141517] border border-[#2a2d31] rounded-t-3xl md:rounded-3xl"
       >
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[#1f1f1f]">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[#2a2d31]">
           <button onClick={onClose} className="p-1.5 rounded-full hover:bg-white/10 transition-colors">
             <X className="w-5 h-5 text-white" />
           </button>
-          <div className="flex items-center gap-1 bg-[#111] rounded-full p-1">
+          <div className="flex items-center gap-1 bg-[#141517] rounded-full p-1">
             {(['post', 'prediction'] as const).map(t => (
               <button key={t} onClick={() => setActiveType(t)}
-                className={cn('px-3 py-1 rounded-full text-xs font-bold capitalize transition-all', activeType === t ? 'bg-[#ef4444] text-white' : 'text-[#71767b]')}
+                className={cn('px-3 py-1 rounded-full text-xs font-bold capitalize transition-all', activeType === t ? 'bg-[#ef4444] text-white' : 'text-[#8b9196]')}
               >{t}</button>
             ))}
           </div>
@@ -228,12 +228,12 @@ function PostModal({ onClose, onPost, onOpenPoll }: {
           <div className="flex-1">
             <textarea ref={textareaRef} value={text} onChange={e => setText(e.target.value)}
               placeholder={activeType === 'post' ? "What's happening in sports?" : "Share your prediction..."}
-              rows={4} className="w-full bg-transparent text-white placeholder:text-[#71767b] text-base outline-none resize-none leading-relaxed"
+              rows={4} className="w-full bg-transparent text-white placeholder:text-[#8b9196] text-base outline-none resize-none leading-relaxed"
             />
             <AnimatePresence>
               {imagePreview && (
                 <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
-                  className="relative mt-2 rounded-2xl overflow-hidden border border-[#1f1f1f]"
+                  className="relative mt-2 rounded-2xl overflow-hidden border border-[#2a2d31]"
                 >
                   <img src={imagePreview} alt="Preview" className="w-full max-h-64 object-cover rounded-2xl" />
                   <button onClick={clearMedia} className="absolute top-2 right-2 w-7 h-7 bg-black/70 rounded-full flex items-center justify-center">
@@ -243,24 +243,24 @@ function PostModal({ onClose, onPost, onOpenPoll }: {
               )}
               {videoPreview && (
                 <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
-                  className="relative mt-2 rounded-2xl overflow-hidden border border-[#1f1f1f] bg-[#111]"
+                  className="relative mt-2 rounded-2xl overflow-hidden border border-[#2a2d31] bg-[#141517]"
                 >
                   <video src={videoPreview} controls className="w-full max-h-64 rounded-2xl" />
                   <button onClick={clearMedia} className="absolute top-2 right-2 w-7 h-7 bg-black/70 rounded-full flex items-center justify-center">
                     <X className="w-4 h-4 text-white" />
                   </button>
                   <div className="px-3 py-1.5 flex items-center gap-2">
-                    <Play className="w-3.5 h-3.5 text-[#71767b]" />
-                    <p className="text-xs text-[#71767b] truncate">{videoName}</p>
+                    <Play className="w-3.5 h-3.5 text-[#8b9196]" />
+                    <p className="text-xs text-[#8b9196] truncate">{videoName}</p>
                   </div>
                 </motion.div>
               )}
               {activeType === 'prediction' && (
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="mt-3 space-y-2">
-                  <input placeholder="Match (e.g. Man City vs Arsenal)" className="w-full bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-[#71767b] outline-none transition-all" />
+                  <input placeholder="Match (e.g. Man City vs Arsenal)" className="w-full bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-[#8b9196] outline-none transition-all" />
                   <div className="grid grid-cols-2 gap-2">
-                    <input placeholder="Your prediction" className="bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-[#71767b] outline-none transition-all" />
-                    <input placeholder="Odds (optional)" className="bg-[#111] border border-[#1f1f1f] focus:border-[#ef4444]/50 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-[#71767b] outline-none transition-all" />
+                    <input placeholder="Your prediction" className="bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-[#8b9196] outline-none transition-all" />
+                    <input placeholder="Odds (optional)" className="bg-[#141517] border border-[#2a2d31] focus:border-[#ef4444]/50 rounded-xl px-3 py-2.5 text-sm text-white placeholder:text-[#8b9196] outline-none transition-all" />
                   </div>
                 </motion.div>
               )}
@@ -271,7 +271,7 @@ function PostModal({ onClose, onPost, onOpenPoll }: {
         <input ref={imageInputRef} type="file" accept="image/*" className="hidden" onChange={handleImageSelect} />
         <input ref={videoInputRef} type="file" accept="video/*" className="hidden" onChange={handleVideoSelect} />
 
-        <div className="flex items-center justify-between px-4 py-3 border-t border-[#1f1f1f]">
+        <div className="flex items-center justify-between px-4 py-3 border-t border-[#2a2d31]">
           <div className="flex items-center gap-1 text-[#ef4444]">
             {tools.map(tool => { const Icon = tool.icon; return (
               <button key={tool.label} onClick={tool.action} className="p-2 rounded-full hover:bg-[#ef4444]/10 transition-colors" title={tool.label}>
@@ -279,7 +279,7 @@ function PostModal({ onClose, onPost, onOpenPoll }: {
               </button>
             ); })}
           </div>
-          {text && <span className={cn('text-xs font-semibold', text.length > 260 ? 'text-[#ef4444]' : 'text-[#71767b]')}>{280 - text.length}</span>}
+          {text && <span className={cn('text-xs font-semibold', text.length > 260 ? 'text-[#ef4444]' : 'text-[#8b9196]')}>{280 - text.length}</span>}
         </div>
       </motion.div>
     </motion.div>
@@ -302,7 +302,7 @@ function PostCard({ post, onPostClick, onUserClick, onShare }: {
 
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-      className="px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] transition-colors cursor-pointer"
+      className="px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors cursor-pointer"
       onClick={() => onPostClick(post)}
     >
       <div className="flex gap-3">
@@ -321,14 +321,14 @@ function PostCard({ post, onPostClick, onUserClick, onShare }: {
               {post.user.tipster && (
                 <span className="text-[9px] bg-[#ef4444]/20 text-[#ef4444] px-1.5 py-0.5 rounded-full font-bold shrink-0">TIPSTER</span>
               )}
-              <span className="text-[#71767b] text-xs">{post.user.handle} · {post.time}</span>
+              <span className="text-[#8b9196] text-xs">{post.user.handle} · {post.time}</span>
             </div>
             
             {/* Pop-up Action Menu Bubble */}
             <div className="relative">
               <button
                 onClick={e => { e.stopPropagation(); setShowDropdown(!showDropdown); }}
-                className="p-1 rounded-full hover:bg-white/5 text-[#71767b] shrink-0"
+                className="p-1 rounded-full hover:bg-white/5 text-[#8b9196] shrink-0"
               >
                 <MoreHorizontal className="w-4 h-4" />
               </button>
@@ -341,7 +341,7 @@ function PostCard({ post, onPostClick, onUserClick, onShare }: {
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95, y: -5 }}
                       transition={{ duration: 0.1 }}
-                      className="absolute right-0 top-7 w-44 bg-[#0d0d0d] border border-[#1f1f1f] rounded-xl shadow-2xl py-1 z-40 overflow-hidden"
+                      className="absolute right-0 top-7 w-44 bg-[#141517] border border-[#2a2d31] rounded-xl shadow-2xl py-1 z-40 overflow-hidden"
                       onClick={e => e.stopPropagation()}
                     >
                       <button
@@ -363,7 +363,7 @@ function PostCard({ post, onPostClick, onUserClick, onShare }: {
                         }}
                         className="w-full flex items-center gap-2 px-3 py-2 text-xs text-white hover:bg-white/5 transition-colors text-left font-semibold"
                       >
-                        <VolumeX className="w-3.5 h-3.5 text-[#71767b] shrink-0" />
+                        <VolumeX className="w-3.5 h-3.5 text-[#8b9196] shrink-0" />
                         <span>Mute {post.user.handle}</span>
                       </button>
                       <button
@@ -374,7 +374,7 @@ function PostCard({ post, onPostClick, onUserClick, onShare }: {
                         }}
                         className="w-full flex items-center gap-2 px-3 py-2 text-xs text-white hover:bg-white/5 transition-colors text-left font-semibold"
                       >
-                        <UserMinus className="w-3.5 h-3.5 text-[#71767b] shrink-0" />
+                        <UserMinus className="w-3.5 h-3.5 text-[#8b9196] shrink-0" />
                         <span>Unfollow {post.user.handle}</span>
                       </button>
                       <button
@@ -385,7 +385,7 @@ function PostCard({ post, onPostClick, onUserClick, onShare }: {
                         }}
                         className="w-full flex items-center gap-2 px-3 py-2 text-xs text-white hover:bg-white/5 transition-colors text-left font-semibold"
                       >
-                        <EyeOff className="w-3.5 h-3.5 text-[#71767b] shrink-0" />
+                        <EyeOff className="w-3.5 h-3.5 text-[#8b9196] shrink-0" />
                         <span>Not interested</span>
                       </button>
                     </motion.div>
@@ -404,13 +404,13 @@ function PostCard({ post, onPostClick, onUserClick, onShare }: {
           <p className="text-sm text-[#e7e9ea] leading-relaxed mb-2">{post.content}</p>
 
           {post.image && (
-            <div className="mb-3 rounded-2xl overflow-hidden border border-[#1f1f1f]">
+            <div className="mb-3 rounded-2xl overflow-hidden border border-[#2a2d31]">
               <img src={post.image} alt="Post" className="w-full max-h-80 object-cover" />
             </div>
           )}
 
           {post.video && (
-            <div className="mb-3 rounded-2xl overflow-hidden border border-[#1f1f1f]" onClick={e => e.stopPropagation()}>
+            <div className="mb-3 rounded-2xl overflow-hidden border border-[#2a2d31]" onClick={e => e.stopPropagation()}>
               <video src={post.video} controls className="w-full h-auto rounded-2xl" />
             </div>
           )}
@@ -418,7 +418,7 @@ function PostCard({ post, onPostClick, onUserClick, onShare }: {
           {post.poll && <PollDisplay poll={post.poll} />}
 
           {/* Twitter-style interaction alignment, constrained with max-width to remove excess space */}
-          <div className="flex items-center justify-between text-[#71767b] max-w-sm w-full mt-2 select-none" onClick={e => e.stopPropagation()}>
+          <div className="flex items-center justify-between text-[#8b9196] max-w-sm w-full mt-2 select-none" onClick={e => e.stopPropagation()}>
             <button onClick={() => onPostClick(post)} className="flex items-center gap-1 hover:text-[#ef4444] transition-colors group">
               <div className="p-1.5 rounded-full group-hover:bg-[#ef4444]/10 transition-colors">
                 <MessageCircle className="w-4 h-4" />
@@ -545,7 +545,7 @@ export function HomePage() {
             transition={{ duration: 0.2, ease: 'easeInOut' }}
           >
             {/* Tabs nav row — pinned under header */}
-            <div className="sticky top-0 z-30 bg-black/90 backdrop-blur-md border-b border-[#1f1f1f]">
+            <div className="sticky top-0 z-30 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
               <div className="max-w-3xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">
                 <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                   {tabs.map(tab => (
@@ -580,14 +580,14 @@ export function HomePage() {
                       className="flex items-center gap-2"
                     >
                       {compactSearchActive ? (
-                        <div className="flex items-center gap-1.5 bg-[#111] border border-[#1f1f1f] rounded-full px-2.5 py-1 transition-all w-32 sm:w-44">
-                          <Search className="w-3.5 h-3.5 text-[#71767b] shrink-0" />
+                        <div className="flex items-center gap-1.5 bg-[#141517] border border-[#2a2d31] rounded-full px-2.5 py-1 transition-all w-32 sm:w-44">
+                          <Search className="w-3.5 h-3.5 text-[#8b9196] shrink-0" />
                           <input
                             autoFocus
                             value={searchQuery}
                             onChange={e => setSearchQuery(e.target.value)}
                             placeholder="Search..."
-                            className="bg-transparent text-[11px] text-white outline-none w-full placeholder:text-[#71767b]"
+                            className="bg-transparent text-[11px] text-white outline-none w-full placeholder:text-[#8b9196]"
                             onBlur={() => {
                               if (!searchQuery) setCompactSearchActive(false);
                             }}
@@ -597,7 +597,7 @@ export function HomePage() {
                               setSearchQuery('');
                               setCompactSearchActive(false);
                             }}
-                            className="text-[#71767b] hover:text-white"
+                            className="text-[#8b9196] hover:text-white"
                           >
                             <X className="w-3 h-3" />
                           </button>
@@ -605,7 +605,7 @@ export function HomePage() {
                       ) : (
                         <button
                           onClick={() => setCompactSearchActive(true)}
-                          className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-[#71767b] hover:text-white transition-all mr-1"
+                          className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-[#8b9196] hover:text-white transition-all mr-1"
                           title="Search Arena"
                         >
                           <Search className="w-4 h-4" />
@@ -624,16 +624,16 @@ export function HomePage() {
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.15 }}
-                    className="px-4 py-2 border-t border-[#1f1f1f] overflow-hidden"
+                    className="px-4 py-2 border-t border-[#2a2d31] overflow-hidden"
                   >
                     <div className="max-w-3xl mx-auto">
-                      <div className="flex items-center gap-2 bg-[#111] rounded-full px-3 py-1.5 border border-[#1f1f1f] focus-within:border-[#ef4444]/30 transition-all">
-                        <Search className="w-3.5 h-3.5 text-[#71767b] shrink-0" />
+                      <div className="flex items-center gap-2 bg-[#141517] rounded-full px-3 py-1.5 border border-[#2a2d31] focus-within:border-[#ef4444]/30 transition-all">
+                        <Search className="w-3.5 h-3.5 text-[#8b9196] shrink-0" />
                         <input
                           value={searchQuery}
                           onChange={e => setSearchQuery(e.target.value)}
                           placeholder="Search Arena..."
-                          className="flex-1 bg-transparent text-xs text-white placeholder:text-[#71767b] outline-none"
+                          className="flex-1 bg-transparent text-xs text-white placeholder:text-[#8b9196] outline-none"
                         />
                       </div>
                     </div>
@@ -644,8 +644,8 @@ export function HomePage() {
 
             {/* Search label */}
             {searchQuery && (
-              <div className="px-4 py-2 border-b border-[#1f1f1f]">
-                <p className="text-xs text-[#71767b]">
+              <div className="px-4 py-2 border-b border-[#2a2d31]">
+                <p className="text-xs text-[#8b9196]">
                   {filteredPosts.length} results for <span className="text-white font-bold">"{searchQuery}"</span>
                 </p>
               </div>
@@ -670,7 +670,7 @@ export function HomePage() {
                     <div className="flex flex-col items-center justify-center py-20 text-center px-8">
                       <p className="text-4xl mb-3">🔍</p>
                       <p className="font-bold text-white mb-1.5">No posts found</p>
-                      <p className="text-xs text-[#71767b]">Try a different search term</p>
+                      <p className="text-xs text-[#8b9196]">Try a different search term</p>
                     </div>
                   ) : filteredPosts.map(post => (
                     <PostCard
