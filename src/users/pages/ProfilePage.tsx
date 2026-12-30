@@ -70,7 +70,7 @@ function TipstersGrid() {
     <div className="w-full">
       <div className="flex items-center justify-between mb-3 px-4">
         <h3 className="text-sm font-bold text-white">Followed Tipsters</h3>
-        <button className="flex items-center gap-0.5 text-xs text-[#ef4444] font-semibold">
+        <button type="button" disabled title="A full tipster directory is not available in this preview" className="flex items-center gap-0.5 text-xs text-[#8b9196] font-semibold opacity-50 cursor-not-allowed">
           See all <ChevronRight className="w-3 h-3" />
         </button>
       </div>
