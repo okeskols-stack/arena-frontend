@@ -1,10 +1,12 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Heart, MessageCircle, Repeat2, Bookmark, MoreHorizontal, TrendingUp } from 'lucide-react';
+import { Heart, MessageCircle, Repeat2, Bookmark, MoreHorizontal, TrendingUp, Share } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import type { PredictionCard as PredictionCardType } from '../../types/feed';
 import { formatTime, formatNumber } from '../../utils/feed/feedUtils';
 import { useFeedStore } from '../../stores/feedStore';
+import { MoreMenu, ShareSheet } from '../SharedComponents';
 
 interface PredictionCardProps {
   card: PredictionCardType;
@@ -13,6 +15,10 @@ interface PredictionCardProps {
 }
 
 export function PredictionCard({ card, onUserClick, onMatchClick }: PredictionCardProps) {
+  const navigate = useNavigate();
+  const [reposted, setReposted] = useState(false);
+  const [showMore, setShowMore] = useState(false);
+  const [showShare, setShowShare] = useState(false);
   const { likeCard, bookmarkCard } = useFeedStore();
   const [liked, setLiked] = useState(card.liked || false);
   const [bookmarked, setBookmarked] = useState(card.bookmarked || false);
@@ -152,6 +158,7 @@ export function PredictionCard({ card, onUserClick, onMatchClick }: PredictionCa
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
+          onClick={() => navigate(`/post/${card.id}`)}
           className="flex items-center gap-2 px-3 py-2 rounded-lg text-[#71767b] hover:text-[#ef4444] hover:bg-[#ef4444]/5 transition-all"
         >
           <MessageCircle className="w-4 h-4" />
@@ -161,10 +168,21 @@ export function PredictionCard({ card, onUserClick, onMatchClick }: PredictionCa
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="flex items-center gap-2 px-3 py-2 rounded-lg text-[#71767b] hover:text-[#ef4444] hover:bg-[#ef4444]/5 transition-all"
+          onClick={() => setReposted(value => !value)}
+          className={cn("flex items-center gap-2 px-3 py-2 rounded-lg transition-all", reposted ? "text-green-400 bg-green-500/10" : "text-[#71767b] hover:text-green-400 hover:bg-green-500/5")}
         >
           <Repeat2 className="w-4 h-4" />
-          <span className="text-xs font-semibold">{formatNumber(card.reposts ?? 0)}</span>
+          <span className="text-xs font-semibold">{formatNumber((card.reposts ?? 0) + (reposted ? 1 : 0))}</span>
+        </motion.button>
+
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => setShowShare(true)}
+          aria-label="Share prediction"
+          className="flex items-center gap-2 px-3 py-2 rounded-lg text-[#71767b] hover:text-[#ef4444] hover:bg-[#ef4444]/5 transition-all"
+        >
+          <Share className="w-4 h-4" />
         </motion.button>
 
         <motion.button
@@ -182,5 +200,19 @@ export function PredictionCard({ card, onUserClick, onMatchClick }: PredictionCa
         </motion.button>
       </div>
     </motion.div>
+      {showMore && <MoreMenu
+        onClose={() => setShowMore(false)}
+        userName={card.user.name}
+        onRepost={() => setReposted(true)}
+        onQuote={() => navigate(`/post/${card.id}`)}
+        onShare={() => setShowShare(true)}
+      />}
+      {showShare && (
+        <ShareSheet
+          onClose={() => setShowShare(false)}
+          postContent={`${card.match.home} vs ${card.match.away}: ${card.prediction}`}
+          shareUrl={`${window.location.origin}/post/${card.id}`}
+        />
+      )}
   );
 }
