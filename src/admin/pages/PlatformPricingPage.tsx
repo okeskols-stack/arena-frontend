@@ -33,10 +33,10 @@ function Field({
 }) {
   return (
     <div>
-      <label className="text-xs font-bold text-[#71767b] mb-1 block">{label}</label>
-      {desc && <p className="text-[10px] text-[#71767b] mb-2 leading-relaxed">{desc}</p>}
-      <div className="flex items-center gap-2 bg-[#111] border border-[#1f1f1f] focus-within:border-[#ef4444]/50 rounded-xl px-4 py-2.5">
-        {prefix && <span className="text-[#71767b] font-bold text-sm shrink-0">{prefix}</span>}
+      <label className="text-xs font-bold text-[#8b9196] mb-1 block">{label}</label>
+      {desc && <p className="text-[10px] text-[#8b9196] mb-2 leading-relaxed">{desc}</p>}
+      <div className="flex items-center gap-2 bg-[#141517] border border-[#2a2d31] focus-within:border-[#ef4444]/50 rounded-xl px-4 py-2.5">
+        {prefix && <span className="text-[#8b9196] font-bold text-sm shrink-0">{prefix}</span>}
         <input
           type="number"
           value={value}
@@ -46,7 +46,7 @@ function Field({
           onChange={(e) => onChange(e.target.value)}
           className="flex-1 bg-transparent text-sm text-white outline-none"
         />
-        {suffix && <span className="text-[#71767b] font-bold text-sm shrink-0">{suffix}</span>}
+        {suffix && <span className="text-[#8b9196] font-bold text-sm shrink-0">{suffix}</span>}
       </div>
     </div>
   );
@@ -101,7 +101,7 @@ export default function PlatformPricingPage() {
       <div>
         <p className="text-xs font-bold text-[#ef4444] uppercase tracking-wider mb-1">Admin</p>
         <h1 className="text-xl sm:text-2xl font-black text-white">Platform Pricing & Commissions</h1>
-        <p className="text-xs text-[#71767b] mt-1">
+        <p className="text-xs text-[#8b9196] mt-1">
           Controls tipster registration fees and Arena commission rates across the platform.
         </p>
       </div>
@@ -158,13 +158,13 @@ export default function PlatformPricingPage() {
           />
         </div>
 
-        <div className="mt-4 p-4 rounded-xl bg-[#0d0d0d] border border-[#1f1f1f] space-y-2 text-xs">
-          <p className="text-[#71767b] font-bold uppercase tracking-wider">Preview — ₦10,000 subscription</p>
-          <div className="flex justify-between text-[#71767b]">
+        <div className="mt-4 p-4 rounded-xl bg-[#141517] border border-[#2a2d31] space-y-2 text-xs">
+          <p className="text-[#8b9196] font-bold uppercase tracking-wider">Preview — ₦10,000 subscription</p>
+          <div className="flex justify-between text-[#8b9196]">
             <span>Gross</span>
             <span className="text-white">{formatNgn(10000)}</span>
           </div>
-          <div className="flex justify-between text-[#71767b]">
+          <div className="flex justify-between text-[#8b9196]">
             <span>Arena commission ({form.subscriptionCommissionPercent}%)</span>
             <span className="text-[#ef4444]">−{formatNgn(Math.round(10000 * form.subscriptionCommissionPercent / 100))}</span>
           </div>
@@ -214,7 +214,7 @@ export default function PlatformPricingPage() {
         {saving ? 'Saving...' : 'Save Platform Pricing'}
       </button>
 
-      <p className="text-[10px] text-[#71767b] text-center">
+      <p className="text-[10px] text-[#8b9196] text-center">
         Last updated: {new Date(form.updatedAt).toLocaleString()}
       </p>
 
