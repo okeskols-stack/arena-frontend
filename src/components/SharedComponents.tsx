@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import {
   X, Copy, Check, Plus, Trash2, BarChart2,
   Users, Lock, Globe, Flag, EyeOff, UserMinus,
-  VolumeX, Volume2
+  VolumeX, Volume2, Repeat2, Share2, MessageSquareQuote
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 
@@ -11,22 +11,36 @@ import { cn } from '../lib/utils';
 interface ShareSheetProps {
   onClose: () => void;
   postContent?: string;
+  shareUrl?: string;
 }
 
-export function ShareSheet({ onClose, postContent }: ShareSheetProps) {
+export function ShareSheet({ onClose, postContent, shareUrl }: ShareSheetProps) {
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(postContent ?? 'Check this out on Arena!');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const shareText = [postContent, shareUrl].filter(Boolean).join(' ');
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard?.writeText(shareUrl ?? postContent ?? 'Check this out on Arena!');
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+  const handleNativeShare = async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Arena post', text: postContent, url: shareUrl }); } catch { /* User cancelled sharing. */ }
+    } else {
+      await handleCopy();
+    }
   };
 
   const shareOptions = [
     { label: 'Copy Link', emoji: '🔗', action: handleCopy, color: 'bg-blue-500/20 text-blue-400' },
-    { label: 'Share via Email', emoji: '📧', action: () => window.open(`mailto:?body=${encodeURIComponent(postContent ?? '')}`), color: 'bg-green-500/20 text-green-400' },
-    { label: 'Share to X', emoji: '𝕏', action: () => window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(postContent ?? '')}`), color: 'bg-sky-500/20 text-sky-400' },
-    { label: 'Share to WhatsApp', emoji: '💬', action: () => window.open(`https://wa.me/?text=${encodeURIComponent(postContent ?? '')}`), color: 'bg-emerald-500/20 text-emerald-400' },
+    { label: 'More sharing options', emoji: '↗', action: handleNativeShare, color: 'bg-white/10 text-white' },
+    { label: 'Share via Email', emoji: '📧', action: () => window.open(`mailto:?body=${encodeURIComponent(shareText)}`), color: 'bg-green-500/20 text-green-400' },
+    { label: 'Share to X', emoji: '𝕏', action: () => window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer'), color: 'bg-sky-500/20 text-sky-400' },
+    { label: 'Share to WhatsApp', emoji: '💬', action: () => window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer'), color: 'bg-emerald-500/20 text-emerald-400' },
   ];
 
   return (
@@ -75,13 +89,19 @@ export function ShareSheet({ onClose, postContent }: ShareSheetProps) {
 interface MoreMenuProps {
   onClose: () => void;
   userName?: string;
+  onRepost?: () => void;
+  onQuote?: () => void;
+  onShare?: () => void;
 }
 
-export function MoreMenu({ onClose, userName }: MoreMenuProps) {
+export function MoreMenu({ onClose, userName, onRepost, onQuote, onShare }: MoreMenuProps) {
   const [reported, setReported] = useState(false);
   const [muted, setMuted] = useState(false);
 
   const options = [
+    ...(onRepost ? [{ icon: Repeat2, label: 'Repost', desc: 'Share this post with your followers', color: 'text-green-400', action: () => { onRepost(); onClose(); } }] : []),
+    ...(onQuote ? [{ icon: MessageSquareQuote, label: 'Quote post', desc: 'Add your thoughts before sharing', color: 'text-white', action: () => { onQuote(); onClose(); } }] : []),
+    ...(onShare ? [{ icon: Share2, label: 'Share post', desc: 'Send this post to another app', color: 'text-white', action: () => { onShare(); onClose(); } }] : []),
     { icon: Flag, label: reported ? 'Reported ✓' : 'Report Post', desc: 'Let us know if this post violates our guidelines', color: 'text-[#ef4444]', action: () => { setReported(true); setTimeout(onClose, 1000); } },
     { icon: muted ? Volume2 : VolumeX, label: muted ? `Unmute @${userName ?? 'user'}` : `Mute @${userName ?? 'user'}`, desc: muted ? 'You will see their posts again' : 'Stop seeing posts from this account', color: 'text-[#71767b]', action: () => setMuted(m => !m) },
     { icon: UserMinus, label: `Unfollow @${userName ?? 'user'}`, desc: 'Stop following this account', color: 'text-[#71767b]', action: onClose },
