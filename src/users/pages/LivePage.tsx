@@ -136,21 +136,17 @@ export function LivePage() {
   const navigate = useNavigate();
   const { setShowDetailView } = useDetailView();
   const [activeTab, setActiveTab] = useState<'live' | 'today' | 'upcoming' | 'results'>('live');
-  const [selectedMatchId, setSelectedMatchId] = useState<string | null>(null);
 
   useEffect(() => {
-    setShowDetailView(Boolean(selectedMatchId || routeMatchId));
+    setShowDetailView(Boolean(routeMatchId));
     return () => setShowDetailView(false);
-  }, [selectedMatchId, routeMatchId, setShowDetailView]);
+  }, [routeMatchId, setShowDetailView]);
 
   // Support both in-page selection and directly shareable match URLs.
   if (routeMatchId) {
     return <MatchDetailPage matchId={routeMatchId} onBack={() => navigate('/live')} />;
   }
 
-  if (selectedMatchId) {
-    return <MatchDetailPage matchId={selectedMatchId} onBack={() => setSelectedMatchId(null)} />;
-  }
 
   const tabs = [
     { key: 'live',     label: 'Live',     icon: Zap,      count: matches.filter(m => m.status === 'live').length },
@@ -242,7 +238,7 @@ export function LivePage() {
               <MatchCard
                 key={match.id}
                 match={match}
-                onClick={() => setSelectedMatchId(match.id)}
+                onClick={() => navigate(`/live/match/${match.id}`)}
               />
             ))
           )}
