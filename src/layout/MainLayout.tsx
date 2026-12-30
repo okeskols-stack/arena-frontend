@@ -105,6 +105,7 @@ function MobileBottomNav({ visible }: { visible: boolean }) {
 
 const MainLayout: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const location = useLocation();
   const { showDetailView } = useDetailView();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -132,6 +133,7 @@ const MainLayout: React.FC = () => {
   }
 
   const isAdminLayout = location.pathname.startsWith('/admin');
+  const routePost = (location.state as { post?: any } | null)?.post;
 
   const hideMobileNavAndHeaderPaths = [
     '/messages',
@@ -228,9 +230,16 @@ const MainLayout: React.FC = () => {
                     <Route path="/profile" element={<ProfilePage appUser={user} />} />
                     <Route path="/user/:name" element={<UserProfileView />} />
                     <Route path="/teams/:teamId" element={<TeamDetailPage onBack={() => navigate('/explore')} />} />
+                    <Route path="/team/:teamId" element={<TeamDetailPage onBack={() => navigate('/explore')} />} />
                     <Route path="/players/:playerId" element={<PlayerProfilePage onBack={() => navigate('/explore')} />} />
+                    <Route path="/player/:playerId" element={<PlayerProfilePage onBack={() => navigate('/explore')} />} />
                     <Route path="/posts/:postId" element={<PostThreadPage
-                      post={{ id: 'preview-post', user: { name: 'Arena Community', handle: '@arena', verified: true, tipster: false }, content: 'Explore this community discussion and join the conversation.', time: 'Preview', likes: 0, comments: 0, reposts: 0 }}
+                      post={routePost ?? { id: 'preview-post', user: { name: 'Arena Community', handle: '@arena', verified: true, tipster: false }, content: 'Explore this community discussion and join the conversation.', time: 'Preview', likes: 0, comments: 0, reposts: 0 }}
+                      onBack={() => navigate(-1)}
+                      onUserClick={(name) => navigate(`/user/${encodeURIComponent(name)}`)}
+                    />} />
+                    <Route path="/post/:postId" element={<PostThreadPage
+                      post={routePost ?? { id: 'preview-post', user: { name: 'Arena Community', handle: '@arena', verified: true, tipster: false }, content: 'Explore this community discussion and join the conversation.', time: 'Preview', likes: 0, comments: 0, reposts: 0 }}
                       onBack={() => navigate(-1)}
                       onUserClick={(name) => navigate(`/user/${encodeURIComponent(name)}`)}
                     />} />
