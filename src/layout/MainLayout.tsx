@@ -232,6 +232,7 @@ const MainLayout: React.FC = () => {
                     <Route path="/communities" element={<CommunitiesPage />} />
                     <Route path="/communities/:communityId" element={<CommunitiesPage />} />
                     <Route path="/messages" element={<MessagesPage />} />
+                    <Route path="/messages/:chatId" element={<MessagesPage />} />
                     <Route path="/notifications" element={<NotificationsPage />} />
                     <Route path="/bookmarks" element={<BookmarksPage />} />
                     <Route path="/wallet" element={<WalletPage userRole={user.role} />} />
