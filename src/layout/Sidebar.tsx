@@ -2,7 +2,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import React, { useEffect } from 'react';
 import {
   Home,
+  Search,
   Zap,
+  MessageCircle,
+  Bell,
   Users,
   Trophy,
   Target,
@@ -35,14 +38,17 @@ interface SidebarProps {
 
 const userNavItems: NavItem[] = [
   { icon: Home, label: 'Home', path: '/' },
+  { icon: Search, label: 'Explore', path: '/explore' },
   { icon: Zap, label: 'Live', path: '/live', isLive: true },
   { icon: Target, label: 'Predictions', path: '/predictions' },
   { icon: Video, label: 'Videos', path: '/videos' },
   { icon: Users, label: 'Communities', path: '/communities' },
+  { icon: MessageCircle, label: 'Messages', path: '/messages' },
+  { icon: Bell, label: 'Notifications', path: '/notifications' },
   { icon: Wallet, label: 'Wallet', path: '/wallet' },
-  { icon: Settings, label: 'Settings', path: '/settings' },
   { icon: Bookmark, label: 'Bookmarks', path: '/bookmarks' },
   { icon: User, label: 'Profile', path: '/profile' },
+  { icon: Settings, label: 'Settings', path: '/settings' },
 ];
 
 const tipsterNavItems: NavItem[] = [
