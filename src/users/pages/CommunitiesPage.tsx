@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, ArrowLeft, Users, Plus, Send,
-  X, MessageCircle, Heart, Share, MoreHorizontal
+  X, MessageCircle, Heart, Share, MoreHorizontal, Repeat2
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { CreateCommunity } from '../../components/SharedComponents';
@@ -115,11 +116,13 @@ function Avatar({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' }) {
 
 // ── Community Detail ──────────────────────────────────────────
 function CommunityDetail({ community, onBack }: { community: Community; onBack: () => void }) {
+  const navigate = useNavigate();
   const [tab, setTab] = useState<'feed' | 'chat'>('feed');
   const [joined, setJoined] = useState(community.joined);
   const [chatInput, setChatInput] = useState('');
   const [messages, setMessages] = useState(community.messages);
   const [liked, setLiked] = useState<Record<string, boolean>>({});
+  const [reposted, setReposted] = useState<Record<string, boolean>>({});
 
   const sendMessage = () => {
     if (!chatInput.trim()) return;
@@ -195,12 +198,12 @@ function CommunityDetail({ community, onBack }: { community: Community; onBack: 
                   className="px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <Avatar name={post.user} size="sm" />
+                    <button type="button" onClick={() => navigate(`/user/${encodeURIComponent(post.user)}`)} aria-label={`Open ${post.user} profile`} className="rounded-full"><Avatar name={post.user} size="sm" /></button>
                     <div>
-                      <p className="text-xs font-bold text-white">{post.user}</p>
+                      <button type="button" onClick={() => navigate(`/user/${encodeURIComponent(post.user)}`)} className="text-xs font-bold text-white hover:underline">{post.user}</button>
                       <p className="text-[10px] text-[#8b9196]">{post.time}</p>
                     </div>
-                    <button className="ml-auto p-1 rounded-full hover:bg-white/5 text-[#8b9196]">
+                    <button type="button" disabled title="Post options are unavailable in this preview" className="ml-auto p-1 rounded-full text-[#8b9196] opacity-40 cursor-not-allowed">
                       <MoreHorizontal className="w-4 h-4" />
                     </button>
                   </div>
@@ -213,10 +216,13 @@ function CommunityDetail({ community, onBack }: { community: Community; onBack: 
                       <Heart className={cn('w-4 h-4', liked[post.id] && 'fill-[#ef4444]')} />
                       {post.likes + (liked[post.id] ? 1 : 0)}
                     </button>
-                    <button className="flex items-center gap-1.5 text-xs hover:text-[#ef4444] transition-colors">
+                    <button onClick={() => navigate(`/post/${post.id}`)} className="flex items-center gap-1.5 text-xs hover:text-[#ef4444] transition-colors">
                       <MessageCircle className="w-4 h-4" />{post.comments}
                     </button>
-                    <button className="flex items-center gap-1.5 text-xs hover:text-[#ef4444] transition-colors">
+                    <button onClick={() => setReposted(current => ({ ...current, [post.id]: !current[post.id] }))} className="flex items-center gap-1.5 text-xs hover:text-green-500 transition-colors">
+                      <Repeat2 className="w-4 h-4" />{post.reposts + (reposted[post.id] ? 1 : 0)}
+                    </button>
+                    <button onClick={() => { void navigator.share?.({ title: "Arena community post", text: post.content, url: `${window.location.origin}/post/${post.id}` }); }} className="flex items-center gap-1.5 text-xs hover:text-[#ef4444] transition-colors">
                       <Share className="w-4 h-4" />
                     </button>
                   </div>
