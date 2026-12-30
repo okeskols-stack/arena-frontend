@@ -45,7 +45,7 @@ export function UserCard({ card, onUserClick, onFollowClick }: UserCardProps) {
             src={card.user.avatar}
             alt={card.user.name}
             className="w-16 h-16 rounded-full border-4 border-[#0a0a0a] object-cover cursor-pointer"
-            onClick={() => onUserClick?.(card.user.id)}
+            onClick={() => onUserClick?.(card.user.name)}
           />
 
           <motion.button
@@ -179,7 +179,7 @@ export function UserCard({ card, onUserClick, onFollowClick }: UserCardProps) {
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          onClick={() => onUserClick?.(card.user.id)}
+          onClick={() => onUserClick?.(card.user.name)}
           className="ml-auto px-4 py-1.5 rounded-full bg-[#ef4444] text-white text-xs font-semibold hover:bg-[#dc2626] transition-colors"
         >
           View Profile
