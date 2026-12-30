@@ -1,9 +1,8 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Trophy, Users, BarChart2, Calendar, ChevronRight, Zap } from 'lucide-react';
 import { cn } from '../../lib/utils';
-import { PlayerProfilePage } from './PlayerProfilePage';
-import { MatchDetailPage } from './Matchdetailpage';
 import { FollowButton } from '../../components/SharedComponents';
 
 const team = {
@@ -62,12 +61,8 @@ interface TeamDetailPageProps {
 }
 
 export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<'overview' | 'squad' | 'stats' | 'fixtures' | 'results'>('overview');
-  const [selectedPlayer, setSelectedPlayer] = useState<string | null>(null);
-  const [selectedMatch, setSelectedMatch] = useState<string | null>(null);
-
-  if (selectedPlayer) return <PlayerProfilePage onBack={() => setSelectedPlayer(null)} />;
-  if (selectedMatch) return <MatchDetailPage onBack={() => setSelectedMatch(null)} />;
 
   const tabs = [
     { key: 'overview', label: 'Overview', icon: Trophy },
@@ -191,7 +186,7 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
               </div>
               {squad.map((player, i) => (
                 <motion.div key={player.id} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}
-                  onClick={() => setSelectedPlayer(player.id)}
+                  onClick={() => navigate(`/player/${player.id}`)}
                   className="flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
                 >
                   <div className="w-8 h-8 rounded-full bg-[#141517] border border-[#2a2d31] flex items-center justify-center text-xs font-black text-[#8b9196] shrink-0">
@@ -266,7 +261,7 @@ export function TeamDetailPage({ onBack }: TeamDetailPageProps) {
                 const drew = cityScore === oppScore;
                 return (
                   <motion.div key={res.id} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
-                    onClick={() => setSelectedMatch(res.id)}
+                    onClick={() => navigate(`/live/match/${res.id}`)}
                     className="px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
                   >
                     <div className="flex items-center justify-between mb-1">
