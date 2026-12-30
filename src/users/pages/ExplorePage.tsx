@@ -147,6 +147,8 @@ export function ExplorePage() {
         )}
       </div>
 
+      <p className="px-4 pt-2 text-[10px] text-[#8b9196]">Trending counts, teams and player listings are sample preview data.</p>
+
       {/* Content */}
       <AnimatePresence mode="wait">
         <motion.div
