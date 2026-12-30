@@ -52,7 +52,6 @@ export const StatCard: React.FC<StatCardProps> = ({
   change,
   changeType = 'neutral',
   icon,
-  disabled = false,
 }) => {
   const changeColor = {
     positive: 'text-green-400 bg-green-500/10 border-green-500/20',
@@ -157,6 +156,7 @@ export const QuickActionButton: React.FC<QuickActionProps> = ({
   onClick,
   variant = 'primary',
   icon,
+  disabled = false,
 }) => {
   const styles = {
     primary: 'bg-[#ef4444] hover:bg-[#dc2626] text-white border-transparent',
