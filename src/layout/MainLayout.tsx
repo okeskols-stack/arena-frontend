@@ -230,6 +230,7 @@ const MainLayout: React.FC = () => {
                     <Route path="/videos" element={<VideoPage />} />
                     <Route path="/predictions" element={<PredictionsPage />} />
                     <Route path="/communities" element={<CommunitiesPage />} />
+                    <Route path="/communities/:communityId" element={<CommunitiesPage />} />
                     <Route path="/messages" element={<MessagesPage />} />
                     <Route path="/notifications" element={<NotificationsPage />} />
                     <Route path="/bookmarks" element={<BookmarksPage />} />
