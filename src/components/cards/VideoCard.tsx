@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, MessageCircle, Share2, Bookmark, Play, Pause, Volume2, VolumeX, Repeat2 } from 'lucide-react';
+import { Heart, MessageCircle, Share2, Bookmark, Play, Pause, Volume2, VolumeX, Repeat2, MoreHorizontal } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import type { VideoCard as VideoCardType } from '../../types/feed';
 import { formatDuration, formatNumber } from '../../utils/feed/feedUtils';
 import { useIntersectionObserver } from '../../hooks/feed/useIntersectionObserver';
 import { useVideoPlayer } from '../../hooks/feed/useVideoPlayer';
 import { useFeedStore } from '../../stores/feedStore';
+import { MoreMenu } from '../SharedComponents';
 
 interface VideoCardProps {
   card: VideoCardType;
@@ -19,6 +20,7 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
   const navigate = useNavigate();
   const [shareFeedback, setShareFeedback] = useState('');
   const [reposted, setReposted] = useState(false);
+  const [showMore, setShowMore] = useState(false);
   const { ref, isVisible } = useIntersectionObserver({
     threshold: 0.7,
   });
@@ -102,6 +104,7 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
           </span>
         </button>
         {card.user.tipster && <span className="ml-auto shrink-0 rounded-full bg-[#3a1618] px-2 py-1 text-[9px] font-bold text-[#ef4444]">TIPSTER</span>}
+        <button type="button" onClick={() => setShowMore(true)} aria-label="Video options" className="rounded-full p-2 text-[#8b9196] hover:bg-white/5 hover:text-white"><MoreHorizontal className="h-4 w-4" /></button>
       </div>
 
       {/* Video Container */}
@@ -312,6 +315,7 @@ export function VideoCard({ card, onUserClick }: VideoCardProps) {
           </button>
         </div>
       </div>
+      {showMore && <MoreMenu onClose={() => setShowMore(false)} userName={card.user.name} onRepost={() => setReposted(true)} onQuote={() => navigate(`/post/${card.id}`)} onShare={handleShare} />}
     </motion.div>
   );
 }
