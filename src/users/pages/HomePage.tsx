@@ -13,6 +13,7 @@ import { UserProfileView } from './UserProfileView';
 import { ShareSheet, MoreMenu, PollCreator } from '../../components/SharedComponents';
 import { FeedProvider } from '../../stores/feedStore';
 import { FeedContainer } from '../../components/feed/FeedContainer';
+import { useDetailView } from '../../contexts/DetailViewContext';
 
 // ── Types ─────────────────────────────────────────────────────
 interface Post {
@@ -465,6 +466,7 @@ function PostCard({ post, onPostClick, onUserClick, onShare }: {
 
 // ── Home Page ─────────────────────────────────────────────────
 export function HomePage() {
+  const { setShowDetailView } = useDetailView();
   const [activeTab, setActiveTab] = useState<'trending' | 'new' | 'following' | 'video'>('trending');
   const [showModal, setShowModal] = useState(false);
   const [showButton, setShowButton] = useState(true);
@@ -481,6 +483,11 @@ export function HomePage() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [compactSearchActive, setCompactSearchActive] = useState(false);
   const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    setShowDetailView(Boolean(selectedMatch));
+    return () => setShowDetailView(false);
+  }, [selectedMatch, setShowDetailView]);
 
   useEffect(() => {
     const handleScroll = () => {
