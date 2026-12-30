@@ -241,7 +241,7 @@ export function ExplorePage() {
               <div className="px-4 py-3 border-b border-[#2a2d31]">
                 <h2 className="text-base font-black text-white">Trending Hashtags</h2>
               </div>
-              {trending.map((item, i) => (
+              {trending.filter(item => !query || item.tag.toLowerCase().includes(query.toLowerCase())).map((item, i) => (
                 <motion.button
                   type="button"
                   key={item.id}
