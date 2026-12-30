@@ -135,13 +135,16 @@ const MainLayout: React.FC = () => {
     '/messages',
     '/become-tipster',
     '/live/match',
+    '/teams/',
+    '/players/',
+    '/posts/',
   ];
 
   const hideOnMobile = hideMobileNavAndHeaderPaths.some(path => location.pathname.startsWith(path)) || showDetailView;
   const shouldShowGlobalHeader = !mobileView || !hideOnMobile;
   const shouldShowBottomNav = !sidebarOpen && (!mobileView || !hideOnMobile);
 
-  const isFullBleedLayout = ['/messages', '/predictions', '/profile', '/user', '/videos'].some(path => location.pathname.startsWith(path));
+  const isFullBleedLayout = ['/messages', '/predictions', '/profile', '/user', '/videos', '/teams/', '/players/', '/posts/'].some(path => location.pathname.startsWith(path));
   const needsMobileNavPadding = mobileView && !hideOnMobile && !sidebarOpen;
 
   return (
