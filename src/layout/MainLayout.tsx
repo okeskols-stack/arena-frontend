@@ -2,7 +2,7 @@
 
 import React, { Suspense, useEffect, useState } from 'react';
 import { useNavigate, useLocation, Routes, Route, Navigate } from 'react-router-dom';
-import { Home, Zap, Target, Plus, User } from 'lucide-react';
+import { Home, Zap, Target, Bell, User } from 'lucide-react';
 import { useAuth } from '../auth/hooks/AuthContext';
 import { useDetailView } from '../contexts/DetailViewContext';
 import { cn } from '../lib/utils';
@@ -18,6 +18,7 @@ import { AdminRoutes } from '../admin/AdminRoutes';
 const HomePage = React.lazy(() => import('../users/pages/HomePage').then(m => ({ default: m.HomePage })));
 const LivePage = React.lazy(() => import('../users/pages/LivePage').then(m => ({ default: m.LivePage })));
 const FeedPage = React.lazy(() => import('../pages/FeedPage').then(m => ({ default: m.FeedPage })));
+const ExplorePage = React.lazy(() => import('../users/pages/ExplorePage').then(m => ({ default: m.ExplorePage })));
 const VideoPage = React.lazy(() => import('../pages/VideoPage').then(m => ({ default: m.VideoPage })));
 const PredictionsPage = React.lazy(() => import('../users/pages/PredictionsPage').then(m => ({ default: m.PredictionsPage })));
 const CommunitiesPage = React.lazy(() => import('../users/pages/CommunitiesPage').then(m => ({ default: m.CommunitiesPage })));
@@ -65,13 +66,9 @@ function MobileBottomNav({ visible }: { visible: boolean }) {
     { icon: Home, label: 'Home', path: '/' },
     { icon: Zap, label: 'Live', path: '/live' },
     { icon: Target, label: 'Predictions', path: '/predictions' },
+    { icon: Bell, label: 'Notifications', path: '/notifications' },
     { icon: User, label: 'Profile', path: '/profile' },
   ];
-
-  const handleCreatePost = () => {
-    navigate('/');
-    window.dispatchEvent(new CustomEvent('openPostModal'));
-  };
 
   return (
     <nav aria-label="Mobile navigation" className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#09090c]/95 backdrop-blur-md border-t border-[#1f1f1f] pb-safe">
@@ -98,16 +95,6 @@ function MobileBottomNav({ visible }: { visible: boolean }) {
             </button>
           );
         })}
-        <button
-          type="button"
-          onClick={handleCreatePost}
-          className="flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 text-[#71767b] active:text-[#ef4444] transition-colors duration-200 min-h-touch"
-        >
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#ef4444] flex items-center justify-center shadow-lg shadow-red-500/40 shrink-0">
-            <Plus className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
-          </div>
-          <span className="text-[9px] sm:text-[10px] font-semibold">Create</span>
-        </button>
       </div>
     </nav>
   );
@@ -217,7 +204,9 @@ const MainLayout: React.FC = () => {
                   <Routes>
                     {/* Public Routes (accessible by all authenticated users) */}
                     <Route path="/" element={<HomePage />} />
+                    <Route path="/live/match/:id" element={<LivePage />} />
                     <Route path="/live" element={<LivePage />} />
+                    <Route path="/explore" element={<ExplorePage />} />
                     <Route path="/feed" element={<FeedProvider><FeedPage /></FeedProvider>} />
                     <Route path="/videos" element={<VideoPage />} />
                     <Route path="/predictions" element={<PredictionsPage />} />
