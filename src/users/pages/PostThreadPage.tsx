@@ -345,6 +345,8 @@ export function PostThreadPage({ post, onBack, onUserClick }: PostThreadPageProp
             userName={post.user.handle.replace(/^@/, '')}
             onRepost={() => setReposted(true)}
             onQuote={() => { setReplyText(`Quoting ${post.user.name}: ${post.content}`); replyRef.current?.focus(); }}
+            quoteLabel="Reply with quote"
+            quoteDescription="Prepare a quoted reply in the composer"
             onShare={() => setShowShareSheet(true)}
           />
         )}
