@@ -226,7 +226,7 @@ function ChannelRow({ ch, active, onTap, isTipster = false }: { ch: Channel; act
       whileTap={{ scale: 0.99 }}
       onClick={onTap}
       className={cn(
-        'flex items-center gap-3 px-4 py-3 cursor-pointer transition-colors border-b border-[#1f1f1f]',
+        'flex items-center gap-3 px-4 py-3 cursor-pointer transition-colors border-b border-[#2a2d31]',
         active ? 'bg-[#ef4444]/10 border-l-2 border-l-[#ef4444]' : 'hover:bg-white/[0.02]'
       )}
     >
@@ -256,10 +256,10 @@ function ChannelRow({ ch, active, onTap, isTipster = false }: { ch: Channel; act
               </>
             )}
           </div>
-          <span className="text-[11px] text-[#71767b] shrink-0 ml-2">{ch.lastPost}</span>
+          <span className="text-[11px] text-[#8b9196] shrink-0 ml-2">{ch.lastPost}</span>
         </div>
         <div className="flex items-center justify-between gap-2">
-          <p className="text-xs text-[#71767b] truncate flex-1">{ch.lastMessage}</p>
+          <p className="text-xs text-[#8b9196] truncate flex-1">{ch.lastMessage}</p>
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="text-[10px] text-green-400 font-bold flex items-center gap-0.5">
               <TrendingUp className="w-2.5 h-2.5" />{ch.winRate}
@@ -296,7 +296,7 @@ function ActionMenuItem({
     >
       <span className="text-[#ef4444] group-hover:text-white transition-colors">{icon}</span>
       <span className="text-left">{label}</span>
-      <ChevronRight className="w-3.5 h-3.5 text-[#71767b] group-hover:text-[#ef4444] transition-colors ml-auto" />
+      <ChevronRight className="w-3.5 h-3.5 text-[#8b9196] group-hover:text-[#ef4444] transition-colors ml-auto" />
     </button>
   );
 }
@@ -324,9 +324,9 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
   return (
     <div className="flex flex-col h-full overflow-hidden">
       {/* Enhanced Header */}
-      <div className="border-b border-[#1f1f1f] shrink-0 relative bg-black">
+      <div className="border-b border-[#2a2d31] shrink-0 relative bg-black">
         {/* Cover Photo */}
-        <div className="h-24 md:h-28 relative overflow-hidden bg-[#111]">
+        <div className="h-24 md:h-28 relative overflow-hidden bg-[#141517]">
           <img
             src={ch.coverImage || "https://images.unsplash.com/photo-1540747737956-378724044282?q=80&w=800"}
             alt="Cover"
@@ -356,7 +356,7 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
                 <p className="font-black text-base text-white truncate leading-tight">{ch.name}</p>
                 {ch.verified && <Star className="w-3.5 h-3.5 text-[#ef4444] fill-[#ef4444] shrink-0" />}
               </div>
-              <p className="text-[10px] text-[#71767b] font-bold mt-0.5">{ch.members.toLocaleString()} members</p>
+              <p className="text-[10px] text-[#8b9196] font-bold mt-0.5">{ch.members.toLocaleString()} members</p>
             </div>
           </div>
 
@@ -375,7 +375,7 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
             className={cn(
               'px-4 py-1.5 rounded-full text-xs font-bold transition-all shrink-0 whitespace-nowrap',
               joined
-                ? 'border border-white/20 text-[#71767b] hover:border-[#ef4444]/50 hover:text-[#ef4444]'
+                ? 'border border-white/20 text-[#8b9196] hover:border-[#ef4444]/50 hover:text-[#ef4444]'
                 : 'bg-white text-black hover:bg-white/90'
             )}
           >
@@ -384,24 +384,24 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
         </div>
 
         {/* Stats Row */}
-        <div className="flex items-center gap-6 px-4 py-2 border-t border-[#1f1f1f]">
+        <div className="flex items-center gap-6 px-4 py-2 border-t border-[#2a2d31]">
           <div className="flex items-center gap-2">
             <TrendingUp className="w-3.5 h-3.5 text-green-400" />
             <span className="text-xs font-bold">
               <span className="text-green-400">{ch.winRate}</span>
-              <span className="text-[#71767b] ml-1">Win Rate</span>
+              <span className="text-[#8b9196] ml-1">Win Rate</span>
             </span>
           </div>
           <div className="flex items-center gap-2">
             <Zap className="w-3.5 h-3.5 text-[#ef4444]" />
             <span className="text-xs font-bold">
               <span className="text-[#ef4444]">{ch.streak}</span>
-              <span className="text-[#71767b] ml-1">Streak</span>
+              <span className="text-[#8b9196] ml-1">Streak</span>
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <Users className="w-3.5 h-3.5 text-[#71767b]" />
-            <span className="text-xs font-bold text-[#71767b]">{ch.members.toLocaleString()}</span>
+            <Users className="w-3.5 h-3.5 text-[#8b9196]" />
+            <span className="text-xs font-bold text-[#8b9196]">{ch.members.toLocaleString()}</span>
           </div>
         </div>
       </div>
@@ -418,14 +418,14 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
           >
             <Lock className="w-8 h-8 text-yellow-400 mx-auto mb-2" />
             <p className="font-bold text-sm mb-1 text-white">VIP Channel</p>
-            <p className="text-xs text-[#71767b] mb-3">Join to unlock all tips and predictions</p>
+            <p className="text-xs text-[#8b9196] mb-3">Join to unlock all tips and predictions</p>
             <button
               onClick={() => setShowPaymentModal(true)}
               className="px-5 py-2 bg-gradient-to-r from-[#dc2626] to-[#ef4444] rounded-lg text-sm font-bold text-white hover:shadow-lg hover:shadow-red-500/30 transition-all"
             >
               Join for {ch.price}
             </button>
-            <p className="text-[10px] text-[#71767b] mt-2">Preview below ↓</p>
+            <p className="text-[10px] text-[#8b9196] mt-2">Preview below ↓</p>
           </motion.div>
         )}
 
@@ -459,7 +459,7 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
       </div>
 
       {/* ── Pinned input bar — always visible at the bottom ── */}
-      <div className="shrink-0 border-t border-[#1f1f1f] bg-black">
+      <div className="shrink-0 border-t border-[#2a2d31] bg-black">
         {isTipster ? (
           <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-t from-black/50 to-black/20 backdrop-blur">
             {/* Action Button - Tipsters only */}
@@ -471,7 +471,7 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
             </button>
 
             {/* Message Input */}
-            <div className="flex-1 flex items-center gap-2 bg-[#111] border border-[#1f1f1f] rounded-xl px-4 py-2.5 focus-within:border-[#ef4444]/30 transition-all">
+            <div className="flex-1 flex items-center gap-2 bg-[#141517] border border-[#2a2d31] rounded-xl px-4 py-2.5 focus-within:border-[#ef4444]/30 transition-all">
               <input
                 value={message}
                 onChange={e => setMessage(e.target.value)}
@@ -481,18 +481,18 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
                   }
                 }}
                 placeholder="Broadcast a new tip or update..."
-                className="flex-1 bg-transparent text-sm outline-none text-white placeholder:text-[#71767b]"
+                className="flex-1 bg-transparent text-sm outline-none text-white placeholder:text-[#8b9196]"
               />
               {message.trim() && (
-                <Smile className="w-4 h-4 text-[#71767b] cursor-pointer hover:text-white transition-colors" />
+                <Smile className="w-4 h-4 text-[#8b9196] cursor-pointer hover:text-white transition-colors" />
               )}
             </div>
 
             {/* Emoji & Mic */}
-            <button className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-[#71767b] hover:text-white transition-all">
+            <button className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-[#8b9196] hover:text-white transition-all">
               <Smile className="w-5 h-5" />
             </button>
-            <button className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-[#71767b] hover:text-white transition-all">
+            <button className="p-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-[#8b9196] hover:text-white transition-all">
               <Mic className="w-5 h-5" />
             </button>
 
@@ -507,14 +507,14 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
                 'w-10 h-10 flex items-center justify-center rounded-xl transition-all shrink-0',
                 message.trim()
                   ? 'bg-gradient-to-br from-[#dc2626] to-[#ef4444] text-white hover:shadow-lg hover:shadow-red-500/40'
-                  : 'bg-white/5 text-[#71767b] cursor-not-allowed'
+                  : 'bg-white/5 text-[#8b9196] cursor-not-allowed'
               )}
             >
               <Send className="w-5 h-5" />
             </button>
           </div>
         ) : (
-          <div className="flex items-center justify-center gap-2 px-4 py-3.5 border-t border-[#1f1f1f] bg-black text-[#71767b] shrink-0 text-xs font-bold select-none">
+          <div className="flex items-center justify-center gap-2 px-4 py-3.5 border-t border-[#2a2d31] bg-black text-[#8b9196] shrink-0 text-xs font-bold select-none">
             <Lock className="w-4 h-4 text-[#ef4444]" />
             <span>Only channel admins can post messages in this channel.</span>
           </div>
@@ -528,13 +528,13 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
               transition={{ duration: 0.15 }}
-              className="fixed left-4 z-50 w-64 max-w-[calc(100vw-2rem)] max-h-[60vh] overflow-y-auto bg-[#0d0d0d] border border-[#1f1f1f] rounded-2xl shadow-2xl bottom-[calc(var(--bottom-nav-height)+1rem+env(safe-area-inset-bottom))] md:bottom-20"
+              className="fixed left-4 z-50 w-64 max-w-[calc(100vw-2rem)] max-h-[60vh] overflow-y-auto bg-[#141517] border border-[#2a2d31] rounded-2xl shadow-2xl bottom-[calc(var(--bottom-nav-height)+1rem+env(safe-area-inset-bottom))] md:bottom-20"
               onClick={e => e.stopPropagation()}
             >
               <div className="p-2">
                 {/* Predictions Section */}
                 <div className="mb-2">
-                  <p className="text-[10px] font-bold text-[#71767b] uppercase px-2 py-1.5">Predictions</p>
+                  <p className="text-[10px] font-bold text-[#8b9196] uppercase px-2 py-1.5">Predictions</p>
                   <ActionMenuItem icon={<BarChart3 className="w-4 h-4" />} label="Create Prediction" onClick={() => {
                     setShowActionMenu(false);
                     setShowCreatePredictionModal(true);
@@ -557,7 +557,7 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
 
                 {/* Content Section */}
                 <div className="mb-2">
-                  <p className="text-[10px] font-bold text-[#71767b] uppercase px-2 py-1.5">Content</p>
+                  <p className="text-[10px] font-bold text-[#8b9196] uppercase px-2 py-1.5">Content</p>
                   <ActionMenuItem icon={<FileText className="w-4 h-4" />} label="Match Analysis" onClick={() => {
                     setShowActionMenu(false);
                     setShowMatchAnalysisModal(true);
@@ -580,7 +580,7 @@ function ChannelFeed({ ch, onBack, isTipster = false }: { ch: Channel; onBack: (
 
                 {/* Engagement Section */}
                 <div>
-                  <p className="text-[10px] font-bold text-[#71767b] uppercase px-2 py-1.5">Engagement</p>
+                  <p className="text-[10px] font-bold text-[#8b9196] uppercase px-2 py-1.5">Engagement</p>
                   <ActionMenuItem icon={<MessageCircle className="w-4 h-4" />} label="Subscriber Update" onClick={() => {
                     setShowActionMenu(false);
                     setShowSubscriberUpdateModal(true);
@@ -802,27 +802,27 @@ function SubscriptionPaymentModal({ isOpen, onClose, channelName, price, onSucce
             exit={{ scale: 0.95, y: 15, opacity: 0 }}
             transition={{ type: 'spring', damping: 25, stiffness: 350 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-[#0d0d0d] border border-[#1f1f1f] rounded-2xl overflow-hidden shadow-2xl relative z-10"
+            className="w-full max-w-md bg-[#141517] border border-[#2a2d31] rounded-2xl overflow-hidden shadow-2xl relative z-10"
           >
             {step === 'details' && (
               <div className="p-6 space-y-5">
-                <div className="flex items-center justify-between border-b border-[#1f1f1f] pb-3">
+                <div className="flex items-center justify-between border-b border-[#2a2d31] pb-3">
                   <h3 className="text-base font-black text-white">Subscribe to VIP</h3>
-                  <button onClick={onClose} className="p-1 rounded-lg hover:bg-white/5 text-[#71767b] hover:text-white transition-colors">
+                  <button onClick={onClose} className="p-1 rounded-lg hover:bg-white/5 text-[#8b9196] hover:text-white transition-colors">
                     <X className="w-5 h-5" />
                   </button>
                 </div>
 
-                <div className="bg-[#151515] border border-[#1f1f1f] rounded-xl p-4 flex flex-col text-center">
-                  <p className="text-[10px] text-[#71767b] uppercase font-black tracking-wider mb-1">Channel</p>
+                <div className="bg-[#151515] border border-[#2a2d31] rounded-xl p-4 flex flex-col text-center">
+                  <p className="text-[10px] text-[#8b9196] uppercase font-black tracking-wider mb-1">Channel</p>
                   <p className="text-base font-bold text-white mb-2">{channelName}</p>
                   <div className="h-px bg-[#1f1f1f] my-2" />
                   <p className="text-2xl font-black text-[#ef4444]">{price}</p>
-                  <p className="text-[10px] text-[#71767b] mt-1">Billed monthly. Cancel anytime.</p>
+                  <p className="text-[10px] text-[#8b9196] mt-1">Billed monthly. Cancel anytime.</p>
                 </div>
 
                 <div className="space-y-2">
-                  <p className="text-xs font-bold text-[#71767b] px-1">Payment Method</p>
+                  <p className="text-xs font-bold text-[#8b9196] px-1">Payment Method</p>
                   
                   {/* Pay via Wallet */}
                   <button
@@ -831,14 +831,14 @@ function SubscriptionPaymentModal({ isOpen, onClose, channelName, price, onSucce
                       "w-full flex items-center justify-between p-3.5 rounded-xl border transition-all text-left",
                       selectedMethod === 'wallet'
                         ? "border-[#ef4444] bg-[#ef4444]/5"
-                        : "border-[#1f1f1f] bg-[#090909] hover:bg-white/[0.02]"
+                        : "border-[#2a2d31] bg-[#090909] hover:bg-white/[0.02]"
                     )}
                   >
                     <div className="flex items-center gap-3">
                       <CreditCard className="w-5 h-5 text-[#ef4444]" />
                       <div>
                         <p className="text-sm font-bold text-white">Pay with Wallet Balance</p>
-                        <p className="text-xs text-[#71767b]">Available: ₦{walletBalance.toLocaleString()}</p>
+                        <p className="text-xs text-[#8b9196]">Available: ₦{walletBalance.toLocaleString()}</p>
                       </div>
                     </div>
                     <div className={cn(
@@ -856,14 +856,14 @@ function SubscriptionPaymentModal({ isOpen, onClose, channelName, price, onSucce
                       "w-full flex items-center justify-between p-3.5 rounded-xl border transition-all text-left",
                       selectedMethod === 'card'
                         ? "border-[#ef4444] bg-[#ef4444]/5"
-                        : "border-[#1f1f1f] bg-[#090909] hover:bg-white/[0.02]"
+                        : "border-[#2a2d31] bg-[#090909] hover:bg-white/[0.02]"
                     )}
                   >
                     <div className="flex items-center gap-3">
                       <Layers className="w-5 h-5 text-blue-400" />
                       <div>
                         <p className="text-sm font-bold text-white">Debit / Credit Card</p>
-                        <p className="text-xs text-[#71767b]">Visa, Mastercard, Verve</p>
+                        <p className="text-xs text-[#8b9196]">Visa, Mastercard, Verve</p>
                       </div>
                     </div>
                     <div className={cn(
@@ -889,7 +889,7 @@ function SubscriptionPaymentModal({ isOpen, onClose, channelName, price, onSucce
                 <div className="w-12 h-12 rounded-full border-4 border-[#ef4444] border-t-transparent animate-spin" />
                 <div>
                   <p className="font-bold text-white">Processing Subscription</p>
-                  <p className="text-xs text-[#71767b] mt-1">Verifying secure transaction...</p>
+                  <p className="text-xs text-[#8b9196] mt-1">Verifying secure transaction...</p>
                 </div>
               </div>
             )}
@@ -901,7 +901,7 @@ function SubscriptionPaymentModal({ isOpen, onClose, channelName, price, onSucce
                 </div>
                 <div>
                   <p className="font-bold text-white text-lg">Subscription Active!</p>
-                  <p className="text-xs text-[#71767b] mt-1">Welcome to {channelName}</p>
+                  <p className="text-xs text-[#8b9196] mt-1">Welcome to {channelName}</p>
                 </div>
               </div>
             )}
@@ -942,10 +942,10 @@ function ChannelInfoModal({ isOpen, onClose, ch, joined, onJoinToggle }: Channel
             exit={{ scale: 0.95, y: 15, opacity: 0 }}
             transition={{ type: 'spring', damping: 25, stiffness: 350 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-[#0d0d0d] border border-[#1f1f1f] rounded-2xl overflow-hidden shadow-2xl relative z-10"
+            className="w-full max-w-md bg-[#141517] border border-[#2a2d31] rounded-2xl overflow-hidden shadow-2xl relative z-10"
           >
             {/* Header Profile Cover */}
-            <div className="h-28 relative flex items-end px-6 bg-[#111] overflow-hidden">
+            <div className="h-28 relative flex items-end px-6 bg-[#141517] overflow-hidden">
               <img
                 src={ch.coverImage || "https://images.unsplash.com/photo-1540747737956-378724044282?q=80&w=800"}
                 alt="Cover"
@@ -984,7 +984,7 @@ function ChannelInfoModal({ isOpen, onClose, ch, joined, onJoinToggle }: Channel
                 className={cn(
                   'px-6 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shadow-md',
                   joined
-                    ? 'border border-white/20 text-[#71767b] hover:border-[#ef4444]/50 hover:text-[#ef4444] hover:bg-white/5'
+                    ? 'border border-white/20 text-[#8b9196] hover:border-[#ef4444]/50 hover:text-[#ef4444] hover:bg-white/5'
                     : 'bg-white text-black hover:bg-white/90 hover:shadow-lg'
                 )}
               >
@@ -998,33 +998,33 @@ function ChannelInfoModal({ isOpen, onClose, ch, joined, onJoinToggle }: Channel
                 <h3 className="text-xl font-black text-white flex items-center gap-2">
                   {ch.name}
                 </h3>
-                <p className="text-sm text-[#71767b] font-bold">{ch.handle}</p>
+                <p className="text-sm text-[#8b9196] font-bold">{ch.handle}</p>
               </div>
 
               {/* Bio Description */}
-              <div className="bg-[#151515] border border-[#1f1f1f] rounded-xl p-4 space-y-2">
-                <p className="text-[10px] text-[#71767b] uppercase font-black tracking-wider">Bio</p>
+              <div className="bg-[#151515] border border-[#2a2d31] rounded-xl p-4 space-y-2">
+                <p className="text-[10px] text-[#8b9196] uppercase font-black tracking-wider">Bio</p>
                 <p className="text-xs text-white leading-relaxed">{ch.bio}</p>
               </div>
 
               {/* Stats Grid */}
               <div className="grid grid-cols-3 gap-3">
-                <div className="bg-[#151515] border border-[#1f1f1f] rounded-xl p-3 text-center">
-                  <p className="text-[9px] text-[#71767b] uppercase font-black tracking-wider mb-1">Win Rate</p>
+                <div className="bg-[#151515] border border-[#2a2d31] rounded-xl p-3 text-center">
+                  <p className="text-[9px] text-[#8b9196] uppercase font-black tracking-wider mb-1">Win Rate</p>
                   <p className="text-sm font-black text-green-400 flex items-center justify-center gap-1">
                     <TrendingUp className="w-3.5 h-3.5" /> {ch.winRate}
                   </p>
                 </div>
-                <div className="bg-[#151515] border border-[#1f1f1f] rounded-xl p-3 text-center">
-                  <p className="text-[9px] text-[#71767b] uppercase font-black tracking-wider mb-1">Streak</p>
+                <div className="bg-[#151515] border border-[#2a2d31] rounded-xl p-3 text-center">
+                  <p className="text-[9px] text-[#8b9196] uppercase font-black tracking-wider mb-1">Streak</p>
                   <p className="text-sm font-black text-[#ef4444] flex items-center justify-center gap-1">
                     <Zap className="w-3.5 h-3.5" /> {ch.streak}
                   </p>
                 </div>
-                <div className="bg-[#151515] border border-[#1f1f1f] rounded-xl p-3 text-center">
-                  <p className="text-[9px] text-[#71767b] uppercase font-black tracking-wider mb-1">Members</p>
+                <div className="bg-[#151515] border border-[#2a2d31] rounded-xl p-3 text-center">
+                  <p className="text-[9px] text-[#8b9196] uppercase font-black tracking-wider mb-1">Members</p>
                   <p className="text-sm font-black text-white flex items-center justify-center gap-1">
-                    <Users className="w-3.5 h-3.5 text-[#71767b]" /> {ch.members.toLocaleString()}
+                    <Users className="w-3.5 h-3.5 text-[#8b9196]" /> {ch.members.toLocaleString()}
                   </p>
                 </div>
               </div>
@@ -1032,7 +1032,7 @@ function ChannelInfoModal({ isOpen, onClose, ch, joined, onJoinToggle }: Channel
               {/* Sports & Access Info */}
               <div className="space-y-3">
                 <div>
-                  <p className="text-[10px] text-[#71767b] uppercase font-black tracking-wider mb-2">Sports Covered</p>
+                  <p className="text-[10px] text-[#8b9196] uppercase font-black tracking-wider mb-2">Sports Covered</p>
                   <div className="flex flex-wrap gap-1.5">
                     {ch.sports.map((sport) => (
                       <span key={sport} className="px-2.5 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-bold text-white">
@@ -1049,13 +1049,13 @@ function ChannelInfoModal({ isOpen, onClose, ch, joined, onJoinToggle }: Channel
                   <Lock className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
                   <div className="space-y-1">
                     <p className="text-xs font-bold text-white">Telegram Premium Structure</p>
-                    <p className="text-[11px] text-[#71767b] leading-normal">
+                    <p className="text-[11px] text-[#8b9196] leading-normal">
                       This channel is locked. Only the verified tipster and platform admins can send messages. Subscribers have read-only access to view daily predictions, slips, and analysis.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-xs text-[#71767b]">
+                <div className="flex items-center justify-between text-xs text-[#8b9196]">
                   <span>Created: {ch.creationDate}</span>
                   <span className="flex items-center gap-1">
                     Status: <span className={cn("font-bold", joined ? "text-green-400" : "text-yellow-400")}>{joined ? "Active Member" : "Not Subscribed"}</span>
@@ -1094,26 +1094,26 @@ function AddModal({ onClose }: { onClose: () => void }) {
         initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
         transition={{ type: 'spring', damping: 28, stiffness: 300 }}
         onClick={e => e.stopPropagation()}
-        className="w-full bg-[#0d0d0d] border-t border-[#1f1f1f] rounded-t-3xl px-5 pt-3 pb-10"
+        className="w-full bg-[#141517] border-t border-[#2a2d31] rounded-t-3xl px-5 pt-3 pb-10"
       >
         <div className="w-10 h-1 bg-white/20 rounded-full mx-auto mb-5" />
         <div className="flex items-center justify-between mb-5">
           <div>
             <h3 className="font-black text-base text-white">Join a Channel</h3>
-            <p className="text-xs text-[#71767b] mt-0.5">Enter invite code or channel name</p>
+            <p className="text-xs text-[#8b9196] mt-0.5">Enter invite code or channel name</p>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-full bg-white/5 hover:bg-white/10">
-            <X className="w-4 h-4 text-[#71767b]" />
+            <X className="w-4 h-4 text-[#8b9196]" />
           </button>
         </div>
         <div className="flex gap-2 mb-4">
           <div className="flex-1 flex items-center gap-2 bg-white/5 border border-white/10 focus-within:border-[#ef4444]/50 rounded-xl px-3 py-2.5 transition-all">
-            <Ticket className="w-4 h-4 text-[#71767b] shrink-0" />
+            <Ticket className="w-4 h-4 text-[#8b9196] shrink-0" />
             <input
               value={code}
               onChange={e => setCode(e.target.value.toUpperCase())}
               placeholder="GOLD-7X2K or channel name"
-              className="flex-1 bg-transparent text-sm text-white placeholder:text-[#71767b] outline-none tracking-wider"
+              className="flex-1 bg-transparent text-sm text-white placeholder:text-[#8b9196] outline-none tracking-wider"
             />
           </div>
           <button
@@ -1139,7 +1139,7 @@ function AddModal({ onClose }: { onClose: () => void }) {
                 </button>
               </div>
             ) : (
-              <p className="text-sm text-[#71767b] text-center">No channel found for that code</p>
+              <p className="text-sm text-[#8b9196] text-center">No channel found for that code</p>
             )}
           </motion.div>
         )}
@@ -1160,9 +1160,9 @@ function Leaderboard({ onSelect }: { onSelect: (name: string) => void }) {
 
   return (
     <div>
-      <div className="px-4 py-3 border-b border-[#1f1f1f]">
+      <div className="px-4 py-3 border-b border-[#2a2d31]">
         <h2 className="text-base font-black text-white">Top Tipsters</h2>
-        <p className="text-xs text-[#71767b] mt-0.5">Ranked by win rate this month</p>
+        <p className="text-xs text-[#8b9196] mt-0.5">Ranked by win rate this month</p>
       </div>
       {tipsters.map((t, i) => (
         <motion.div
@@ -1172,12 +1172,12 @@ function Leaderboard({ onSelect }: { onSelect: (name: string) => void }) {
           transition={{ delay: i * 0.05 }}
           whileTap={{ scale: 0.99 }}
           onClick={() => onSelect(t.name)}
-          className="flex items-center gap-3 px-4 py-3 border-b border-[#1f1f1f] hover:bg-white/[0.02] cursor-pointer transition-colors"
+          className="flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] cursor-pointer transition-colors"
         >
           <div className="w-8 text-center">
             {t.badge
               ? <span className="text-lg">{t.badge}</span>
-              : <span className="text-sm font-black text-[#71767b]">#{t.rank}</span>
+              : <span className="text-sm font-black text-[#8b9196]">#{t.rank}</span>
             }
           </div>
           <div className="w-9 h-9 rounded-full overflow-hidden shrink-0">
@@ -1191,7 +1191,7 @@ function Leaderboard({ onSelect }: { onSelect: (name: string) => void }) {
           </div>
           <div className="flex-1 min-w-0">
             <p className="font-bold text-sm text-white truncate">{t.name}</p>
-            <p className="text-xs text-[#71767b]">{t.members.toLocaleString()} members</p>
+            <p className="text-xs text-[#8b9196]">{t.members.toLocaleString()} members</p>
           </div>
           <div className="text-right shrink-0">
             <p className="text-sm font-black text-green-400">{t.winRate}</p>
@@ -1199,7 +1199,7 @@ function Leaderboard({ onSelect }: { onSelect: (name: string) => void }) {
               <Zap className="w-3 h-3" />{t.streak}
             </p>
           </div>
-          <ChevronRight className="w-4 h-4 text-[#71767b]" />
+          <ChevronRight className="w-4 h-4 text-[#8b9196]" />
         </motion.div>
       ))}
     </div>
@@ -1242,11 +1242,11 @@ export function PredictionsPage() {
 
   return (
     <div>
-      <div className="sticky top-0 z-20 bg-black/90 backdrop-blur-md border-b border-[#1f1f1f]">
+      <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
         <div className="flex items-center gap-2 px-4 py-3">
           <button 
             onClick={() => navigate('/')} 
-            className="p-1 -ml-1 rounded-full hover:bg-white/10 text-[#71767b] hover:text-white md:hidden mr-1"
+            className="p-1 -ml-1 rounded-full hover:bg-white/10 text-[#8b9196] hover:text-white md:hidden mr-1"
             title="Back to Home"
           >
             <ArrowLeft className="w-5 h-5" />
@@ -1268,7 +1268,7 @@ export function PredictionsPage() {
               onClick={() => setTab(t)}
               className={cn(
                 'px-3 py-1.5 rounded-full text-xs font-bold transition-all',
-                tab === t ? 'bg-[#ef4444] text-white' : 'text-[#71767b] hover:text-white hover:bg-white/5'
+                tab === t ? 'bg-[#ef4444] text-white' : 'text-[#8b9196] hover:text-white hover:bg-white/5'
               )}
             >
               {t === 'channels' ? '📡 Channels' : '🏆 Leaderboard'}
@@ -1278,15 +1278,15 @@ export function PredictionsPage() {
 
         {tab === 'channels' && (
           <div className="px-3 pb-3">
-            <div className="flex items-center gap-2 bg-[#111] rounded-full px-3 py-2 border border-[#1f1f1f] focus-within:border-[#ef4444]/30 transition-all">
-              <Search className="w-4 h-4 text-[#71767b] shrink-0" />
+            <div className="flex items-center gap-2 bg-[#141517] rounded-full px-3 py-2 border border-[#2a2d31] focus-within:border-[#ef4444]/30 transition-all">
+              <Search className="w-4 h-4 text-[#8b9196] shrink-0" />
               <input
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 placeholder="Search channels..."
-                className="flex-1 bg-transparent text-sm text-white placeholder:text-[#71767b] outline-none"
+                className="flex-1 bg-transparent text-sm text-white placeholder:text-[#8b9196] outline-none"
               />
-              {query && <button onClick={() => setQuery('')}><X className="w-3.5 h-3.5 text-[#71767b]" /></button>}
+              {query && <button onClick={() => setQuery('')}><X className="w-3.5 h-3.5 text-[#8b9196]" /></button>}
             </div>
           </div>
         )}
@@ -1295,10 +1295,10 @@ export function PredictionsPage() {
       <AnimatePresence mode="wait">
         {tab === 'channels' && (
           <motion.div key="channels" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className="flex items-center gap-3 px-4 py-2 border-b border-[#1f1f1f]">
-              <span className="text-[10px] text-[#71767b]">{channels.length} channels</span>
+            <div className="flex items-center gap-3 px-4 py-2 border-b border-[#2a2d31]">
+              <span className="text-[10px] text-[#8b9196]">{channels.length} channels</span>
               <span className="text-[10px] text-green-400">{channels.filter(c => c.joined).length} joined</span>
-              <span className="text-[10px] text-[#71767b]">{channels.filter(c => c.type === 'free').length} free</span>
+              <span className="text-[10px] text-[#8b9196]">{channels.filter(c => c.type === 'free').length} free</span>
             </div>
             {filtered.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-20 text-center">
