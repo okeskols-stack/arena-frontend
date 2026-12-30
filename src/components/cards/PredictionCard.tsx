@@ -209,6 +209,8 @@ export function PredictionCard({ card, onUserClick, onMatchClick }: PredictionCa
         userName={card.user.name}
         onRepost={() => setReposted(true)}
         onQuote={() => navigate(`/post/${card.id}`)}
+        quoteLabel="Open discussion"
+        quoteDescription="View the post thread and reply"
         onShare={() => setShowShare(true)}
       />}
       {showShare && (
