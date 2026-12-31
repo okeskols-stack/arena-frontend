@@ -61,8 +61,7 @@ The Social navigation item opens the separate `/feed` feed page. Feed author lin
 
 ## Other feed card types
 
-- Prediction card author → `/user/:name`; match → `/live/match/:id`; comments → `/post/:postId`.
-- Prediction card View prediction → `/predictions/:predictionId`; match → `/live/match/:id`; comments → `/post/:postId`.
+- Prediction card author → `/user/:name`; View prediction → `/predictions/:predictionId`; match → `/live/match/:id`; comments → `/post/:postId`.
 - Prediction card like, repost, and bookmark → local preview state; Share → share sheet; More → post options menu.
 - Analysis card author/match → public profile/match; comments → post thread; repost/bookmark/like → local preview state; Share → share sheet; More → post options menu.
 - Recommended-user card avatar/name/View Profile → public profile; Follow and Like → local preview state.
