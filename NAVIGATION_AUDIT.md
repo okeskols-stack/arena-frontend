@@ -185,6 +185,20 @@ These aliases are retained so existing or older links resolve to the intended pa
 - `/tipster/:name` → Public profile preview
 - `/wallet/:walletTab` → Wallet tab view
 
+## Design routes not exposed as active destinations
+
+The following routes from the broader design plan are not registered as active destinations because there is no corresponding screen or connected service in this frontend-only scope, and no enabled control should navigate to them:
+
+- `/league/:id`
+- `/communities/:communityId/members`
+- `/communities/:communityId/settings`
+- `/messages/new`
+- `/call/:id`
+- `/wallet/result`
+- `/auth/reset-password`
+
+Profile editing, followers/following/subscriptions, and wallet tabs remain in-page panels or tabs where those controls already exist. Call controls and payment submission are disabled rather than pretending those flows work.
+
 ## Audit limitations
 
 This review checked the registered route table, navigation callbacks, visible action controls in the primary feed/profile/video/sports/admin/settings flows, and disabled controls that depend on missing services. It is a static source audit, not a successful production build or end-to-end browser test. The wallet payment-result route is not exposed because payment submission is disabled in this frontend-only build. No backend, API, database, authentication provider, payment processor, webhook, or external sports-data integration was added or changed.
