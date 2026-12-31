@@ -106,12 +106,7 @@ export function UserProfileView({ userName, onBack }: UserProfileViewProps) {
             </>
           )}
         </div>
-              ))}
-            </div>
-          )}
-        </button>
       </div>
-
 
       {/* Centered Profile Details Section */}
       <div className="bg-black border-b border-[#2a2d31] px-4 py-8 flex flex-col items-center">
