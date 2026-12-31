@@ -14,6 +14,19 @@
 - Filters, tabs, follow controls, likes, reposts, bookmarks, and community join controls remain local UI state unless a backend is connected.
 - Controls that require unavailable remote services are disabled or explicitly labelled as preview-only. They must not imply that a remote action was completed.
 
+## Authentication and legal pages
+
+| Control/page | Route | Status |
+|---|---|---|
+| Sign in / sign up | `/auth` | Registered |
+| OTP verification | `/auth/otp` | Registered |
+| Forgot password | `/auth/forgot-password` | Registered |
+| Privacy Policy | `/privacy` | Registered |
+| Cookie Policy | `/cookie-policy` | Registered |
+| Terms of Service | `/terms` | Registered |
+
+Password-reset confirmation remains within the existing forgot-password flow. A separate `/auth/reset-password` route is not registered, and no visible control currently links to it.
+
 ## Global navigation
 
 | Control | Destination | Status |
