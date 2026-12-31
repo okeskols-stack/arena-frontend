@@ -39,7 +39,6 @@ interface SidebarProps {
 
 const userNavItems: NavItem[] = [
   { icon: Home, label: 'Home', path: '/' },
-  { icon: Newspaper, label: 'Social', path: '/feed' },
   { icon: Search, label: 'Explore', path: '/explore' },
   { icon: Zap, label: 'Live', path: '/live', isLive: true },
   { icon: Target, label: 'Predictions', path: '/predictions' },
@@ -109,7 +108,7 @@ export function Sidebar({ open, onClose, userRole, appUser }: SidebarProps) {
         title={item.label}
         aria-current={isActive ? 'page' : undefined}
         className={cn(
-          'w-full flex items-center gap-3 px-3 lg:px-4 py-2.5 lg:py-3 rounded-xl text-sm font-semibold transition-colors duration-fast text-left relative min-h-touch',
+          'arena-sidebar-link w-full flex items-center gap-3 px-3 lg:px-4 py-2.5 lg:py-3 rounded-2xl text-sm font-semibold transition-colors duration-fast text-left relative min-h-touch',
           'md:max-lg:justify-center md:max-lg:px-1',
           isActive
             ? 'bg-[#3a1618] text-[#ef4444]'
@@ -148,7 +147,7 @@ export function Sidebar({ open, onClose, userRole, appUser }: SidebarProps) {
 
       <aside
         className={cn(
-          'fixed top-app-header bottom-0 left-0 z-50 w-[min(18rem,88vw)] bg-[#111214] border-r border-[#2a2d31] p-3 sm:p-4 transition-transform duration-standard ease-standard overflow-y-auto scrollbar-none pb-safe md:relative md:w-full md:inset-auto md:top-auto md:bottom-auto md:z-auto md:border-0 md:p-2 lg:p-4 md:flex md:flex-col md:translate-x-0 md:h-full md:bg-transparent',
+          'fixed top-app-header bottom-0 left-0 z-50 w-[min(18rem,88vw)] bg-[#111316] border-r border-[#292e35] p-3 sm:p-4 transition-transform duration-standard ease-standard overflow-y-auto scrollbar-none pb-safe md:relative md:w-full md:inset-auto md:top-auto md:bottom-auto md:z-auto md:border-0 md:p-2 lg:p-4 md:flex md:flex-col md:translate-x-0 md:h-full md:bg-transparent',
           isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         )}
       >
