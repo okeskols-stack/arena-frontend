@@ -67,19 +67,19 @@ export default function AdminReviewPage() {
 
   return (
     <div className="min-h-full bg-[#0a0a0b] text-white">
-      <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-[#2a2d31] bg-[#0a0a0b]/95 px-4 py-3 backdrop-blur-md">
+      <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-[#2a2d31] bg-[#0a0a0b]/95 px-4 pb-4 pt-5 backdrop-blur-xl">
         <button type="button" onClick={() => navigate('/admin')} aria-label="Back to admin dashboard" className="flex min-h-touch min-w-touch items-center justify-center rounded-full text-white hover:bg-white/10">
           <ArrowLeft className="h-5 w-5" />
         </button>
         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ef4444]/10 text-[#ef4444]"><Icon className="h-5 w-5" /></div>
         <div className="min-w-0 flex-1">
-          <h1 className="text-sm font-black">{page.title}</h1>
-          <p className="text-xs text-[#8b9196]">Admin workspace</p>
+          <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#ef4444]">Arena administration</p><h1 className="mt-0.5 text-lg font-extrabold tracking-tight">{page.title}</h1>
+          <p className="text-xs text-[#8b9196]">Review and moderation workspace</p>
         </div>
         <span className="rounded-full border border-[#2a2d31] bg-[#141517] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-[#8b9196]">Preview</span>
       </header>
 
-      <div className="mx-auto max-w-5xl space-y-4 px-4 py-5 sm:px-6">
+      <div className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:px-6">
         <div>
           <p className="text-sm text-[#8b9196]">{page.description}</p>
           <p className="mt-1 text-xs text-[#8b9196]">All records and review actions on this screen are local sample state. Nothing is submitted or changed outside this preview.</p>
@@ -100,7 +100,7 @@ export default function AdminReviewPage() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)]">
-          <section className="overflow-hidden rounded-2xl border border-[#2a2d31] bg-[#141517]">
+          <section className="overflow-hidden rounded-2xl border border-[#2a2d31] bg-[#141517] shadow-sm">
             <div className="flex items-center justify-between border-b border-[#2a2d31] px-4 py-3">
               <h2 className="text-sm font-bold">Records</h2>
               <span className="text-xs text-[#8b9196]">{visibleItems.length} shown</span>

@@ -566,7 +566,7 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
   const handleSave = () => setEditOpen(false);
 
   return (
-    <div className="w-full min-h-full bg-black selection:bg-[#ef4444]/30">
+    <div className="w-full min-h-full bg-[#0a0a0b] selection:bg-[#ef4444]/30">
 
       {/* Page header — desktop only; mobile uses global header */}
       <div className="hidden md:block sticky top-0 z-30 w-full bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
@@ -598,7 +598,7 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
       {/* ── Profile Hero ── */}
       <div className="w-full border-b border-[#2a2d31]">
         {/* Avatar + name block — fully centered */}
-        <div className="flex flex-col items-center pt-7 pb-5 px-5 w-full">
+        <div className="flex w-full flex-col items-center bg-[radial-gradient(ellipse_at_top,rgba(239,68,68,0.08),transparent_58%)] px-5 pb-6 pt-8">
 
           {/* Avatar */}
           <div className="ring-[3px] ring-[#ef4444]/20 rounded-full shadow-xl mb-4 shrink-0">
@@ -641,7 +641,7 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
           </div>
 
           {/* Stats row — full width, evenly spaced */}
-          <div className="flex w-full max-w-xs mt-5 border border-[#2a2d31] rounded-2xl overflow-hidden bg-[#141517]">
+          <div className="mt-5 flex w-full max-w-sm overflow-hidden rounded-2xl border border-[#2a2d31] bg-[#141517]">
             {[
               { value: '56', label: 'Followers' },
               { value: '28', label: 'Following' },
@@ -694,7 +694,7 @@ export function ProfilePage({ appUser }: ProfilePageProps) {
 
       {/* ── Tab Bar ── */}
       <div
-        className="w-full flex border-b border-[#2a2d31] overflow-x-auto scrollbar-none sticky top-0 z-20 bg-black"
+        className="sticky top-0 z-20 flex w-full overflow-x-auto border-b border-[#2a2d31] bg-[#0a0a0b]/95 backdrop-blur-xl scrollbar-none"
       >
         {TABS.map(tab => (
           <button
