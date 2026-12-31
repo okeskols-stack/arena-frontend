@@ -59,14 +59,14 @@ export function WalletPage({ userRole }: WalletPageProps) {
   const [selectedMethod, setSelectedMethod] = useState<string | null>(null);
   return (
     <div>
-      <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
-        <div className="px-4 py-3">
-          <h1 className="text-lg font-black text-white mb-3">Wallet</h1>
+      <div className="sticky top-0 z-20 border-b border-[#2a2d31] bg-[#0a0a0b]/95 backdrop-blur-xl">
+        <div className="px-4 pb-3 pt-5">
+          <p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#ef4444]">Your funds</p><h1 className="mb-1 mt-1 text-[25px] font-extrabold tracking-[-.045em] text-[#f1f3f4]">Wallet</h1><p className="mb-3 text-sm text-[#8b9196]">Manage your balance, deposits and transaction history.</p>
           <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide">
             {tabs.map(tab => (
               <button key={tab.key} onClick={() => openTab(tab.key)}
-                className={cn('px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0',
-                  activeTab === tab.key ? 'bg-[#ef4444] text-white' : 'text-[#8b9196] hover:text-white hover:bg-white/5'
+                className={cn('min-h-10 border-b-2 px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-colors shrink-0',
+                  activeTab === tab.key ? 'border-[#ef4444] text-white' : 'border-transparent text-[#8b9196] hover:text-white'
                 )}
               >{tab.label}</button>
             ))}
@@ -100,7 +100,7 @@ export function WalletPage({ userRole }: WalletPageProps) {
                 </div>
               )}
               <div className="grid grid-cols-2 gap-3">
-                <div className="bg-[#141517] border border-[#2a2d31] rounded-2xl p-4">
+                <div className="rounded-2xl border border-[#2a2d31] bg-[#141517] p-5">
                   <div className="flex items-center gap-2 mb-2"><TrendingUp className="w-4 h-4 text-green-400" /><p className="text-xs text-[#8b9196]">Total In</p></div>
                   <p className="text-xl font-black text-white">₦19,000</p>
                   <p className="text-xs text-green-400 mt-0.5">This month</p>
@@ -229,7 +229,7 @@ export function WalletPage({ userRole }: WalletPageProps) {
               </div>
               {transactions.map((tx, i) => (
                 <motion.div key={tx.id} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}
-                  className="flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
+                  className="mx-3 my-2 flex items-center gap-3 rounded-xl border border-[#2a2d31] bg-[#141517] px-4 py-3 transition-colors hover:bg-[#1c1e21]"
                 >
                   <div className={cn('w-9 h-9 rounded-full flex items-center justify-center shrink-0', tx.type === 'credit' ? 'bg-green-500/20' : 'bg-[#ef4444]/20')}>
                     {tx.type === 'credit' ? <ArrowDownLeft className="w-4 h-4 text-green-400" /> : <ArrowUpRight className="w-4 h-4 text-[#ef4444]" />}

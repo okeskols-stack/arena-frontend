@@ -66,7 +66,7 @@ function MatchCard({ match, onClick }: { match: Match; onClick: () => void }) {
         }
       }}
       aria-label={`${match.home} versus ${match.away}, ${match.status === 'live' ? `live ${match.minute}` : match.status === 'result' ? 'full time result' : `${match.date ?? 'today'} at ${match.time}`}. Open match details`}
-      className="w-full text-left px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] focus-visible:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ef4444] transition-colors cursor-pointer"
+      className="mx-3 my-2 w-[calc(100%-1.5rem)] cursor-pointer rounded-2xl border border-[#2a2d31] bg-[#141517] px-4 py-4 text-left transition-colors hover:border-[#3a3f46] hover:bg-[#1c1e21] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ef4444]"
     >
       {/* League */}
       <div className="flex items-center justify-between mb-2">
@@ -167,8 +167,8 @@ export function LivePage() {
     <div>
       {/* Sticky Header */}
       <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
-        <div className="px-4 py-3">
-          <div className="mb-3 flex items-center justify-between gap-3"><h1 className="text-lg font-black text-white">Matches</h1><span className="rounded-full border border-[#2a2d31] bg-[#141517] px-2.5 py-1 text-[10px] font-semibold text-[#8b9196]">Preview data</span></div>
+        <div className="px-4 pb-3 pt-5">
+          <p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#ef4444]">Scores and fixtures</p><div className="mb-3 mt-1 flex items-end justify-between gap-3"><div><h1 className="text-[25px] font-extrabold tracking-[-.045em] text-[#f1f3f4]">Live matches</h1><p className="mt-1 text-sm text-[#8b9196]">Follow scores, fixtures and completed games.</p></div><span className="mb-1 rounded-full border border-[#2a2d31] bg-[#141517] px-2.5 py-1 text-[10px] font-semibold text-[#8b9196]">Preview data</span></div>
           <div role="tablist" aria-label="Match schedule" className="flex items-center gap-1.5 overflow-x-auto scrollbar-none -mx-1 px-1 pb-1">
             {tabs.map(tab => {
               const Icon = tab.icon;
@@ -183,10 +183,10 @@ export function LivePage() {
                   key={tab.key}
                   onClick={() => setActiveTab(tab.key)}
                   className={cn(
-                    'flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap min-h-touch shrink-0',
+                    'flex min-h-11 items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-bold transition-colors whitespace-nowrap shrink-0',
                     isActive
-                      ? 'bg-[#ef4444] text-white'
-                      : 'text-[#8b9196] hover:text-white hover:bg-white/5'
+                      ? 'border-[#ef4444] text-white'
+                      : 'border-transparent text-[#8b9196] hover:text-white'
                   )}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -219,7 +219,7 @@ export function LivePage() {
           transition={{ duration: 0.2 }}
         >
           {activeTab === 'live' && (
-            <div className="px-4 py-2 bg-[#ef4444]/5 border-b border-[#ef4444]/10">
+            <div className="mx-3 my-3 rounded-xl border border-[#ef4444]/20 bg-[#3a1618]/50 px-3 py-2.5">
               <p className="text-xs text-[#ef4444] font-bold flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#ef4444] animate-pulse inline-block" />
                 {filtered.length} matches live right now
