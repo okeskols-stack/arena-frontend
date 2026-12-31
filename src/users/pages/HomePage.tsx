@@ -301,7 +301,7 @@ function PostCard({ post, onPostClick, onUserClick, onShare, onMore }: {
 
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-      className="px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors cursor-pointer"
+      className="mx-3 my-3 cursor-pointer rounded-2xl border border-[#2a2d31] bg-[#141517] px-4 py-4 transition-colors hover:border-[#3a3f46] hover:bg-[#1c1e21]"
       role="link"
       tabIndex={0}
       onKeyDown={event => { if (event.key === "Enter") onPostClick(post); }}
@@ -477,6 +477,7 @@ export function HomePage() {
 
   return (
     <div className="relative">
+      <div className="px-4 pb-3 pt-5 sm:px-5"><p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#ef4444]">Arena community</p><h1 className="mt-1 text-[25px] font-extrabold tracking-[-.045em] text-[#f1f3f4]">Home</h1><p className="mt-1 text-sm text-[#8b9196]">The latest conversations, opinions and predictions from sports fans.</p></div>
       <AnimatePresence mode="wait">
         {(
           <motion.div
@@ -488,12 +489,12 @@ export function HomePage() {
           >
             {/* Tabs nav row — pinned under header */}
             <div className="sticky top-0 z-30 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
-              <div className="max-w-3xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2 overflow-x-auto scrollbar-none">
+              <div className="mx-auto flex w-full items-center justify-between gap-2 overflow-x-auto border-b border-[#2a2d31] px-3 sm:px-4">
                 <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                   {tabs.map(tab => (
                     <button key={tab.key} onClick={() => { setActiveTab(tab.key); }}
-                      className={cn('px-2.5 sm:px-3 py-1.5 rounded-md text-[11px] sm:text-xs font-semibold transition-all relative overflow-visible whitespace-nowrap',
-                        activeTab === tab.key ? 'text-white' : 'text-[#9aa0a6] hover:text-white hover:bg-white/2'
+                      className={cn('relative min-h-11 flex-1 px-2 py-2 text-[11px] sm:text-xs font-bold transition-colors whitespace-nowrap',
+                        activeTab === tab.key ? 'text-white' : 'text-[#8b9196] hover:text-white'
                       )}
                     >
                       <span className="relative z-20">{tab.label}</span>
@@ -501,10 +502,10 @@ export function HomePage() {
                       {activeTab === tab.key && (
                         <>
                           <motion.span layoutId="active-tab-pill" transition={{ type: 'spring', stiffness: 700, damping: 40 }}
-                            className="absolute inset-0 rounded-md bg-white/4 z-0"
+                            className="absolute inset-0 rounded-none bg-transparent z-0"
                           />
                           <motion.span layoutId="active-tab-indicator" transition={{ type: 'spring', stiffness: 700, damping: 35 }}
-                            className="absolute left-3 right-3 -bottom-1 h-0.5 bg-[#ef4444] rounded z-10"
+                            className="absolute left-1/2 bottom-0 h-[3px] w-9 -translate-x-1/2 bg-[#ef4444] rounded-t-full z-10"
                           />
                         </>
                       )}
@@ -594,7 +595,7 @@ export function HomePage() {
               </div>
             </div>
 
-            <p className="px-4 pt-2 text-[10px] text-[#8b9196]">Sample community feed · posts and reactions are preview-only.</p>
+            <p className="mx-4 mt-3 rounded-xl border border-[#2a2d31] bg-[#141517] px-3 py-2 text-[11px] leading-relaxed text-[#8b9196]">Preview feed · sample posts and reactions are illustrative and are not live community activity.</p>
 
             {/* Search label */}
             {searchQuery && (
