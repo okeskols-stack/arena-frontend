@@ -5,7 +5,6 @@ import {
   Search,
   Zap,
   MessageCircle,
-  Newspaper,
   Bell,
   Users,
   Trophy,
