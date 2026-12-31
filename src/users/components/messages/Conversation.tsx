@@ -22,9 +22,9 @@ export function Conversation({ chats, activeChat, onSelectChat }: ConversationLi
   );
 
   return (
-    <aside className="w-full md:w-[380px] border-r border-[#1f1f1f] bg-[#08090b] flex flex-col overflow-hidden">
+    <aside className="flex w-full shrink-0 flex-col overflow-hidden border-r border-[#2a2d31] bg-[#0a0a0b] md:w-[340px]">
       {/* Header */}
-      <div className="border-b border-[#1f1f1f] bg-black/80 backdrop-blur-sm px-4 py-4 shrink-0">
+      <div className="shrink-0 border-b border-[#2a2d31] bg-[#0a0a0b]/95 px-4 pb-4 pt-5 backdrop-blur-xl">
         <div className="flex items-center gap-2 mb-3.5">
           <button 
             onClick={() => navigate('/')} 
@@ -33,9 +33,9 @@ export function Conversation({ chats, activeChat, onSelectChat }: ConversationLi
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="text-xl font-black text-white tracking-tight">Messages</h1>
+          <div><p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#ef4444]">Your conversations</p><h1 className="mt-1 text-[25px] font-extrabold tracking-[-.045em] text-[#f1f3f4]">Messages</h1></div>
         </div>
-        <div className="flex items-center gap-2 bg-[#111] rounded-full px-4 py-2.5 border border-[#1f1f1f] focus-within:border-[#ef4444]/40 transition-all duration-200">
+        <div className="flex items-center gap-2 rounded-xl border border-[#2a2d31] bg-[#141517] px-3.5 py-3 transition-colors focus-within:border-[#ef4444]/50">
           <Search className="w-4 h-4 text-[#71767b] shrink-0" />
           <input
             value={query}
@@ -69,8 +69,8 @@ export function Conversation({ chats, activeChat, onSelectChat }: ConversationLi
               transition={{ delay: i * 0.03, duration: 0.25 }}
               onClick={() => onSelectChat(chat)}
               className={cn(
-                'w-full flex items-start gap-3 px-4 py-3 border-b border-[#1f1f1f] text-left transition-colors duration-200',
-                activeChat?.id === chat.id ? 'bg-[#ef4444]/8 border-b border-[#ef4444]/20' : 'hover:bg-white/[0.03]'
+                'mx-2 my-1 flex w-[calc(100%-1rem)] items-start gap-3 rounded-xl border border-transparent px-3 py-3 text-left transition-colors duration-200',
+                activeChat?.id === chat.id ? 'border-[#ef4444]/25 bg-[#3a1618]/45' : 'hover:border-[#2a2d31] hover:bg-[#141517]'
               )}
             >
               <Avatar name={chat.name} online={chat.online} />

@@ -96,7 +96,7 @@ export function ChatWindow({ chat, onBack }: ChatWindowProps) {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#1f1f1f] bg-black/95 backdrop-blur-md shrink-0 relative z-20">
+      <div className="relative z-20 flex shrink-0 items-center gap-3 border-b border-[#2a2d31] bg-[#0a0a0b]/95 px-4 py-3.5 backdrop-blur-xl">
         <button onClick={onBack} className="p-2 rounded-full hover:bg-white/10 transition-colors duration-200">
           <ArrowLeft className="w-5 h-5 text-white" />
         </button>
@@ -239,13 +239,13 @@ export function ChatWindow({ chat, onBack }: ChatWindowProps) {
       </div>
 
       {/* Input */}
-      <div className="flex items-center gap-2 px-3.5 py-3 border-t border-[#1f1f1f] bg-black shrink-0">
+      <div className="sticky bottom-0 flex shrink-0 items-center gap-2 border-t border-[#2a2d31] bg-[#0a0a0b] px-3.5 py-3 pb-[calc(.75rem+env(safe-area-inset-bottom))]">
         <input
           value={input}
           onChange={e => setInput(e.target.value)}
           onKeyDown={e => e.key === 'Enter' && send()}
           placeholder="Type a message..."
-          className="flex-1 bg-[#111] border border-[#1f1f1f] px-4 py-2.5 rounded-full text-sm outline-none text-white placeholder:text-[#71767b] focus:border-[#ef4444]/40 focus:bg-[#0a0a0a] transition-all duration-200"
+          className="min-w-0 flex-1 rounded-full border border-[#2a2d31] bg-[#141517] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-[#8b9196] focus:border-[#ef4444]/50"
         />
         <button
           onClick={send}

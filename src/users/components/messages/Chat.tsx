@@ -63,10 +63,10 @@ export function Chat({ isDesktop, activeChat, onSelectChat, onBack }: ChatProps)
   }
 
   return (
-    <div className="h-full flex overflow-hidden rounded-[28px] border border-[#1f1f1f] bg-[#070708] shadow-lg">
+    <div className="flex h-full min-h-[calc(100dvh-8rem)] overflow-hidden border-y border-[#2a2d31] bg-[#0a0a0b] md:min-h-[680px] md:rounded-2xl md:border">
       <Conversation chats={mockChats} activeChat={activeChat} onSelectChat={onSelectChat} />
       
-      <section className="hidden md:flex flex-1 flex-col bg-[#0b141a]">
+      <section className="hidden md:flex flex-1 flex-col bg-[#0a0a0b]">
         {activeChat ? (
           <ChatWindow chat={activeChat} onBack={() => onSelectChat(null)} />
         ) : (
