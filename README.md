@@ -157,3 +157,8 @@ Record any checks that could not be completed and the reason.
 ## License
 
 The repository includes a `LICENSE` file. Refer to that file for the applicable license terms.
+
+
+## Navigation and interaction review
+
+See [NAVIGATION_AUDIT.md](./NAVIGATION_AUDIT.md) for the frontend route map, button destinations, local preview interactions, and controls intentionally disabled without backend services.
