@@ -229,3 +229,49 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Arena 2.1 — visual system refinement */
+:root {
+  --app-bg: #090a0c;
+  --app-surface: #111316;
+  --app-surface-raised: #191c20;
+  --app-surface-hover: #22262b;
+  --app-border: #272c32;
+  --app-muted: #929aa3;
+  --app-text: #f5f6f7;
+  --app-accent: #ef4444;
+  --radius-control: 0.875rem;
+  --radius-card: 1.125rem;
+  --radius-sheet: 1.75rem;
+  --content-max-width: 40rem;
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% -24rem, rgb(239 68 68 / 9%), transparent 42rem),
+    var(--app-bg);
+  letter-spacing: -0.012em;
+}
+button, a, input, textarea, select { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease; }
+button:active { transform: scale(.985); }
+.surface-card { background: linear-gradient(145deg, #15181c, #101215); border-color: #292e35; box-shadow: 0 10px 32px rgb(0 0 0 / 12%); }
+.surface-control { background: #191d22; border-color: #30363e; }
+::selection { background: rgb(239 68 68 / 30%); }
+.arena-page-heading { font-size: clamp(1.65rem, 3vw, 2.15rem); line-height: 1.08; letter-spacing: -.055em; font-weight: 850; }
+.arena-eyebrow { color: #a1a8b0; font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.arena-icon-button { display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border:1px solid var(--app-border); border-radius:999px; background:rgb(255 255 255 / 3%); color:#d5d9de; }
+.arena-icon-button:hover { background:rgb(255 255 255 / 8%); border-color:#454c55; color:#fff; }
+.arena-mobile-nav { border-top:1px solid rgb(255 255 255 / 9%); background:rgb(12 14 17 / 92%); backdrop-filter:blur(24px) saturate(160%); padding-bottom:max(env(safe-area-inset-bottom), 5px); box-shadow:0 -12px 40px rgb(0 0 0 / 22%); }
+.arena-mobile-nav button[aria-current="page"] { color:#fff; }
+.arena-mobile-nav button[aria-current="page"] svg { color:var(--app-accent); filter:drop-shadow(0 0 9px rgb(239 68 68 / 30%)); }
+.arena-mobile-nav button[aria-current="page"] span { color:#fff; }
+.arena-shell-header { background:rgb(10 11 13 / 88%); border-color:rgb(255 255 255 / 8%); backdrop-filter:blur(24px) saturate(160%); }
+.arena-sidebar-link { border:1px solid transparent; }
+.arena-sidebar-link[aria-current="page"] { background:linear-gradient(100deg, rgb(239 68 68 / 15%), rgb(239 68 68 / 5%)); border-color:rgb(239 68 68 / 18%); color:#ff7777; }
+@media (min-width:1280px) {
+  .arena-desktop-main { max-width: 1680px; margin-inline:auto; width:100%; }
+}
+@media (max-width:767px) {
+  body { background:var(--app-bg); }
+  .arena-page-heading { font-size:1.65rem; }
+}
