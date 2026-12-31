@@ -5,7 +5,7 @@ import {
   Search, Heart, MessageCircle, Repeat2,
   Bookmark, Share, MoreHorizontal, Zap,
   Image, Smile, X, Plus, Video, BarChart2,
-  MapPin
+  MapPin, Play
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { ShareSheet, MoreMenu, PollCreator } from '../../components/SharedComponents';
