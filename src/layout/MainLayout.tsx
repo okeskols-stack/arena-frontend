@@ -75,8 +75,8 @@ function MobileBottomNav({ visible }: { visible: boolean }) {
   ];
 
   return (
-    <nav aria-label="Mobile navigation" className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-[#09090c]/95 backdrop-blur-md border-t border-[#1f1f1f] pb-safe">
-      <div className="flex items-stretch justify-around min-h-app-nav max-w-screen-sm mx-auto">
+    <nav aria-label="Mobile navigation" className="arena-mobile-nav fixed bottom-0 left-0 right-0 z-40 md:hidden pb-safe">
+      <div className="flex items-stretch justify-around min-h-[4.15rem] max-w-screen-sm mx-auto">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = item.path === '/'
@@ -90,7 +90,7 @@ function MobileBottomNav({ visible }: { visible: boolean }) {
               aria-label={item.label}
               aria-current={isActive ? 'page' : undefined}
               className={cn(
-                'flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-2 px-0.5 transition-colors duration-200 min-h-touch',
+                'flex-1 min-w-0 flex flex-col items-center justify-center gap-1 py-2 px-0.5 transition-colors duration-200 min-h-touch',
                 isActive ? 'text-[#ef4444]' : 'text-[#71767b] active:text-white'
               )}
             >
@@ -158,7 +158,7 @@ const MainLayout: React.FC = () => {
   const needsMobileNavPadding = mobileView && !hideOnMobile && !sidebarOpen;
 
   return (
-    <div className="min-h-[100dvh] bg-[#050505] text-white flex flex-col overflow-x-hidden">
+    <div className="arena-desktop-main min-h-[100dvh] bg-[#090a0c] text-white flex flex-col overflow-x-hidden">
       {shouldShowGlobalHeader && (
         <Header
           title="Arena"
