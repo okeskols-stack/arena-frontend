@@ -37,7 +37,7 @@ export function FeedContainer({
   });
 
   return (
-    <div ref={containerRef} className="w-full space-y-4">
+    <div ref={containerRef} className="w-full space-y-3">
       {/* Error State */}
       <AnimatePresence>
         {error && (
@@ -61,9 +61,9 @@ export function FeedContainer({
 
       {/* Initial loading placeholders */}
       {loading && cards.length === 0 && (
-        <div className="space-y-4" aria-label="Loading feed" aria-busy="true">
+        <div className="space-y-3" aria-label="Loading feed" aria-busy="true">
           {[0, 1, 2].map((item) => (
-            <div key={item} className="rounded-2xl border border-[#1f1f1f] bg-[#09090c] p-4 animate-pulse">
+            <div key={item} className="rounded-2xl border border-[#2a2d31] bg-[#141517] p-4 animate-pulse">
               <div className="mb-4 flex items-center gap-3">
                 <div className="h-10 w-10 rounded-full bg-white/10" />
                 <div className="flex-1 space-y-2">
@@ -79,7 +79,7 @@ export function FeedContainer({
       )}
 
       {/* Feed Cards */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         <AnimatePresence mode="popLayout">
           {visibleCards.map((card: FeedCard, index: number) => (
             <motion.div

@@ -100,10 +100,20 @@ export function ExplorePage() {
       }));
 
   return (
-    <div>
-      {/* Sticky Header */}
-      <div className="sticky top-0 z-20 bg-[#0a0a0b]/95 backdrop-blur-md border-b border-[#2a2d31]">
-        <div className="px-4 pt-3 pb-2">
+    <section className="arena-explore-page min-h-full">
+      <div className="px-4 pt-5 pb-4 sm:px-5">
+        <p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#ef4444]">Discover Arena</p>
+        <div className="mt-1 flex items-end justify-between gap-3">
+          <div>
+            <h1 className="text-[25px] font-extrabold tracking-[-.045em] text-[#f1f3f4]">Explore</h1>
+            <p className="mt-1 text-sm text-[#8b9196]">Find the teams, players and conversations shaping sport.</p>
+          </div>
+          <span className="mb-1 rounded-full border border-[#2a2d31] bg-[#141517] px-2.5 py-1 text-[10px] font-bold text-[#8b9196]">PREVIEW DATA</span>
+        </div>
+      </div>
+      {/* Search and section navigation */}
+      <div className="sticky top-0 z-20 border-y border-[#2a2d31] bg-[#0a0a0b]/95 backdrop-blur-xl">
+        <div className="px-4 py-3">
           <SearchBar
             value={query}
             placeholder="Search teams and players..."
@@ -112,7 +122,7 @@ export function ExplorePage() {
           />
         </div>
 
-        <div className="flex items-center gap-0 overflow-x-auto scrollbar-hide px-2 pb-2">
+        <div className="flex items-center gap-1 overflow-x-auto scrollbar-hide px-3 pb-2">
           {tabs.map(tab => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.key;
@@ -121,10 +131,10 @@ export function ExplorePage() {
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}
                 className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0',
+                  'flex min-h-10 items-center gap-2 border-b-2 px-3 text-xs font-bold whitespace-nowrap transition-colors shrink-0',
                   isActive
-                    ? 'bg-[#ef4444] text-white'
-                    : 'text-[#8b9196] hover:text-white hover:bg-white/5'
+                    ? 'border-[#ef4444] text-white'
+                    : 'border-transparent text-[#8b9196] hover:text-white'
                 )}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -146,7 +156,7 @@ export function ExplorePage() {
         )}
       </div>
 
-      <p className="px-4 pt-2 text-[10px] text-[#8b9196]">Trending counts, teams and player listings are sample preview data.</p>
+      <p className="mx-4 mt-3 rounded-xl border border-[#2a2d31] bg-[#141517] px-3 py-2 text-[11px] leading-relaxed text-[#8b9196]">Explore is currently showing sample preview data. Trending counts and follower totals are illustrative, not live platform metrics.</p>
 
       {/* Content */}
       <AnimatePresence mode="wait">
@@ -161,9 +171,7 @@ export function ExplorePage() {
           {/* Trending */}
           {activeTab === 'trending' && (
             <div>
-              <div className="px-4 py-3 border-b border-[#2a2d31]">
-                <h2 className="text-base font-black text-white">Trending in Sports</h2>
-              </div>
+              <div className="px-4 pb-2 pt-5"><h2 className="text-lg font-extrabold tracking-tight text-[#f1f3f4]">Trending in sports</h2><p className="mt-1 text-xs text-[#8b9196]">Topics getting attention across the community.</p></div>
               {trending.filter(item => !query || item.tag.toLowerCase().includes(query.toLowerCase())).map((item, i) => (
                 <motion.button
                   type="button"
@@ -172,7 +180,7 @@ export function ExplorePage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.04 }}
                   onClick={() => navigate(`/search?q=%23${encodeURIComponent(item.tag.replace(/^#/, ''))}`)}
-                  className="w-full text-left flex items-center justify-between px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
+                  className="mx-3 my-1 flex w-[calc(100%-1.5rem)] items-center justify-between rounded-xl border border-transparent px-3 py-3 text-left transition-colors hover:border-[#2a2d31] hover:bg-[#141517]"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-0.5">
@@ -193,7 +201,7 @@ export function ExplorePage() {
           {/* Sports */}
           {activeTab === 'sports' && (
             <div className="p-4">
-              <h2 className="text-base font-black text-white mb-3">Browse by Sport</h2>
+              <div className="mb-4"><h2 className="text-lg font-extrabold tracking-tight text-[#f1f3f4]">Browse by sport</h2><p className="mt-1 text-xs text-[#8b9196]">Choose a sport to discover related teams and players.</p></div>
               <div className="grid grid-cols-2 gap-3">
                 {sports.map((sport, i) => (
                   <motion.button
@@ -206,11 +214,10 @@ export function ExplorePage() {
                       setSearchFilter('players');
                       setActiveTab('search');
                     }}
-                    className={cn('flex min-h-[112px] flex-col items-start p-4 rounded-2xl border transition-all hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ef4444]', sport.color)}
+                    className={cn('flex min-h-[132px] flex-col items-start justify-between rounded-2xl border border-[#2a2d31] bg-[#141517] p-4 text-left transition-colors hover:border-[#ef4444]/50 hover:bg-[#1c1e21] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ef4444]')}
                   >
-                    <span className="text-2xl mb-2">{sport.emoji}</span>
-                    <p className="font-bold text-white text-sm">{sport.name}</p>
-                    <p className="text-xs opacity-70 mt-0.5">{sport.posts} posts</p>
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#24272b] text-2xl">{sport.emoji}</span>
+                    <span><p className="font-bold text-[#f1f3f4] text-sm">{sport.name}</p><p className="text-xs text-[#8b9196] mt-0.5">{sport.posts} posts · preview</p></span>
                   </motion.button>
                 ))}
               </div>
@@ -220,8 +227,8 @@ export function ExplorePage() {
           {/* Search */}
           {activeTab === 'search' && (
             <div>
-              <div className="px-4 py-3 border-b border-[#2a2d31]">
-                <h2 className="text-base font-black text-white">Search {searchFilter === 'teams' ? 'Teams' : 'Players'}</h2>
+              <div className="px-4 py-4 border-b border-[#2a2d31]">
+                <h2 className="text-lg font-extrabold tracking-tight text-[#f1f3f4]">Search {searchFilter === 'teams' ? 'teams' : 'players'}</h2>
                 <p className="mt-1 text-xs text-[#8b9196]">
                   {query ? `Showing results for “${query}”` : `Browse the most followed ${searchFilter}.`}
                 </p>
@@ -243,9 +250,7 @@ export function ExplorePage() {
           {/* Hashtags */}
           {activeTab === 'hashtags' && (
             <div>
-              <div className="px-4 py-3 border-b border-[#2a2d31]">
-                <h2 className="text-base font-black text-white">Trending Hashtags</h2>
-              </div>
+              <div className="px-4 pb-2 pt-5"><h2 className="text-lg font-extrabold tracking-tight text-[#f1f3f4]">Trending hashtags</h2><p className="mt-1 text-xs text-[#8b9196]">Follow the topics people are talking about.</p></div>
               {trending.filter(item => !query || item.tag.toLowerCase().includes(query.toLowerCase())).map((item, i) => (
                 <motion.button
                   type="button"
@@ -254,7 +259,7 @@ export function ExplorePage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.04 }}
                   onClick={() => navigate(`/search?q=%23${encodeURIComponent(item.tag.replace(/^#/, ''))}`)}
-                  className="w-full text-left flex items-center gap-3 px-4 py-3 border-b border-[#2a2d31] hover:bg-white/[0.02] transition-colors"
+                  className="mx-3 my-1 flex w-[calc(100%-1.5rem)] items-center gap-3 rounded-xl border border-transparent px-3 py-3 text-left transition-colors hover:border-[#2a2d31] hover:bg-[#141517]"
                 >
                   <div className="w-10 h-10 rounded-full bg-[#ef4444]/10 flex items-center justify-center shrink-0">
                     <Hash className="w-5 h-5 text-[#ef4444]" />
@@ -273,6 +278,6 @@ export function ExplorePage() {
 
         </motion.div>
       </AnimatePresence>
-    </div>
+    </section>
   );
 }
